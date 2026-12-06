@@ -64,8 +64,13 @@ ExileDock — помощник для Path of Exile 2 под Windows.
 
 ### Исходный код и права
 
-Исходный код в этом репозитории не публикуется. Лицензия программы и уведомления сторонних компонентов — в файлах `LICENSE` и
-`THIRD-PARTY-NOTICES.md` внутри программы. Названия, данные и изображения игры принадлежат Grinding Gear Games.
+Исходный код программы — в папке [source](source/) под лицензией GNU GPL версии 3 (`LICENSE`). Репозиторий нужен, чтобы
+прочитать и проверить код: **собрать программу из него «из коробки» нельзя**, потому что в него не входят данные и изображения
+игры и расчётный движок Path of Building 2 (подробности в [source/README.md](source/README.md), раздел «Сборка из исходников»).
+Лицензия не распространяется на названия, данные и изображения игры, принадлежащие Grinding Gear Games, и не заменяет
+лицензии сторонних компонентов (`THIRD-PARTY-NOTICES.md` внутри программы).
+```
+
 
 ---
 
@@ -130,5 +135,8 @@ you have not checked. Do not report vulnerabilities publicly — the address for
 
 ### Source code and rights
 
-The source code is not published in this repository. The program's licence and third-party notices are in `LICENSE` and
-`THIRD-PARTY-NOTICES.md` inside the program. Game names, data and images belong to Grinding Gear Games.
+The source code is in the [source](source/) folder under the GNU GPL version 3 (`LICENSE`). The repository is meant for reading
+and checking the code: **the program cannot be built from it out of the box**, because it does not contain the game's data and
+images or the Path of Building 2 calculation engine (see "Сборка из исходников" in [source/README.md](source/README.md)).
+The licence does not cover game names, data and images, which belong to Grinding Gear Games, and does not replace the licences of
+third-party components (`THIRD-PARTY-NOTICES.md` inside the program).
