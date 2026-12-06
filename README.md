@@ -69,10 +69,7 @@ ExileDock — помощник для Path of Exile 2 под Windows.
 игры и расчётный движок Path of Building 2 (подробности в [source/README.md](source/README.md), раздел «Сборка из исходников»).
 Лицензия не распространяется на названия, данные и изображения игры, принадлежащие Grinding Gear Games, и не заменяет
 лицензии сторонних компонентов (`THIRD-PARTY-NOTICES.md` внутри программы).
-```
 
-
----
 
 ## English
 
