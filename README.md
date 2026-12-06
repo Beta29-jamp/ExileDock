@@ -20,19 +20,18 @@ ExileDock — помощник для Path of Exile 2 под Windows.
 
 **Обзор билда**
 
-![Обзор билда]([screenshots/ru-1-overview.png](https://github.com/Beta29-jamp/ExileDock/blob/129d105d8f1c5fd04afba6753c8f359c6318105d/en-1-overview.png))
-
+![Обзор билда](ru-1-overview.png)
 **Дерево пассивных умений**
 
-![Дерево пассивных умений](screenshots/ru-3-passives.png)
+![Дерево пассивных умений](ru-3-passives.png)
 
 **Экипировка**
 
-![Экипировка](screenshots/ru-2-equipment.png)
+![Экипировка](ru-2-equipment.png)
 
 **Оценка предмета** (пример предмета)
 
-<img src="screenshots/ru-4-price-check.png" width="360" alt="Окно оценки предмета">
+<img src="ru-4-price-check.png" width="360" alt="Окно оценки предмета">
 
 ### Что важно знать до установки
 
@@ -86,19 +85,19 @@ ExileDock is a Windows companion for Path of Exile 2.
 
 **Build overview**
 
-![Build overview](screenshots/en-1-overview.png)
+![Build overview](en-1-overview.png)
 
 **Passive skill tree**
 
-![Passive skill tree](screenshots/en-3-passives.png)
+![Passive skill tree](en-3-passives.png)
 
 **Equipment**
 
-![Equipment](screenshots/en-2-equipment.png)
+![Equipment](en-2-equipment.png)
 
 **Item price check** (sample item)
 
-<img src="screenshots/en-4-price-check.png" width="360" alt="Item price check window">
+<img src="en-4-price-check.png" width="360" alt="Item price check window">
 
 ### Before you install
 
