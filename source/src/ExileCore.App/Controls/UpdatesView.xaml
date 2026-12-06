@@ -1,0 +1,169 @@
+<UserControl x:Class="ExileCore.App.Controls.UpdatesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:help="clr-namespace:ExileCore.App.Help"
+             xmlns:local="clr-namespace:ExileCore.App.Controls"
+             IsVisibleChanged="Visibility_Changed">
+    <!-- The primary visual reference of UI 2.0: one dark panel, thin borders, gold heading, compact status rows. -->
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" MaxWidth="660"/>
+            <ColumnDefinition Width="*" MinWidth="320"/>
+        </Grid.ColumnDefinitions>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="0,0,12,0">
+            <Border Style="{StaticResource Card}" Padding="16">
+                <StackPanel>
+                    <Grid>
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource IconUpdates}" Stroke="{StaticResource AccentGold}" Style="{StaticResource StatusIcon}"/>
+                            <TextBlock Text="EXILEDOCK — ЦЕНТР ОБНОВЛЕНИЙ" Style="{StaticResource Overline}" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <TextBlock x:Name="ChannelLabel" Text="STABLE" HorizontalAlignment="Right" Style="{StaticResource Hint}" VerticalAlignment="Center"/>
+                    </Grid>
+                    <Border Style="{StaticResource Divider}" Margin="0,12"/>
+
+                    <UniformGrid Columns="2">
+                        <Border Style="{StaticResource SubtleCard}" Margin="0,0,5,0" Padding="12">
+                            <StackPanel>
+                                <help:LabelWithHelp Text="Текущий Runtime" Topic="Updates.Current" TextStyle="{StaticResource MetricLabel}"/>
+                                <TextBlock x:Name="CurrentVersion" help:Help.Anchor="Updates.Current" Text="—" Style="{StaticResource SecondaryMetric}" Margin="0,2,0,4"/>
+                                <TextBlock x:Name="CurrentState" Text="—" FontSize="{StaticResource FontSecondary}" Foreground="{StaticResource Success}"
+                                           TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource SubtleCard}" Margin="5,0,0,0" Padding="12">
+                            <StackPanel>
+                                <help:LabelWithHelp Text="Новый Runtime" Topic="Updates.Upstream" TextStyle="{StaticResource MetricLabel}"/>
+                                <TextBlock x:Name="UpstreamVersion" help:Help.Anchor="Updates.Upstream" Text="—" Style="{StaticResource SecondaryMetric}" Margin="0,2,0,4"
+                                           Foreground="{StaticResource AccentGoldLight}"/>
+                                <TextBlock x:Name="UpstreamState" Text="Каталог ещё не проверялся" FontSize="{StaticResource FontSecondary}"
+                                           Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+
+                    <help:LabelWithHelp Text="Компоненты приложения" Topic="Updates.Components" TextStyle="{StaticResource Heading}" Margin="0,16,0,4"/>
+                    <ItemsControl x:Name="Components" help:Help.Anchor="Updates.Components" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Style="{StaticResource StatusRow}" ToolTip="{Binding Detail}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="26"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Path Data="{Binding Icon}" Stroke="{Binding Brush}" Style="{StaticResource StatusIcon}" HorizontalAlignment="Left"/>
+                                    <!-- Name and version share a line that is trimmed; the state keeps its own column -->
+                                    <TextBlock Grid.Column="1" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,10,0"><Run Text="{Binding Name, Mode=OneWay}"/><Run Text="  "/><Run Text="{Binding Version, Mode=OneWay}" FontSize="{StaticResource FontCaption}" Foreground="{StaticResource TextMuted}"/></TextBlock>
+                                    <TextBlock Grid.Column="2" Text="{Binding State}" Foreground="{Binding Brush}" FontSize="{StaticResource FontSecondary}"
+                                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="170"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <Border Style="{StaticResource Divider}" Margin="0,12"/>
+                    <help:LabelWithHelp Text="Канал обновлений" Topic="Updates.Channel" TextStyle="{StaticResource Heading}"/>
+                    <RadioButton x:Name="StableChannel" help:Help.Anchor="Updates.Channel" Content="Stable (стабильный) — проверенные версии" Style="{StaticResource OptionRadio}" GroupName="Channel"
+                                 IsChecked="True" Margin="0,4,0,0" Checked="Channel_Changed"/>
+                    <RadioButton x:Name="PreviewChannelOption" Content="Preview (предварительный) — показывать экспериментальные релизы PoB2" Style="{StaticResource OptionRadio}"
+                                 GroupName="Channel" Margin="0,8,0,0" Checked="Channel_Changed"/>
+                    <CheckBox x:Name="PreviewChannel" Visibility="Collapsed"/>
+                    <DockPanel Margin="0,10,0,0">
+                        <Path Data="{StaticResource IconCheck}" Stroke="{StaticResource Success}" Style="{StaticResource StatusIcon}" VerticalAlignment="Top"/>
+                        <TextBlock Text="Перед каждым переключением создаётся резервная копия билдов и настроек — это нельзя отключить."
+                                   Style="{StaticResource MutedText}" Margin="8,0,0,0"/>
+                    </DockPanel>
+                    <DockPanel Margin="0,6,0,0">
+                        <Path Data="{StaticResource IconInfo}" Stroke="{StaticResource TextSecondary}" Style="{StaticResource StatusIcon}" VerticalAlignment="Top"/>
+                        <TextBlock Text="Установка только вручную: ExileDock не скачивает и не устанавливает обновления сам."
+                                   Style="{StaticResource MutedText}" Margin="8,0,0,0"/>
+                    </DockPanel>
+
+                    <Border Style="{StaticResource Inset}" Margin="0,14,0,0">
+                        <StackPanel>
+                            <help:LabelWithHelp Text="Порядок установки" Topic="Updates.Order" FontWeight="SemiBold"/>
+                            <TextBlock Text="Загрузка → Проверка целостности → Тестирование PoB2 → Обязательная резервная копия → Подтверждение → Установка при следующем запуске"
+                                       Style="{StaticResource MutedText}" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Expander Header="Подробности текущего комплекта" Margin="0,10,0,0">
+                        <TextBlock x:Name="CurrentText" Style="{StaticResource MutedText}" Margin="0,4,0,0"/>
+                    </Expander>
+                </StackPanel>
+            </Border>
+        </ScrollViewer>
+
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel>
+                <Border Style="{StaticResource Section}">
+                    <StackPanel>
+                        <help:LabelWithHelp Text="Проверка и загрузка" Topic="Updates.Check" TextStyle="{StaticResource Heading}"/>
+                        <WrapPanel>
+                            <Button Content="Проверить релизы PoB2" help:Help.Anchor="Updates.Check" Style="{StaticResource PrimaryButton}" Margin="0,0,6,6" Click="Check_Click"/>
+                            <Button Content="Отменить операцию" Margin="0,0,6,6" Click="Cancel_Click"/>
+                        </WrapPanel>
+                        <TextBlock x:Name="CatalogText" Style="{StaticResource Hint}" Margin="0,2,0,8"/>
+                        <ComboBox x:Name="UpstreamFiles" help:Help.Anchor="Updates.Files" DisplayMemberPath="Label" Margin="0,0,0,6"
+                                  AutomationProperties.Name="Файлы из каталога релизов"/>
+                        <Button Content="Скачать для проверки" help:Help.Anchor="Updates.Download" HorizontalAlignment="Left" Click="Download_Click"/>
+                        <ProgressBar x:Name="Progress" Minimum="0" Maximum="100" Visibility="Collapsed" Margin="0,10,0,0"/>
+                        <TextBlock x:Name="Status" AutomationProperties.LiveSetting="Polite" Foreground="{StaticResource Success}"
+                                   TextWrapping="Wrap" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <local:LocalizationPanel x:Name="Localization"/>
+
+                <Border Style="{StaticResource Section}">
+                    <StackPanel>
+                        <help:LabelWithHelp Text="Установленные комплекты" Topic="Updates.Versions" TextStyle="{StaticResource Heading}"/>
+                        <ListBox x:Name="Versions" help:Help.Anchor="Updates.Versions" AutomationProperties.Name="Комплекты Runtime" DisplayMemberPath="Label" MaxHeight="120"
+                                 Background="{StaticResource ApplicationBackground}" BorderThickness="1"/>
+                        <WrapPanel Margin="0,8,0,0">
+                            <Button Content="Выбрать на следующий запуск" help:Help.Anchor="Updates.Select" Margin="0,0,6,6" Click="Select_Click"/>
+                            <Button Content="Вернуть предыдущий комплект" help:Help.Anchor="Updates.Rollback" Margin="0,0,6,6" Click="Rollback_Click"/>
+                            <Button Content="Импортировать Runtime ZIP" help:Help.Anchor="Updates.ImportZip" Margin="0,0,6,6" Click="Import_Click"/>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Section}">
+                    <StackPanel>
+                        <help:LabelWithHelp Text="Резервные копии" Topic="Updates.Backups" TextStyle="{StaticResource Heading}"/>
+                        <ListBox x:Name="Backups" help:Help.Anchor="Updates.Backups" AutomationProperties.Name="Резервные копии" DisplayMemberPath="Label" MaxHeight="110"
+                                 Background="{StaticResource ApplicationBackground}" BorderThickness="1"/>
+                        <WrapPanel Margin="0,8,0,0">
+                            <Button Content="Сохранить резервную копию" help:Help.Anchor="Updates.Backup" Margin="0,0,6,6" Click="Backup_Click"/>
+                            <Button Content="Восстановить в отдельную папку" Margin="0,0,6,6" Click="Restore_Click"/>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Section}">
+                    <StackPanel>
+                        <help:LabelWithHelp Text="Приложение" Topic="Updates.InstallApp" TextStyle="{StaticResource Heading}"/>
+                        <TextBlock Text="Новая версия ExileDock из проверенного ZIP устанавливается рядом, вместе с копией профиля. Текущая установка не меняется."
+                                   Style="{StaticResource MutedText}"/>
+                        <Button Content="Установить приложение из ZIP" help:Help.Anchor="Updates.InstallApp" HorizontalAlignment="Left" Margin="0,8,0,0" Click="Application_Click"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Section}">
+                    <StackPanel>
+                        <help:LabelWithHelp Text="История обновлений" Topic="Updates.History" TextStyle="{StaticResource Heading}"/>
+                        <ItemsControl x:Name="History" help:Help.Anchor="Updates.History">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}" Style="{StaticResource Hint}" Margin="0,1,0,4"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

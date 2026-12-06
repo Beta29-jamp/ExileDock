@@ -1,0 +1,4 @@
+{
+ "Некорректный путь к Client.txt: {0}": "Invalid path to Client.txt: {0}",
+ "Нет доступа к Client.txt: {0}": "No access to Client.txt: {0}"
+}

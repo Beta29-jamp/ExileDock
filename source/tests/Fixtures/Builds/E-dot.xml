@@ -1,0 +1,8 @@
+<PathOfBuilding2>
+  <Build targetVersion="0_1" level="65" className="Witch" mainSocketGroup="1"/>
+  <Tree activeSpec="1"><Spec treeVersion="0_5" classInternalId="1" ascendClassId="0" nodes=""></Spec></Tree>
+  <Config><Input name="enemyLevel" number="65"/></Config>
+  <Skills activeSkillSet="1"><SkillSet id="1"><Skill enabled="true" mainActiveSkill="1" mainActiveSkillCalcs="1" includeInFullDPS="false"><Gem nameSpec="Contagion" level="15" quality="0" enabled="true"/></Skill></SkillSet></Skills>
+
+  <Calcs><Input name="skill_number" number="1"/></Calcs>
+</PathOfBuilding2>

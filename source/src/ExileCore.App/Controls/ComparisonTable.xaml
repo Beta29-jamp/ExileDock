@@ -1,0 +1,43 @@
+<UserControl x:Class="ExileCore.App.Controls.ComparisonTable"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="Root">
+    <!-- The one comparison table of UI 2.0: characteristic | current | candidate | change. -->
+    <StackPanel>
+        <Grid Margin="0,0,0,4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto" MinWidth="64"/>
+                <ColumnDefinition Width="Auto" MinWidth="64"/>
+                <ColumnDefinition Width="Auto" MinWidth="88"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Характеристика" Style="{StaticResource FieldLabel}"/>
+            <TextBlock Grid.Column="1" Text="Сейчас" Style="{StaticResource FieldLabel}" HorizontalAlignment="Right" Margin="8,0,0,4"/>
+            <TextBlock Grid.Column="2" Text="После" Style="{StaticResource FieldLabel}" HorizontalAlignment="Right" Margin="8,0,0,4"/>
+            <TextBlock Grid.Column="3" Text="Разница" Style="{StaticResource FieldLabel}" HorizontalAlignment="Right" Margin="8,0,0,4"/>
+        </Grid>
+        <Border Style="{StaticResource Divider}" Margin="0,0,0,2"/>
+        <ItemsControl ItemsSource="{Binding Rows, ElementName=Root}" Focusable="False">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Grid Margin="0,3" ToolTip="{Binding Name}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto" MinWidth="64"/>
+                            <ColumnDefinition Width="Auto" MinWidth="64"/>
+                            <ColumnDefinition Width="Auto" MinWidth="88"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{Binding Name}" Style="{StaticResource RowLabel}" FontSize="{StaticResource FontSecondary}"/>
+                        <TextBlock Grid.Column="1" Text="{Binding Before}" Style="{StaticResource RowValue}" FontSize="{StaticResource FontSecondary}"
+                                   Foreground="{StaticResource TextSecondary}" Margin="8,0,0,0"/>
+                        <TextBlock Grid.Column="2" Text="{Binding After}" Style="{StaticResource RowValue}" FontSize="{StaticResource FontSecondary}"
+                                   Margin="8,0,0,0"/>
+                        <TextBlock Grid.Column="3" Text="{Binding Change}" Style="{StaticResource RowValue}" FontSize="{StaticResource FontSecondary}"
+                                   Foreground="{Binding Color}" Margin="8,0,0,0"/>
+                    </Grid>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <TextBlock x:Name="Empty" Text="Нет рассчитанных изменений." Style="{StaticResource Hint}" Margin="0,4,0,0"/>
+    </StackPanel>
+</UserControl>

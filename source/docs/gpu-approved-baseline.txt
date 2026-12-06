@@ -1,0 +1,13 @@
+Fixture: 5153 node records, 6076 edge records, 57 allocated.
+WPF load through dispatcher idle: 317.7 ms.
+WPF camera-to-dispatcher-idle (150 requests, not frame times): median=6.15 ms; p95=10.00 ms; p99=10.91 ms.
+D3D11 load through first accepted Present (tree JSON already cached): 246.8 ms.
+D3D11 stages: CPU scene=113.4 ms; device/swap chain/shaders=95.2 ms; upload=12.2 ms.
+D3D11 Present accepted: 150 in 1.047 s, 143.20/s.
+D3D11 submission + Present duration: median=6.93 ms; p95=7.81 ms; p99=13.90 ms.
+D3D11 CPU submit p95=0.01 ms; max draw calls=10; indices/frame=215460–463284.
+DXGI consecutive presentation intervals (142 samples): median=6.94 ms; p95=6.95 ms; p99=6.95 ms.
+Native HWND input: client hit test, child/parent wheel, anchored zoom, drag, hover, mouse leave, allocate and deallocate passed.
+A separate click-through popup showed node details and the GPU drew a shortest-route overlay. Both cleared on mouse leave without resizing the viewport.
+Resize and hide/show: DXGI accepted a new frame on the same host.
+Cross-application screen FPS, GPU timestamp queries, and PoB2 presentation trace: N/A.

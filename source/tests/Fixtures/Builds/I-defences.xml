@@ -1,0 +1,10 @@
+<PathOfBuilding2>
+  <Build targetVersion="0_1" level="65" className="Witch" mainSocketGroup="1"/>
+  <Tree activeSpec="1"><Spec treeVersion="0_5" classInternalId="1" ascendClassId="0" nodes=""></Spec></Tree>
+  <Config><Input name="enemyLevel" number="65"/><Input name="customMods" string="+500 to Armour
++300 to maximum Energy Shield
++55% to all Elemental Resistances"/></Config>
+
+
+  <Calcs><Input name="skill_number" number="1"/></Calcs>
+</PathOfBuilding2>

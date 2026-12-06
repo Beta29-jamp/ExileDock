@@ -1,0 +1,274 @@
+{
+  "section": "build:smart-trade",
+  "version": 1,
+  "topics": [
+    {
+      "id": "Section.build:smart-trade",
+      "section": "build:smart-trade",
+      "title": "Smart Trade",
+      "what": "Helps you find an item on the trade site that really improves the character, and estimate how much gain you get for the currency spent.",
+      "do": "On the left set the slot, the objective and the budget and prepare the filters for the official trade site. Add the items you found to the queue — ExileDock calculates each of them on your build.",
+      "warning": "ExileDock does not buy items and does not message sellers by itself. The purchase always happens in the game, through your own actions.",
+      "tutorial": "trade.tour"
+    },
+    {
+      "id": "Trade.Hint",
+      "section": "build:smart-trade",
+      "title": "How the search works",
+      "what": "1) Set the slot, the objective and the budget. 2) \"Prepare Filters\" and open the official trade site. 3) Paste the items you found into \"Add the found item\". 4) \"Calculate\" and choose the best one.",
+      "do": "Start with the slot you want to improve."
+    },
+    {
+      "id": "Trade.League",
+      "section": "build:smart-trade",
+      "title": "League",
+      "what": "The league you trade in. Prices and offers differ between leagues.",
+      "do": "Choose a league from the list or type its name. By default the league from the settings is used.",
+      "example": "Standard"
+    },
+    {
+      "id": "Trade.Slot",
+      "section": "build:smart-trade",
+      "title": "Equipment slot",
+      "what": "Which item of the character you want to replace.",
+      "do": "Choose a slot: helmet, ring, weapon of set I or II and so on. The new item is compared with what is in this slot now."
+    },
+    {
+      "id": "Trade.Objective",
+      "section": "build:smart-trade",
+      "title": "Search Objective",
+      "what": "What matters most to you in the new item.",
+      "do": "If you want to kill enemies faster, choose \"Combined DPS\" or \"Full DPS\". If you die often, choose \"Defence · EHP\", \"Life\", \"Energy Shield\" or \"Max physical hit\".",
+      "result": "The prepared filters and the order of the results depend on the objective."
+    },
+    {
+      "id": "Trade.Budget",
+      "section": "build:smart-trade",
+      "title": "Maximum price",
+      "what": "How much you are ready to pay for the item, in divine orbs (Divine Orb).",
+      "do": "Enter a number. Offers more expensive than this amount will not be recommended.",
+      "example": "Ready to spend no more than 10 divine orbs → enter 10.",
+      "mistakes": "ExileDock converts prices in other currencies to divine orbs at a rate. If the rate is unknown, set it in \"Manual rate and diagnostics\"."
+    },
+    {
+      "id": "Trade.Resistance",
+      "section": "build:smart-trade",
+      "title": "Minimum resistances",
+      "what": "Prevents the recommendation of items after which the elemental resistances fall below the given value.",
+      "do": "Enter the value in percent. An empty field means no limit.",
+      "example": "75 is the usual cap of elemental resistances.",
+      "mistakes": "Make sure the goal is reachable: if your resistances are 60% now, the item must add what is missing."
+    },
+    {
+      "id": "Trade.KeepEhp",
+      "section": "build:smart-trade",
+      "title": "Preserve EHP",
+      "what": "When on, offers after which overall survivability (EHP) drops are rejected.",
+      "do": "Turn it on if you do not want to lose defence for the sake of damage."
+    },
+    {
+      "id": "Trade.Mode",
+      "section": "build:smart-trade",
+      "title": "Search mode",
+      "what": "\"Manual\" — only your filters. \"Smart filters\" — ExileDock adds filters for the objective. \"Similar item\" — searches for one similar to the current one. \"Strict upgrade\" — only options that are better than the current one for the objective."
+    },
+    {
+      "id": "Trade.BaseType",
+      "section": "build:smart-trade",
+      "title": "Item base",
+      "what": "The type of item (the base), for example a particular kind of helmet. An empty field means any base for the slot.",
+      "example": "Expert Hunter Hood"
+    },
+    {
+      "id": "Trade.ItemLevel",
+      "section": "build:smart-trade",
+      "title": "Minimum item level (ilvl)",
+      "what": "Item Level is the level of the item that decides which properties could appear on it. It is not the character's level.",
+      "example": "80",
+      "do": "Usually the field can be left empty."
+    },
+    {
+      "id": "Trade.Weights",
+      "section": "build:smart-trade",
+      "title": "Weights",
+      "what": "Seven numbers separated by spaces: how important DPS, EHP, life, shield, resistances, max hit and price are. 0 means ignore.",
+      "example": "1 1 0 0 0 0 0 — only damage and EHP equally. 2 1 0 0 0 0 0 — damage is twice as important as defence.",
+      "do": "If unsure, leave the default value."
+    },
+    {
+      "id": "Trade.Prepare",
+      "section": "build:smart-trade",
+      "title": "Prepare Filters",
+      "what": "Builds the search filters for the official trade site from the slot, the objective and the constraints.",
+      "result": "The filters appear in the field below. \"PoE 2 Trade ↗\" opens the official site already with the category, base, rarity, item level and price. Add the modifier hints on the site by hand in Stat Filters — they are listed in the field. \"Copy\" copies the text of the filters.",
+      "warning": "ExileDock does not bypass the site's restrictions and does not use your account: the site opens in your regular browser."
+    },
+    {
+      "id": "Trade.ItemText",
+      "section": "build:smart-trade",
+      "title": "Add the found item",
+      "what": "Paste the text of an item you found and want to check on your build here.",
+      "do": "Paste the item text (in the game Ctrl+C copies it while hovering). Then enter the seller's price and the currency and press \"To queue\". \"From clipboard\" pastes the text from the clipboard.",
+      "example": "Price: 3, currency: divine. The link to the listing is optional.",
+      "result": "The item goes to the calculation queue."
+    },
+    {
+      "id": "Trade.Library",
+      "section": "build:smart-trade",
+      "title": "Local item library",
+      "what": "The items you saved with the \"To the library\" button here or in the crafting workshop. They are kept only on your computer.",
+      "do": "Select an item and press \"Load\" to check it on the build again."
+    },
+    {
+      "id": "Trade.Rate",
+      "section": "build:smart-trade",
+      "title": "Manual rate",
+      "what": "How many divine orbs one unit of the selected currency costs. It is needed to compare prices in different currencies.",
+      "example": "If 1 exalted costs 0.01 divine, enter 0.01 and press \"Save the rate\".",
+      "do": "If the rate is unknown, offers in this currency do not get the \"per 1 div\" score."
+    },
+    {
+      "id": "Trade.Results",
+      "section": "build:smart-trade",
+      "title": "Results",
+      "what": "Each row is an offer calculated on your build: the gain of damage and defence and the price.",
+      "do": "Sorting changes the order: \"DPS per 1 div\" shows how much damage gain you get for every orb spent. A cheaper item is sometimes a better deal than an expensive one.",
+      "result": "Select a row — the comparison with the current item appears on the right.",
+      "mistakes": "Rejected offers (they did not pass the constraints) are hidden; turn on \"Show Rejected\" to see why.",
+      "tutorial": "comparison.tour"
+    },
+    {
+      "id": "Trade.Comparison",
+      "section": "build:smart-trade",
+      "title": "Comparison with the current item",
+      "what": "The metrics \"Now\" and \"After replacement\": damage, EHP, resistances and others. Green is better, red is worse.",
+      "do": "\"Equip in Planner…\" puts the item into the build after a confirmation. \"Calculation difference\" shows the detailed changes of the calculation. \"To the library\" saves the item.",
+      "tutorial": "comparison.tour"
+    }
+  ],
+  "tutorials": [
+    {
+      "id": "trade.welcome",
+      "kind": "Welcome",
+      "title": "Smart Trade",
+      "target": "build:smart-trade",
+      "group": "Trade",
+      "next": "trade.tour",
+      "steps": [
+        {
+          "title": "What is this section",
+          "text": "\"Smart Trade\" helps you understand which item from the trade site really improves the character and how much it gives for every orb spent.",
+          "icon": "IconTrade"
+        },
+        {
+          "title": "What to prepare",
+          "text": "You need a build with a finished PoB2 calculation and an approximate budget. If ExileDock does not know the rate of some currency, you can set it by hand in \"Manual rate and diagnostics\".",
+          "icon": "IconBuilds"
+        },
+        {
+          "title": "How to start",
+          "text": "Choose a slot, an objective and a maximum price and press \"Prepare Filters\". Then open the official trade site with the \"PoE 2 Trade ↗\" button.",
+          "tip": "The site opens in your regular browser. ExileDock does not log in to your account and does not buy for you.",
+          "icon": "IconTrade"
+        },
+        {
+          "title": "How to read the result",
+          "text": "Paste the items you like into \"Add the found item\" with a price and press \"To queue\", then \"Calculate / Resume\". The comparison with the current item appears on the right.",
+          "icon": "IconCalcs"
+        },
+        {
+          "title": "Common mistakes",
+          "text": "• Forgetting to enter the price and the currency — the offer does not get the \"per 1 div\" score.\n• Looking only at damage — check the resistances and EHP.\n• Searching in another league — check the \"League\" field.",
+          "icon": "IconWarning"
+        }
+      ]
+    },
+    {
+      "id": "trade.tour",
+      "kind": "Tour",
+      "title": "How to find a suitable item on the trade site",
+      "target": "build:smart-trade",
+      "group": "Trade",
+      "requires": "build.calculated",
+      "requiresText": "First import or create a build and wait for the PoB2 calculation. Smart Trade compares items with your current equipment.",
+      "steps": [
+        {
+          "type": "Select",
+          "anchor": "Trade.Slot",
+          "title": "Choose a slot",
+          "text": "Click the \"Equipment slot\" list and choose the item you want to replace.",
+          "example": "Helmet"
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Trade.League",
+          "title": "Check the league",
+          "text": "It must be the league you trade in. It can be chosen from the list or typed."
+        },
+        {
+          "type": "Select",
+          "anchor": "Trade.Objective",
+          "title": "Choose an objective",
+          "text": "If you want to kill faster — \"Combined DPS\". If you die often — \"Defence · EHP\" or \"Life\"."
+        },
+        {
+          "type": "Input",
+          "anchor": "Trade.Budget",
+          "title": "Set a budget",
+          "text": "Enter the maximum price in divine orbs.",
+          "example": "10",
+          "result": "Expensive offers will not appear in the recommendations."
+        },
+        {
+          "type": "Input",
+          "anchor": "Trade.Resistance",
+          "title": "Constraints",
+          "text": "So that the new item does not drop your resistances, enter a minimum in percent. \"Preserve EHP\" forbids items that make defence worse.",
+          "example": "75"
+        },
+        {
+          "type": "Click",
+          "anchor": "Trade.Prepare",
+          "title": "Prepare the filters",
+          "text": "Press \"Prepare Filters\".",
+          "result": "The filters for the official trade site appear below."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Trade.OpenTrade",
+          "title": "Open the official site",
+          "text": "\"PoE 2 Trade ↗\" opens the trade site in the browser with these filters. Find suitable offers there.",
+          "result": "ExileDock buys nothing: you will contact the seller and buy yourself, in the game."
+        },
+        {
+          "type": "Input",
+          "anchor": "Trade.ItemText",
+          "title": "Add the found item",
+          "text": "Paste the item text, then enter the seller's price and the currency and press \"To queue\". If the item is in your clipboard, press \"From clipboard\".",
+          "example": "Price 3, currency divine"
+        },
+        {
+          "type": "Click",
+          "anchor": "Trade.Calculate",
+          "title": "Calculate",
+          "text": "Press \"Calculate / Resume\". PoB2 calculates each item on your build in turn.",
+          "result": "The offers appear in the results list."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Trade.Results",
+          "title": "Compare the candidates",
+          "text": "Sort by \"DPS per 1 div\" to see where the gain per orb is larger. Select a row.",
+          "when": "trade.hasResults",
+          "otherwise": "The calculated offers appear here. If the list is empty, add items to the queue and press \"Calculate / Resume\"."
+        },
+        {
+          "type": "Completion",
+          "anchor": "Trade.Comparison",
+          "title": "Choose an option",
+          "text": "On the right you can see how the character changes. If the option suits you, buy the item in the game. \"Equip in Planner…\" puts it into the build after your confirmation."
+        }
+      ]
+    }
+  ]
+}

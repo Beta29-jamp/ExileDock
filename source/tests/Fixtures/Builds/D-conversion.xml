@@ -1,0 +1,8 @@
+<PathOfBuilding2>
+  <Build targetVersion="0_1" level="65" className="Ranger" mainSocketGroup="1"/>
+  <Tree activeSpec="1"><Spec treeVersion="0_5" classInternalId="2" ascendClassId="0" nodes=""></Spec></Tree>
+  <Config><Input name="enemyLevel" number="65"/><Input name="customMods" string="50% of Physical Damage Converted to Lightning Damage"/></Config>
+
+
+  <Calcs><Input name="skill_number" number="1"/></Calcs>
+</PathOfBuilding2>

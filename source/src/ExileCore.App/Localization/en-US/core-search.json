@@ -1,0 +1,12 @@
+{
+ "{0}: в комбинациях {1} из {2} кандидатов (отбор по разным показателям).": "{0}: {1} of {2} candidates are in the combinations (selected by different metrics).",
+ "Жадный поиск": "Greedy search",
+ "Локальный поиск": "Local search",
+ "Нет кандидатов": "No candidates",
+ "Нет ни одного допустимого кандидата: проверьте цены, слоты и бюджет.": "There is no valid candidate: check the prices, the slots and the budget.",
+ "Одиночные замены": "Single replacements",
+ "Поиск остановлен до расчёта исходной экипировки.": "The search was stopped before the original equipment was calculated.",
+ "Пространство больше лимита расчётов: выполнен эвристический поиск.": "The space is larger than the calculation limit: a heuristic search was run.",
+ "Расчёт исходной экипировки": "Calculation of the original equipment",
+ "Часть расчётов не выполнена, поэтому перебор неполный.": "Some of the calculations were not completed, so the enumeration is incomplete."
+}

@@ -1,0 +1,26 @@
+Item Class: Bows
+Rarity: Rare
+Wrath Bane
+Dualstring Bow
+--------
+Quality: +20% (augmented)
+Physical Damage: 48-88 (augmented)
+Fire Damage: 1-3
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.15
+--------
+Requires: Level 28, 52 Dex
+--------
+Sockets: S S
+--------
+Item Level: 36
+--------
+32% increased Physical Damage (rune)
+--------
++50% Surpassing chance to fire an additional Arrow (implicit)
+--------
+78% increased Physical Damage
+Adds 1 to 3 Fire Damage
++120 to Accuracy Rating
+Leeches 5.8% of Physical Damage as Mana
+Gain 13 Mana per enemy killed

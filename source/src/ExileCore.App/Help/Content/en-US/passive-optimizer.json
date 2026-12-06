@@ -1,0 +1,280 @@
+{
+  "section": "build:optimizer",
+  "version": 1,
+  "topics": [
+    {
+      "id": "Section.build:optimizer",
+      "section": "build:optimizer",
+      "title": "Passives & Attributes",
+      "what": "The optimizer calculates several variants of changing the build on PoB2 and compares them: paths on the passive tree, the choice of attributes, items and whole build variants.",
+      "do": "Choose a tool and an objective, set a point budget and press \"Calculate\". Nothing is applied by itself: the result is first shown in a table.",
+      "tutorial": "optimizer.passives"
+    },
+    {
+      "id": "Optimizer.Tool",
+      "section": "build:optimizer",
+      "title": "Tool",
+      "what": "\"Items\" — compare items from the clipboard or the queue. \"Passives and routes\" — find worthwhile paths on the tree. \"Attributes\" — choose strength, dexterity or intelligence for the attribute nodes. \"Build variants\" — compare with another saved build."
+    },
+    {
+      "id": "Optimizer.Objective",
+      "section": "build:optimizer",
+      "title": "Objective",
+      "what": "Which metric to improve: combined DPS, Full DPS, defence (EHP), maximum physical hit, life, mana savings, one of the attributes or a balanced option.",
+      "example": "Not enough damage → \"Combined DPS\". You die often → \"Defence · EHP\"."
+    },
+    {
+      "id": "Optimizer.Points",
+      "section": "build:optimizer",
+      "title": "Point budget",
+      "what": "How many free passive points can be spent.",
+      "example": "If you have 5 free passive points, enter 5. The program will look for paths that can be allocated within that amount.",
+      "mistakes": "A number larger than the points that are really free gives paths you cannot take in the game."
+    },
+    {
+      "id": "Optimizer.Limit",
+      "section": "build:optimizer",
+      "title": "Calculation limit",
+      "what": "The maximum number of variants to calculate on PoB2. More means a more exact search but a longer one.",
+      "example": "24"
+    },
+    {
+      "id": "Optimizer.Time",
+      "section": "build:optimizer",
+      "title": "Time budget",
+      "what": "The maximum number of seconds the search lasts. When the time is up, the results already found are shown.",
+      "example": "90"
+    },
+    {
+      "id": "Optimizer.PassiveMode",
+      "section": "build:optimizer",
+      "title": "Tree points",
+      "what": "What the new nodes belong to: \"Regular\" — shared passives, \"Weapon I\" or \"Weapon II\" — the points of a weapon set (they work only while the character holds that set)."
+    },
+    {
+      "id": "Optimizer.MinAttributes",
+      "section": "build:optimizer",
+      "title": "Minimum attributes",
+      "what": "Three numbers separated by spaces: the minimum strength, dexterity and intelligence that must remain after the change.",
+      "example": "0 50 150"
+    },
+    {
+      "id": "Optimizer.Weights",
+      "section": "build:optimizer",
+      "title": "Weights",
+      "what": "Three numbers: how important DPS, EHP and attributes are for the \"Balanced\" objective.",
+      "example": "1 1 0 — damage and defence equally."
+    },
+    {
+      "id": "Optimizer.NodeText",
+      "section": "build:optimizer",
+      "title": "Nodes",
+      "what": "For \"Passives and routes\" — a node number or a part of the name; an empty field runs the ranking of all the available routes. For \"Attributes\" — the numbers of the attribute nodes separated by spaces.",
+      "do": "The easiest way: on the tree hover over a node and press F9 — the number is filled in by itself."
+    },
+    {
+      "id": "Optimizer.ItemText",
+      "section": "build:optimizer",
+      "title": "Item to compare",
+      "what": "The item text from the game for the \"Items\" tool.",
+      "do": "Press \"From clipboard\" after Ctrl+C in the game, or \"Add to queue\" to compare several items. \"Take the item off\" shows what happens if the slot is left empty."
+    },
+    {
+      "id": "Optimizer.SavedBuild",
+      "section": "build:optimizer",
+      "title": "Build to compare",
+      "what": "For the \"Build variants\" tool — the second saved build that the current one is compared with.",
+      "do": "\"Combat conditions of the original build\" calculates both builds with the same combat settings — that makes the comparison fairer."
+    },
+    {
+      "id": "Optimizer.Candidates",
+      "section": "build:optimizer",
+      "title": "Candidates",
+      "what": "Each row is a calculated variant: \"Δ DPS\", \"Δ Full DPS\" and \"Δ EHP\" are the changes of damage and defence, \"Points\" is how many passive points are needed, \"Score\" is the result for the chosen objective.",
+      "do": "Select a row — the details appear below. \"On the tree\" highlights the nodes of the path on the passive tree.",
+      "warning": "The gain is shown for the whole path, not for a single node. The intermediate nodes of the path may give nothing useful by themselves.",
+      "tutorial": "comparison.tour"
+    }
+  ],
+  "tutorials": [
+    {
+      "id": "optimizer.welcome",
+      "kind": "Welcome",
+      "title": "Passives & Attributes",
+      "target": "build:optimizer",
+      "group": "Improvements",
+      "next": "optimizer.passives",
+      "steps": [
+        {
+          "title": "What is this section",
+          "text": "The optimizer checks the variants of changing the build with a PoB2 calculation: which paths on the tree to take, which attribute to choose in the attribute nodes, whether it gets better with another item.",
+          "icon": "IconOptimize"
+        },
+        {
+          "title": "How to start",
+          "text": "Choose a tool (\"Passives and routes\", \"Attributes\", \"Items\" or \"Build variants\"), an objective and a point budget. Then press \"Calculate\".",
+          "icon": "IconPassives"
+        },
+        {
+          "title": "How to read the result",
+          "text": "The table holds the variants found: the change of damage and defence and how many points are needed. To change something in the build, select a row and press \"Apply…\" — the change happens only after a confirmation.",
+          "icon": "IconCalcs"
+        },
+        {
+          "title": "Important",
+          "text": "The damage gain of a single node is not the same as the gain of the whole path. Judge the path as a whole: the intermediate nodes cost points too.",
+          "icon": "IconWarning"
+        }
+      ]
+    },
+    {
+      "id": "optimizer.passives",
+      "kind": "Tour",
+      "title": "How to find useful passive skills",
+      "target": "build:optimizer",
+      "group": "Improvements",
+      "requires": "build.calculated",
+      "requiresText": "First open a build and wait for the PoB2 calculation: the optimizer compares the variants with the current state.",
+      "steps": [
+        {
+          "type": "Select",
+          "anchor": "Optimizer.Tool",
+          "title": "Choose a tool",
+          "text": "Choose \"Passives and routes\"."
+        },
+        {
+          "type": "Input",
+          "anchor": "Optimizer.Points",
+          "title": "How many points are free",
+          "text": "Enter the number of free passive points.",
+          "example": "5",
+          "result": "Paths that fit within this number will be searched for."
+        },
+        {
+          "type": "Select",
+          "anchor": "Optimizer.Objective",
+          "title": "Objective",
+          "text": "Choose what to improve: for example, \"Combined DPS\" or \"Defence · EHP\"."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Optimizer.NodeText",
+          "title": "A specific node or all the paths",
+          "text": "Leave the field empty to get a ranking of all the available routes. Or enter a node number — F9 on the tree fills it in. \"Node refund\" checks what happens if you remove a node; \"Alternative routes\" shows other paths to the same goal."
+        },
+        {
+          "type": "Click",
+          "anchor": "Optimizer.Run",
+          "title": "Run the search",
+          "text": "Press \"Calculate\". The search stops by itself at the calculation or time limit; \"Cancel\" interrupts it.",
+          "result": "The variants found appear in the table."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Optimizer.Candidates",
+          "title": "Compare the paths",
+          "text": "Look at \"Δ DPS\" or \"Δ EHP\" and at the \"Points\" column. If you turn on \"Per point\" in \"Constraints and weights\", the score is counted per point — that makes it easier to find the most worthwhile paths.",
+          "when": "optimizer.hasResults",
+          "otherwise": "The results appear here after \"Calculate\"."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Optimizer.OnTree",
+          "title": "Look at the tree",
+          "text": "\"On the tree\" highlights the nodes of the selected path on the passive tree. The camera and the build do not change."
+        },
+        {
+          "type": "Completion",
+          "anchor": "Optimizer.Apply",
+          "title": "Apply after checking",
+          "text": "\"Apply…\" allocates the path in the build only after a confirmation. \"Save the option\" saves the result without changing the current build."
+        }
+      ]
+    },
+    {
+      "id": "optimizer.attributes",
+      "kind": "Tour",
+      "title": "How to choose strength, dexterity and intelligence",
+      "target": "build:optimizer",
+      "group": "Improvements",
+      "requires": "build.calculated",
+      "requiresText": "First open a build with allocated attribute nodes and wait for the PoB2 calculation.",
+      "steps": [
+        {
+          "type": "Info",
+          "title": "What attribute nodes are",
+          "text": "Some nodes of the tree let you choose an attribute: strength, dexterity or intelligence. This tool helps you decide which choice suits your character better.",
+          "example": "A skill requires 150 intelligence and the character has 140. The optimizer helps compare which nodes are best switched to intelligence."
+        },
+        {
+          "type": "Select",
+          "anchor": "Optimizer.Tool",
+          "title": "Choose \"Attributes\"",
+          "text": "In the \"Tool\" list choose \"Attributes\"."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Optimizer.NodeText",
+          "title": "Nodes",
+          "text": "Enter the numbers of the attribute nodes separated by spaces. If there are several nodes, their combinations are checked."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Optimizer.MinAttributes",
+          "title": "Minimum attributes",
+          "text": "In \"Constraints and weights\" set how much strength, dexterity and intelligence must remain — three numbers separated by spaces. The \"Requirements\" tick rejects the variants in which attributes for items and gems are lacking.",
+          "example": "0 50 150"
+        },
+        {
+          "type": "Click",
+          "anchor": "Optimizer.Run",
+          "title": "Compare",
+          "text": "Press \"Calculate\"."
+        },
+        {
+          "type": "Completion",
+          "anchor": "Optimizer.Candidates",
+          "title": "Check the result",
+          "text": "Compare the change of damage and defence of the variants. If there are no suitable solutions, the optimizer cannot remove the lack of attributes — then look for attributes on items."
+        }
+      ]
+    },
+    {
+      "id": "optimizer.items",
+      "kind": "Tour",
+      "title": "How to compare an item from the game with the current one",
+      "target": "build:optimizer",
+      "group": "Improvements",
+      "requires": "build.calculated",
+      "requiresText": "First open a build and wait for the PoB2 calculation.",
+      "steps": [
+        {
+          "type": "Select",
+          "anchor": "Optimizer.Tool",
+          "title": "The \"Items\" tool",
+          "text": "Choose \"Items\". The \"Compare\" button in the \"Equipment\" section opens this tool by itself."
+        },
+        {
+          "type": "Input",
+          "anchor": "Optimizer.ItemText",
+          "title": "Paste the item",
+          "text": "Copy an item in the game (Ctrl+C) and press \"From clipboard\" or paste the text into the field. For several items press \"Add to queue\".",
+          "result": "The slot to compare against is chosen in the list next to the field."
+        },
+        {
+          "type": "Click",
+          "anchor": "Optimizer.Run",
+          "title": "Calculate",
+          "text": "Press \"Calculate\".",
+          "result": "A row with the changes of damage and defence appears in the table."
+        },
+        {
+          "type": "Completion",
+          "anchor": "Optimizer.Details",
+          "title": "Details",
+          "text": "Select a row — all the changes of the stats appear here. Green is better, red is worse. \"Apply…\" equips the item only after a confirmation."
+        }
+      ]
+    }
+  ]
+}

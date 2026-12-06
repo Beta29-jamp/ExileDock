@@ -1,0 +1,170 @@
+{
+  "section": "page:updates",
+  "version": 1,
+  "topics": [
+    {
+      "id": "Section.page:updates",
+      "section": "page:updates",
+      "title": "Updates",
+      "what": "The calculation core is used to calculate the stats of your character. After new game patches the core and the game data may need an update. Here it is done safely.",
+      "do": "Press \"Check PoB2 releases\" to learn about new versions. Installation is always manual and only after the checks.",
+      "warning": "ExileDock does not download or install updates by itself. A backup of builds and settings is made before every switch — this cannot be turned off.",
+      "tutorial": "updates.tour"
+    },
+    {
+      "id": "Updates.Current",
+      "section": "page:updates",
+      "title": "Current Runtime",
+      "what": "The Runtime is the bundle of the calculation core: Path of Building 2, LuaJIT (a fast interpreter of the Lua language that PoB2 is written in) and the game data. The active version and its state are shown here."
+    },
+    {
+      "id": "Updates.Upstream",
+      "section": "page:updates",
+      "title": "New Runtime",
+      "what": "The latest version of Path of Building 2 found in the official release catalog.",
+      "when": "updates.checked",
+      "otherwise": "The installed version of the calculation core is in use now. Press \"Check PoB2 releases\" to find out whether new versions are available."
+    },
+    {
+      "id": "Updates.Components",
+      "section": "page:updates",
+      "title": "Application components",
+      "what": "What the current installation consists of: the application, PoB2, LuaJIT and the game data — with versions and compatibility state."
+    },
+    {
+      "id": "Updates.Channel",
+      "section": "page:updates",
+      "title": "Update channel",
+      "what": "Stable is the recommended mode for most users. It uses the versions that passed the mandatory ExileDock compatibility checks. Preview is an experimental mode: pre-release PoB2 versions are shown, and they may contain incompatible changes.",
+      "do": "Keep Stable if you are not sure. Choose Preview only to try new versions; switching the bundle still goes through all the checks."
+    },
+    {
+      "id": "Updates.Order",
+      "section": "page:updates",
+      "title": "Installation order",
+      "what": "Download → integrity check → PoB2 test on a reference build → mandatory backup → your confirmation → installation at the next start.",
+      "result": "If any check fails, the bundle is not offered for installation."
+    },
+    {
+      "id": "Updates.Localization",
+      "section": "page:updates",
+      "title": "Russian localization",
+      "what": "A language pack with the official Russian names of the game. It is ready to use and works offline: you do not build it yourself, install Python or point to the game folder.",
+      "do": "A new pack comes with an ExileDock update or as a signed file: press \"Install pack from file…\", choose it, then restart ExileDock. \"Restore previous pack\" is a rollback."
+    },
+    {
+      "id": "Updates.Check",
+      "section": "page:updates",
+      "title": "Check and download",
+      "what": "\"Check PoB2 releases\" gets the list of versions from the official catalog. \"Download for checking\" downloads the selected file and checks it — this is not yet an installation.",
+      "do": "\"Cancel the operation\" interrupts a check or a download."
+    },
+    {
+      "id": "Updates.Versions",
+      "section": "page:updates",
+      "title": "Installed bundles",
+      "what": "The Runtime bundles that are on the computer.",
+      "do": "\"Select for the next start\" turns on the selected bundle after a restart. \"Restore the previous bundle\" is a rollback: if problems appeared after an update, you can go back to the previous compatible version. \"Import Runtime ZIP\" adds a bundle from a file.",
+      "warning": "Before a rollback read the warnings: builds saved by the newer version may differ."
+    },
+    {
+      "id": "Updates.Backups",
+      "section": "page:updates",
+      "title": "Backups",
+      "what": "A backup is the saved builds and settings at the moment of the switch. It is created automatically before every switch of the bundle.",
+      "do": "\"Save a backup\" creates a copy by hand. \"Restore to a separate folder\" unpacks the copy alongside, overwriting nothing."
+    },
+    {
+      "id": "Updates.InstallApp",
+      "section": "page:updates",
+      "title": "Application update",
+      "what": "A new ExileDock version from a verified ZIP is installed alongside the current one, together with a copy of the profile. The current installation does not change."
+    },
+    {
+      "id": "Updates.History",
+      "section": "page:updates",
+      "title": "Update history",
+      "what": "What was switched, checked and restored, and when."
+    }
+  ],
+  "tutorials": [
+    {
+      "id": "updates.welcome",
+      "kind": "Welcome",
+      "title": "Updates",
+      "target": "page:updates",
+      "group": "System",
+      "next": "updates.tour",
+      "steps": [
+        {
+          "title": "What is this section",
+          "text": "The calculation core is used to calculate the stats of your character. After new game patches the core and the game data may need an update.",
+          "icon": "IconUpdates"
+        },
+        {
+          "title": "Basic concepts",
+          "text": "• Runtime — the bundle of the calculation core: PoB2, LuaJIT and the game data.\n• Stable — verified versions, Preview — experimental ones.\n• Backup — the builds and settings at the moment of the switch.\n• Rollback — a return to the previous bundle.",
+          "icon": "IconInfo"
+        },
+        {
+          "title": "Safety",
+          "text": "Nothing is installed by itself. Every bundle goes through the download, the integrity check and the PoB2 test, then a backup is created, and only after your confirmation is the bundle turned on at the next start.",
+          "tip": "Learning in this section downloads and installs nothing.",
+          "icon": "IconCheck"
+        }
+      ]
+    },
+    {
+      "id": "updates.tour",
+      "kind": "Tour",
+      "title": "How to update ExileDock safely",
+      "target": "page:updates",
+      "group": "System",
+      "steps": [
+        {
+          "type": "Highlight",
+          "anchor": "Updates.Current",
+          "title": "What is installed now",
+          "text": "The active version of the calculation core and its state."
+        },
+        {
+          "type": "Click",
+          "anchor": "Updates.Check",
+          "title": "Check for updates",
+          "text": "Press \"Check PoB2 releases\". It only requests the list of versions — nothing is downloaded.",
+          "result": "The version that was found appears at the top right."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Updates.Components",
+          "title": "What changed",
+          "text": "Compare the versions of the components: the application, PoB2, LuaJIT and the game data."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Updates.Channel",
+          "title": "Channel",
+          "text": "Stable — verified versions, recommended for most people. Preview — experimental PoB2 releases."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Updates.Download",
+          "title": "Download for checking",
+          "text": "If an update is available, choose the file and press \"Download for checking\". ExileDock checks the integrity and tests PoB2 on a reference build. This is not yet an installation."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Updates.Versions",
+          "title": "Confirm the installation",
+          "text": "The verified bundle appears in this list. \"Select for the next start\" turns it on after a restart — a backup is created before that. If something goes wrong, \"Restore the previous bundle\" reverts the changes."
+        },
+        {
+          "type": "Completion",
+          "anchor": "Updates.Backups",
+          "title": "Backups",
+          "text": "The copies of builds and settings are kept here. \"Restore to a separate folder\" unpacks a copy alongside, overwriting nothing."
+        }
+      ]
+    }
+  ]
+}

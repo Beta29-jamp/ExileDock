@@ -1,0 +1,180 @@
+{
+  "section": "build:passives",
+  "version": 1,
+  "topics": [
+    {
+      "id": "Section.build:passives",
+      "section": "build:passives",
+      "title": "The passive skill tree",
+      "what": "Passive skills are permanent bonuses that the character gets for level-up points. The nodes are allocated along a connected network from the class's starting point.",
+      "do": "Drag the tree with the left mouse button, zoom with the wheel. A click on a free node allocates the path to it, a click on an allocated one removes the node.",
+      "result": "After every change PoB2 recalculates the character; the camera and the nodes that are already allocated do not change.",
+      "tutorial": "passives.tour"
+    },
+    {
+      "id": "PassiveTree.Navigation",
+      "section": "build:passives",
+      "title": "How to move the tree",
+      "what": "Controls of the tree view.",
+      "do": "Hold the left mouse button and drag — the tree moves. The mouse wheel zooms in and out. The \"−\" and \"+\" buttons do the same, and \"Fit\" shows the whole tree.",
+      "result": "Moving and zooming do not change the build and do not start a calculation."
+    },
+    {
+      "id": "PassiveTree.Canvas",
+      "section": "build:passives",
+      "title": "Tree nodes",
+      "what": "Hover over a node — its description appears. A left click on an unallocated node allocates the shortest path to it, on an allocated one — removes it together with the nodes that depend on it.",
+      "do": "If you want to compare a node with other options, hover over it and press F9 — the optimizer opens with this node.",
+      "warning": "Nodes can be changed only on tree version 0.5; on other versions ExileDock says so above the tree."
+    },
+    {
+      "id": "PassiveTree.Search",
+      "section": "build:passives",
+      "title": "Tree search",
+      "what": "Searches nodes by name or by the text of the property.",
+      "do": "Enter a word and press Enter or \"Find\". \"Reset\" removes the highlight of what was found.",
+      "example": "\"Lightning\" highlights the nodes with lightning damage."
+    },
+    {
+      "id": "PassiveTree.WeaponSet",
+      "section": "build:passives",
+      "title": "Weapon set points",
+      "what": "Some passive points can be tied to a weapon set: they work only while the character holds that set.",
+      "do": "Choose \"Shared passives\", \"Weapon Set 1\" or \"Weapon Set 2\", then allocate nodes. The nodes go to the selected set.",
+      "example": "In weapon set 1 — nodes for bow damage, in set 2 — for defence with a shield."
+    },
+    {
+      "id": "PassiveTree.Attribute",
+      "section": "build:passives",
+      "title": "Attribute nodes",
+      "what": "Some nodes let you choose one of the attributes: strength, dexterity or intelligence.",
+      "do": "Click such a node — an attribute selection window appears. A quick way: hold a key and click the node: 2 or S — strength, 3 or D — dexterity, 1 or I — intelligence. A right click on an allocated attribute node cycles the attribute.",
+      "example": "Not enough intelligence for the gems? Switch a couple of attribute nodes to intelligence and check the warnings on the \"Overview\"."
+    },
+    {
+      "id": "PassiveTree.Reset",
+      "section": "build:passives",
+      "title": "Reset the tree",
+      "what": "Removes all the allocated passives, including both weapon sets.",
+      "warning": "Before the reset the application asks for a confirmation. If you want to keep the current tree, first make a copy of the build."
+    },
+    {
+      "id": "PassiveTree.Spec",
+      "section": "build:passives",
+      "title": "Tree variants",
+      "what": "If a build from Path of Building has several tree variants (for example, for different levels), you can switch between them here.",
+      "result": "The list appears only if there is more than one variant."
+    },
+    {
+      "id": "PassiveTree.Focus",
+      "section": "build:passives",
+      "title": "Tree full screen",
+      "what": "Hides the menu and the headers so that the tree takes the whole window.",
+      "do": "Press the button or F11. Exit with the same button, F11 or Esc."
+    },
+    {
+      "id": "PassiveTree.Keystone",
+      "section": "build:passives",
+      "title": "Keystone passives",
+      "what": "A keystone passive (Keystone) is a big node that strongly changes the character's mechanics, often with a downside in exchange for an upside.",
+      "warning": "Read the whole description before allocating: keystone passives can turn off whole sources of defence or damage."
+    }
+  ],
+  "tutorials": [
+    {
+      "id": "passives.welcome",
+      "kind": "Welcome",
+      "title": "Passives",
+      "target": "build:passives",
+      "group": "Character",
+      "next": "passives.tour",
+      "steps": [
+        {
+          "title": "What is this section",
+          "text": "The passive skill tree: every node gives a permanent bonus. The points are allocated from the class's starting point along connected nodes.",
+          "icon": "IconPassives"
+        },
+        {
+          "title": "How to control it",
+          "text": "Drag the tree with the left mouse button, zoom with the wheel. \"Fit\" shows the whole tree. Hover over a node to read its description.",
+          "tip": "F11 expands the tree to the full screen, Esc brings it back.",
+          "icon": "IconPassives"
+        },
+        {
+          "title": "Allocating nodes",
+          "text": "A click on a free node allocates the path to it. A click on an allocated one removes it together with the dependent nodes. Attribute nodes offer a choice of strength, dexterity or intelligence.",
+          "icon": "IconCheck"
+        },
+        {
+          "title": "Common mistakes",
+          "text": "• Nodes were allocated to the wrong weapon set — check the switch above the tree.\n• Resetting the whole tree without a copy of the build.\n• A keystone passive was chosen without reading the description.",
+          "icon": "IconWarning"
+        }
+      ]
+    },
+    {
+      "id": "passives.tour",
+      "kind": "Tour",
+      "title": "How to use the passive skill tree",
+      "target": "build:passives",
+      "group": "Character",
+      "requires": "build.loaded",
+      "requiresText": "First import or create a build — the tree shows its class and the allocated nodes.",
+      "steps": [
+        {
+          "type": "Highlight",
+          "anchor": "PassiveTree.Canvas",
+          "title": "The tree",
+          "text": "Hold the left mouse button and drag to move the tree. The wheel zooms in and out. Hover over a node — a description appears.",
+          "result": "Moving and zooming do not change the build."
+        },
+        {
+          "type": "Click",
+          "anchor": "PassiveTree.Fit",
+          "title": "Show the whole tree",
+          "text": "Press \"Fit\" if you lost the place you need. The tree fits into the window entirely."
+        },
+        {
+          "type": "Input",
+          "anchor": "PassiveTree.Search",
+          "title": "Find a node",
+          "text": "Enter a name or a property and press Enter.",
+          "example": "Energy Shield",
+          "result": "The matching nodes are highlighted and the search result appears to the right of the buttons."
+        },
+        {
+          "type": "Info",
+          "anchor": "PassiveTree.Canvas",
+          "title": "Allocate and remove a node",
+          "text": "A click on a free node allocates the shortest path to it — as many points are needed as there are nodes in the path. A click on an allocated node removes it together with the nodes that lose their connection without it.",
+          "result": "The node counter at the top right changes and PoB2 recalculates the character."
+        },
+        {
+          "type": "Info",
+          "anchor": "PassiveTree.Canvas",
+          "title": "Attribute nodes",
+          "text": "A click on an attribute node opens a choice: strength, dexterity or intelligence. Quick way: hold 2 (S) — strength, 3 (D) — dexterity, 1 (I) — intelligence — and click the node.",
+          "example": "Not enough intelligence for a gem → switch the attribute nodes to intelligence and check the \"Overview\"."
+        },
+        {
+          "type": "Select",
+          "anchor": "PassiveTree.WeaponSet",
+          "title": "Weapon sets",
+          "text": "Choose where to allocate nodes: \"Shared passives\", \"Weapon Set 1\" or \"Weapon Set 2\". The nodes of a set work only while the character holds that weapon set."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "PassiveTree.Reset",
+          "title": "Reset the tree",
+          "text": "Removes all the nodes, including both weapon sets. A confirmation appears before the reset."
+        },
+        {
+          "type": "Completion",
+          "anchor": "PassiveTree.Focus",
+          "title": "Full screen",
+          "text": "The button (or F11) removes the menu and the headers so that the tree takes the whole window. Esc brings back the usual view. \"Optimization → Passives & Attributes\" can find worthwhile nodes automatically."
+        }
+      ]
+    }
+  ]
+}

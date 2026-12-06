@@ -1,0 +1,20 @@
+{
+ "DPS за 1 бож. сф. —": "DPS per 1 div —",
+ "EHP снижается или недоступен": "EHP drops or is unavailable",
+ "PoB2 отклонил применение": "PoB2 rejected the change",
+ "PoB2: +{0:0.####} {1}; выбрать фильтр вручную": "PoB2: +{0:0.####} {1}; choose the filter by hand",
+ "{0} DPS за 1 бож. сф.": "{0} DPS per 1 div",
+ "{0}: минимум {1} не достигнут": "{0}: the minimum {1} was not reached",
+ "Бюджет не проверен: нет цены в божественных сферах": "The budget was not checked: there is no price in divine orbs",
+ "Дороже бюджета": "Over budget",
+ "Другая база": "Another base",
+ "Другая редкость": "Another rarity",
+ "Переключите активный комплект оружия для оценки этого слота": "Switch the active weapon set to evaluate this slot",
+ "Сопротивление стихиям ниже {0}% или неизвестно": "Elemental resistance is below {0}% or unknown",
+ "Уровень предмета не подтверждён": "The item level is not confirmed",
+ "Целевой показатель не вырос": "The target metric did not grow",
+ "Цена неизвестна": "Price unknown",
+ "здоровье": "life",
+ "сопротивление хаосу": "chaos resistance",
+ "энергетический щит": "energy shield"
+}

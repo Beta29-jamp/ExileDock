@@ -1,0 +1,17 @@
+{
+ "В выпуске отсутствуют обязательные файлы приложения.": "The release lacks required application files.",
+ "Версия EXE отличается от доверенного манифеста.": "The EXE version differs from the trusted manifest.",
+ "Для этой сборки приложения требуется подписанный манифест доверенного издателя.": "This application build requires a signed manifest of a trusted publisher.",
+ "Комплект уже находится в каталоге: {0}": "The bundle is already in the catalog: {0}",
+ "Манифест приложения пуст.": "The application manifest is empty.",
+ "Недопустимая запись установочного архива.": "An invalid entry of the installation archive.",
+ "Недостаточно места для отдельной установки.": "Not enough space for a separate installation.",
+ "Подпись выпуска приложения не прошла проверку.": "The signature of the application release failed verification.",
+ "Превышен лимит распаковки приложения.": "The unpacking limit of the application was exceeded.",
+ "Размер манифеста приложения или подписи недопустим.": "The size of the application manifest or signature is not allowed.",
+ "Размер установочного архива недопустим.": "The size of the installation archive is not allowed.",
+ "Размер файла в архиве изменился.": "The file size in the archive changed.",
+ "Слишком много файлов в выпуске.": "Too many files in the release.",
+ "Установочный архив не соответствует доверенному манифесту.": "The installation archive does not match the trusted manifest.",
+ "Файл в архиве обрезан.": "The file in the archive is truncated."
+}

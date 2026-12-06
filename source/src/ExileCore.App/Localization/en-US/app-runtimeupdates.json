@@ -1,0 +1,7 @@
+{
+ "Дерево или набор правил крафта отличается от проверенного среза.": "The tree or the set of crafting rules differs from the verified snapshot.",
+ "Контрольный билд отсутствует.": "The reference build is missing.",
+ "Не удалось прочитать состояние обновления. Запущен комплект из дистрибутива.": "The update state could not be read. The bundle from the distribution was started.",
+ "Проверка runtime требует ExileDock для Windows x64.": "The runtime check needs ExileDock for Windows x64.",
+ "Расчётная схема или контрольные значения PoB2 отличаются.": "The calculation schema or the PoB2 reference values differ."
+}

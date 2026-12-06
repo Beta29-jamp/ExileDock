@@ -1,0 +1,26 @@
+Item Class: Rings
+Rarity: Rare
+Storm Circle
+Gold Ring
+--------
+Quality (Fire Modifiers): +20% (augmented)
+--------
+Requires: Level 60
+--------
+Item Level: 80
+--------
+{ Implicit Modifier }
+8(6-15)% increased Rarity of Items found
+--------
+{ Prefix Modifier "Blazing" (Tier: 1) — Damage, Elemental, Fire — 20% Increased }
+30(27-30)% increased Fire Damage
+{ Prefix Modifier "Zaffre" (Tier: 1) — Mana }
++169(165-179) to maximum Mana
+{ Prefix Modifier "Honed" (Tier: 1) — Damage, Physical, Attack }
+Adds 15(12-19) to 31(22-32) Physical Damage to Attacks
+{ Suffix Modifier "of Lightning" (Tier: 2) — Elemental, Lightning, Resistance }
++39(36-40)% to Lightning Resistance
+{ Suffix Modifier "of the Prism" (Tier: 3) — Elemental, Fire, Cold, Lightning, Resistance — 20% Increased }
++11(9-11)% to all Elemental Resistances
+{ Suffix Modifier "of Plunder" (Tier: 1) }
+16(15-18)% increased Rarity of Items found

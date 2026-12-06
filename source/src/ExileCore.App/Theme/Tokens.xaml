@@ -1,0 +1,141 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <!--
+        ExileDock UI 2.0 design tokens. Every colour, size and font of the application comes from here;
+        views reference these keys and never repeat the literal values. Theme/Palette.cs mirrors the colours
+        for the few places that build brushes in code.
+    -->
+
+    <!-- Surfaces -->
+    <Color x:Key="ApplicationBackgroundColor">#141414</Color>
+    <Color x:Key="SidebarBackgroundColor">#191919</Color>
+    <Color x:Key="PanelBackgroundColor">#202020</Color>
+    <Color x:Key="SecondaryPanelBackgroundColor">#252525</Color>
+    <Color x:Key="ControlBackgroundColor">#292929</Color>
+    <Color x:Key="HoverBackgroundColor">#303030</Color>
+    <Color x:Key="SelectedBackgroundColor">#393126</Color>
+
+    <!-- Borders -->
+    <Color x:Key="BorderDefaultColor">#404040</Color>
+    <Color x:Key="BorderSubtleColor">#333333</Color>
+    <Color x:Key="BorderSelectedColor">#9E8453</Color>
+    <Color x:Key="BorderAccentSubtleColor">#665839</Color>
+
+    <!-- Accent -->
+    <Color x:Key="AccentGoldColor">#D5B579</Color>
+    <Color x:Key="AccentGoldLightColor">#E2C47D</Color>
+    <Color x:Key="AccentGoldDarkColor">#9E8453</Color>
+
+    <!-- Text -->
+    <Color x:Key="TextPrimaryColor">#E5E5E5</Color>
+    <Color x:Key="TextSecondaryColor">#A0A0A0</Color>
+    <Color x:Key="TextMutedColor">#777777</Color>
+    <Color x:Key="TextDisabledColor">#626262</Color>
+    <Color x:Key="TextOnAccentColor">#1A1712</Color>
+
+    <!-- States -->
+    <Color x:Key="SuccessColor">#91C89C</Color>
+    <Color x:Key="SuccessDarkColor">#699E79</Color>
+    <Color x:Key="DangerColor">#DF8A7F</Color>
+    <Color x:Key="DangerDarkColor">#B56D67</Color>
+    <Color x:Key="WarningColor">#E2C47D</Color>
+    <Color x:Key="InformationColor">#8FAACA</Color>
+    <Color x:Key="CautionColor">#D9955A</Color>
+    <Color x:Key="DangerSurfaceColor">#2A1D1B</Color>
+    <Color x:Key="WarningSurfaceColor">#2B2619</Color>
+    <Color x:Key="SuccessSurfaceColor">#1C261F</Color>
+
+    <!-- Game colours -->
+    <Color x:Key="StrengthColor">#DC8A78</Color>
+    <Color x:Key="DexterityColor">#91C89C</Color>
+    <Color x:Key="IntelligenceColor">#89B7DF</Color>
+    <Color x:Key="FireColor">#DC8A78</Color>
+    <Color x:Key="ColdColor">#89B7DF</Color>
+    <Color x:Key="LightningColor">#D5B579</Color>
+    <Color x:Key="ChaosColor">#AD8BC6</Color>
+
+    <!-- Item rarity: the colours of the game-like item tooltip, shared by every screen -->
+    <Color x:Key="RarityNormalColor">#C8C8C8</Color>
+    <Color x:Key="RarityMagicColor">#9CAFFD</Color>
+    <Color x:Key="RarityRareColor">#E6D277</Color>
+    <Color x:Key="RarityUniqueColor">#D29455</Color>
+    <Color x:Key="RarityCurrencyColor">#AA9E82</Color>
+    <Color x:Key="RarityGemColor">#1BA29B</Color>
+
+    <SolidColorBrush x:Key="ApplicationBackground" Color="{StaticResource ApplicationBackgroundColor}"/>
+    <SolidColorBrush x:Key="SidebarBackground" Color="{StaticResource SidebarBackgroundColor}"/>
+    <SolidColorBrush x:Key="PanelBackground" Color="{StaticResource PanelBackgroundColor}"/>
+    <SolidColorBrush x:Key="SecondaryPanelBackground" Color="{StaticResource SecondaryPanelBackgroundColor}"/>
+    <SolidColorBrush x:Key="ControlBackground" Color="{StaticResource ControlBackgroundColor}"/>
+    <SolidColorBrush x:Key="HoverBackground" Color="{StaticResource HoverBackgroundColor}"/>
+    <SolidColorBrush x:Key="SelectedBackground" Color="{StaticResource SelectedBackgroundColor}"/>
+    <SolidColorBrush x:Key="BorderDefault" Color="{StaticResource BorderDefaultColor}"/>
+    <SolidColorBrush x:Key="BorderSubtle" Color="{StaticResource BorderSubtleColor}"/>
+    <SolidColorBrush x:Key="BorderSelected" Color="{StaticResource BorderSelectedColor}"/>
+    <SolidColorBrush x:Key="BorderAccentSubtle" Color="{StaticResource BorderAccentSubtleColor}"/>
+    <SolidColorBrush x:Key="AccentGold" Color="{StaticResource AccentGoldColor}"/>
+    <SolidColorBrush x:Key="AccentGoldLight" Color="{StaticResource AccentGoldLightColor}"/>
+    <SolidColorBrush x:Key="AccentGoldDark" Color="{StaticResource AccentGoldDarkColor}"/>
+    <SolidColorBrush x:Key="TextPrimary" Color="{StaticResource TextPrimaryColor}"/>
+    <SolidColorBrush x:Key="TextSecondary" Color="{StaticResource TextSecondaryColor}"/>
+    <SolidColorBrush x:Key="TextMuted" Color="{StaticResource TextMutedColor}"/>
+    <SolidColorBrush x:Key="TextDisabled" Color="{StaticResource TextDisabledColor}"/>
+    <SolidColorBrush x:Key="TextOnAccent" Color="{StaticResource TextOnAccentColor}"/>
+    <SolidColorBrush x:Key="Success" Color="{StaticResource SuccessColor}"/>
+    <SolidColorBrush x:Key="SuccessDark" Color="{StaticResource SuccessDarkColor}"/>
+    <SolidColorBrush x:Key="Danger" Color="{StaticResource DangerColor}"/>
+    <SolidColorBrush x:Key="DangerDark" Color="{StaticResource DangerDarkColor}"/>
+    <SolidColorBrush x:Key="Warning" Color="{StaticResource WarningColor}"/>
+    <SolidColorBrush x:Key="Information" Color="{StaticResource InformationColor}"/>
+    <SolidColorBrush x:Key="Caution" Color="{StaticResource CautionColor}"/>
+    <SolidColorBrush x:Key="DangerSurface" Color="{StaticResource DangerSurfaceColor}"/>
+    <SolidColorBrush x:Key="WarningSurface" Color="{StaticResource WarningSurfaceColor}"/>
+    <SolidColorBrush x:Key="SuccessSurface" Color="{StaticResource SuccessSurfaceColor}"/>
+    <SolidColorBrush x:Key="Strength" Color="{StaticResource StrengthColor}"/>
+    <SolidColorBrush x:Key="Dexterity" Color="{StaticResource DexterityColor}"/>
+    <SolidColorBrush x:Key="Intelligence" Color="{StaticResource IntelligenceColor}"/>
+    <SolidColorBrush x:Key="Fire" Color="{StaticResource FireColor}"/>
+    <SolidColorBrush x:Key="Cold" Color="{StaticResource ColdColor}"/>
+    <SolidColorBrush x:Key="Lightning" Color="{StaticResource LightningColor}"/>
+    <SolidColorBrush x:Key="Chaos" Color="{StaticResource ChaosColor}"/>
+    <SolidColorBrush x:Key="RarityNormal" Color="{StaticResource RarityNormalColor}"/>
+    <SolidColorBrush x:Key="RarityMagic" Color="{StaticResource RarityMagicColor}"/>
+    <SolidColorBrush x:Key="RarityRare" Color="{StaticResource RarityRareColor}"/>
+    <SolidColorBrush x:Key="RarityUnique" Color="{StaticResource RarityUniqueColor}"/>
+    <SolidColorBrush x:Key="RarityCurrency" Color="{StaticResource RarityCurrencyColor}"/>
+    <SolidColorBrush x:Key="RarityGem" Color="{StaticResource RarityGemColor}"/>
+
+    <!-- Typography -->
+    <FontFamily x:Key="DisplayFont">Segoe UI Variable Display, Segoe UI</FontFamily>
+    <FontFamily x:Key="UiFont">Segoe UI Variable Text, Segoe UI</FontFamily>
+    <FontFamily x:Key="MonoFont">Cascadia Mono, Consolas</FontFamily>
+    <sys:Double x:Key="FontWindowTitle">20</sys:Double>
+    <sys:Double x:Key="FontPageTitle">18</sys:Double>
+    <sys:Double x:Key="FontSectionTitle">15</sys:Double>
+    <sys:Double x:Key="FontCardTitle">13.5</sys:Double>
+    <sys:Double x:Key="FontBody">13</sys:Double>
+    <sys:Double x:Key="FontSecondary">12</sys:Double>
+    <sys:Double x:Key="FontCaption">11.5</sys:Double>
+    <sys:Double x:Key="FontTable">12.5</sys:Double>
+    <sys:Double x:Key="FontPrimaryMetric">24</sys:Double>
+    <sys:Double x:Key="FontSecondaryMetric">17</sys:Double>
+
+    <!-- Spacing and dimensions -->
+    <sys:Double x:Key="SpacingXS">4</sys:Double>
+    <sys:Double x:Key="SpacingSmall">8</sys:Double>
+    <sys:Double x:Key="SpacingMedium">12</sys:Double>
+    <sys:Double x:Key="SpacingLarge">16</sys:Double>
+    <sys:Double x:Key="SpacingXL">24</sys:Double>
+    <sys:Double x:Key="ControlHeight">32</sys:Double>
+    <sys:Double x:Key="CompactControlHeight">28</sys:Double>
+    <sys:Double x:Key="NavigationRowHeight">36</sys:Double>
+    <sys:Double x:Key="StandardIconSize">16</sys:Double>
+    <sys:Double x:Key="SidebarWidth">204</sys:Double>
+    <sys:Double x:Key="SidebarCollapsedWidth">52</sys:Double>
+    <Thickness x:Key="CardPadding">14</Thickness>
+    <Thickness x:Key="SectionPadding">16</Thickness>
+    <Thickness x:Key="ControlPadding">10,0</Thickness>
+    <CornerRadius x:Key="CornerRadius">7</CornerRadius>
+    <CornerRadius x:Key="SmallCornerRadius">4</CornerRadius>
+</ResourceDictionary>

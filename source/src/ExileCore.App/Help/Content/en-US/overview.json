@@ -1,0 +1,249 @@
+{
+  "section": "build:overview",
+  "version": 1,
+  "topics": [
+    {
+      "id": "Section.build:overview",
+      "section": "build:overview",
+      "title": "Character overview",
+      "what": "The main page of the build: damage, defence, resistances, attributes and warnings. All the numbers are calculated by PoB2, the calculation core of Path of Building 2.",
+      "do": "On the right choose the main skill and the weapon set, below are the name, class and level of the character.",
+      "result": "After any change of the build PoB2 recalculates the stats in a couple of seconds; the state of the calculation is visible in the top right corner of the card and in the status bar at the bottom of the window.",
+      "tutorial": "overview.tour"
+    },
+    {
+      "id": "Overview.Metrics",
+      "section": "build:overview",
+      "title": "Key metrics",
+      "what": "Cards with the most important numbers of the character: damage, overall survivability, life or energy shield, maximum physical hit, mana and spirit.",
+      "do": "Hover over the \"?\" on a card to find out what a particular number means.",
+      "result": "The numbers change after every PoB2 recalculation.",
+      "tutorial": "overview.tour"
+    },
+    {
+      "id": "Overview.FullDPS",
+      "section": "build:overview",
+      "title": "Full DPS",
+      "what": "The total calculated damage per second from all the skills included in Full DPS. It depends on equipment, passives, gems and the chosen combat conditions.",
+      "do": "For a skill to take part in Full DPS, turn on \"Count in Full DPS\" for its group on the right of this page.",
+      "example": "The main attack and a damage aura are included in Full DPS → the card shows their combined damage.",
+      "warning": "Do not include in Full DPS the skills you do not use at the same time: the sum will be larger than the real one.",
+      "related": [
+        "Overview.CombinedDPS",
+        "Overview.MainSkill"
+      ]
+    },
+    {
+      "id": "Overview.CombinedDPS",
+      "section": "build:overview",
+      "title": "Combined DPS",
+      "what": "How much damage per second the main skill deals under the chosen conditions: hit damage together with damage over time (ignite, poison and others), if there is any.",
+      "do": "The main skill is chosen on the right in the \"Group\" field.",
+      "result": "This is the number that the optimizers use when the objective is \"Combined DPS\".",
+      "related": [
+        "Overview.FullDPS"
+      ]
+    },
+    {
+      "id": "Overview.EHP",
+      "section": "build:overview",
+      "title": "Effective Hit Pool (EHP)",
+      "what": "A calculated measure of overall survivability: how much damage the character withstands, taking life, shield, armour, evasion, block and resistances into account.",
+      "do": "Use EHP to compare versions of one build: the higher it is, the better the defence usually is under the same calculation conditions.",
+      "warning": "EHP does not guarantee that the character survives any strong hit: different types of damage are protected against differently.",
+      "related": [
+        "Overview.MaxHit"
+      ]
+    },
+    {
+      "id": "Overview.MaxHit",
+      "section": "build:overview",
+      "title": "Maximum physical hit",
+      "what": "The calculated size of a single physical hit that the character can withstand under the given conditions.",
+      "example": "A value of 8,000 means that the character survives a physical hit of 7,500 damage by the calculation, but not one of 9,000.",
+      "warning": "For fire, cold, lightning and chaos the values are different: see them in \"Calcs\"."
+    },
+    {
+      "id": "Overview.Life",
+      "section": "build:overview",
+      "title": "Life",
+      "what": "The maximum pool of health (Life). If part of the life is reserved, the number under it shows how much is free.",
+      "result": "When life runs out, the character dies."
+    },
+    {
+      "id": "Overview.EnergyShield",
+      "section": "build:overview",
+      "title": "Energy Shield",
+      "what": "Energy Shield takes damage before life and recovers if you take no damage for a while.",
+      "result": "The card appears when the shield is a noticeable part of the character's defence."
+    },
+    {
+      "id": "Overview.Mana",
+      "section": "build:overview",
+      "title": "Mana",
+      "what": "The resource spent on using skills. \"Free\" is how much mana is left after reservation.",
+      "warning": "If the cost of the main skill is greater than the free mana, a warning appears below."
+    },
+    {
+      "id": "Overview.Spirit",
+      "section": "build:overview",
+      "title": "Spirit",
+      "what": "Spirit is needed for permanent effects: auras, minions and other skills with a reservation. \"Free\" is how much spirit is left.",
+      "warning": "If more spirit is reserved than is available, a warning appears."
+    },
+    {
+      "id": "Overview.Resistances",
+      "section": "build:overview",
+      "title": "Resistances",
+      "what": "Fire, cold, lightning and chaos resistances reduce damage of the matching type. The usual cap for elements is 75%.",
+      "do": "If a resistance is below the cap, add it from items, passives or gems. Smart Trade can search for items with a minimum resistance.",
+      "example": "Fire 60% → fire damage is reduced by 60%. It is 15 percentage points short of the 75% cap.",
+      "mistakes": "A negative resistance increases the damage taken."
+    },
+    {
+      "id": "Overview.Attributes",
+      "section": "build:overview",
+      "title": "Attributes",
+      "what": "Strength, dexterity and intelligence. Items and gems require a certain amount of attributes, and the attributes themselves give small bonuses.",
+      "do": "If an attribute is lacking, a warning appears below saying what and how much is missing. Attributes can be added with items or passives; the \"Attributes\" optimizer can help to choose them.",
+      "example": "A gem requires 150 intelligence and the character has 140 → 10 short."
+    },
+    {
+      "id": "Overview.Warnings",
+      "section": "build:overview",
+      "title": "Warnings",
+      "what": "The problems of the build that the calculation found: attributes are lacking, a skill costs more than the free mana, more spirit is reserved than there is, or PoB2 returned zero damage.",
+      "do": "Fix the cause in the matching section and wait for the recalculation: the warning disappears by itself."
+    },
+    {
+      "id": "Overview.Status",
+      "section": "build:overview",
+      "title": "Calculation status",
+      "what": "Shows what is happening with the calculation: \"PoB2 is recalculating the stats…\", \"Stats recalculated by PoB2.\" or a message about a problem.",
+      "do": "If the recalculation did not finish, the saved values stay on the page; try changing the build again or open \"Settings → Diagnostics\"."
+    },
+    {
+      "id": "Overview.Stats",
+      "section": "build:overview",
+      "title": "Defence and resources",
+      "what": "Extra stats from the last PoB2 calculation: armour, evasion, block, recovery and others.",
+      "do": "For the detailed breakdown of any number see the \"Calcs\" section."
+    },
+    {
+      "id": "Overview.MainSkill",
+      "section": "build:overview",
+      "title": "Main skill and set",
+      "what": "Here you choose which skill the main damage metrics are calculated for, and which item set and weapon set are used.",
+      "do": "In the \"Group\" field choose the skill the character attacks with most often. \"Count in Full DPS\" adds the group to the total damage. \"Levels, quality and state of the gems\" expands the gem levels of this group.",
+      "example": "The character attacks with lightning, and Fire Arrow is a spare skill → choose the group with lightning.",
+      "result": "PoB2 recalculates the damage for the selected skill.",
+      "related": [
+        "Overview.FullDPS"
+      ],
+      "tutorial": "skills.tour"
+    },
+    {
+      "id": "Overview.Character",
+      "section": "build:overview",
+      "title": "Character",
+      "what": "The build name, class, ascendancy, level and notes.",
+      "do": "Click the \"Name\" field to rename the build. The level is a number from 1 to 100.",
+      "example": "Name: \"Monk — lightning, league\"; level: 92."
+    },
+    {
+      "id": "Overview.Class",
+      "section": "build:overview",
+      "title": "Class and ascendancy",
+      "what": "The class decides the starting point on the passive tree, and the ascendancy is a specialisation with special nodes.",
+      "warning": "Changing the class changes the starting point of the tree: check the passives after the change."
+    }
+  ],
+  "tutorials": [
+    {
+      "id": "overview.welcome",
+      "kind": "Welcome",
+      "title": "Overview",
+      "target": "build:overview",
+      "group": "Character",
+      "next": "overview.tour",
+      "steps": [
+        {
+          "title": "What is this section",
+          "text": "The \"Overview\" shows the main things about the character: how much damage it deals, how durable it is, and whether resistances and attributes are enough.",
+          "icon": "IconOverview"
+        },
+        {
+          "title": "Where the numbers come from",
+          "text": "All the stats are calculated by PoB2, the calculation core of Path of Building 2. After every change of the build the recalculation takes a couple of seconds.",
+          "tip": "The calculation status is visible in the top right corner of the page and in the status bar at the bottom of the window.",
+          "icon": "IconCalcs"
+        },
+        {
+          "title": "Where to start",
+          "text": "On the right choose the main skill — the damage is calculated for it. Then look at the resistances and the warnings: they show what to fix first.",
+          "icon": "IconSkills"
+        },
+        {
+          "title": "Common mistakes",
+          "text": "• The main skill is not chosen — damage is calculated for the wrong attack.\n• Skills that are not used together are included in Full DPS.\n• Comparing numbers before the recalculation has finished.",
+          "icon": "IconWarning"
+        }
+      ]
+    },
+    {
+      "id": "overview.tour",
+      "kind": "Tour",
+      "title": "How to read the character's stats",
+      "target": "build:overview",
+      "group": "Character",
+      "requires": "build.calculated",
+      "requiresText": "First import or create a build and wait for the PoB2 recalculation. After that the numbers that the tutorial talks about appear on the \"Overview\".",
+      "steps": [
+        {
+          "type": "Highlight",
+          "anchor": "Overview.Metrics",
+          "title": "Key metrics",
+          "text": "Full DPS is the total damage of all the skills included in the general calculation. Combined DPS is the damage of the main skill. Effective Hit Pool (EHP) is overall survivability. Hover over the \"?\" on a card to read more."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Overview.Resistances",
+          "title": "Resistances",
+          "text": "Fire, cold and lightning resistances are usually raised to 75%. Compare each value with this cap.",
+          "example": "Cold 52% → 23 percentage points short of the cap."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Overview.Attributes",
+          "title": "Attributes",
+          "text": "Strength, dexterity and intelligence. If they are lacking for items or gems, a warning appears below."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Overview.Warnings",
+          "title": "Warnings",
+          "text": "The problems found by the calculation are listed here. If the block is empty, there are no serious problems."
+        },
+        {
+          "type": "Select",
+          "anchor": "Overview.MainSkill",
+          "title": "Choose the main skill",
+          "text": "In the \"Group\" field choose the skill the character attacks with most often. Combined DPS and the damage in the optimizers are calculated for it.",
+          "result": "PoB2 recalculates the damage and the numbers on the cards are updated."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Overview.Status",
+          "title": "Calculation status",
+          "text": "While it says \"PoB2 is recalculating the stats…\" here, the numbers are still old. Compare the values after the message \"Stats recalculated by PoB2.\""
+        },
+        {
+          "type": "Completion",
+          "anchor": "Overview.Stats",
+          "title": "Details",
+          "text": "Below are armour, evasion, block and other stats. If you want to understand what any number is made of, open the \"Calcs\" section."
+        }
+      ]
+    }
+  ]
+}

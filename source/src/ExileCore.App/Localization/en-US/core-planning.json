@@ -1,0 +1,19 @@
+{
+ "{0}: укажите фактическую цену покупки.": "{0}: enter the actual purchase price.",
+ "{0}: цена не может быть отрицательной.": "{0}: the price cannot be negative.",
+ "Баланс урона и защиты": "Damage and defence balance",
+ "Билд изменился после расчёта.": "The build changed after the calculation.",
+ "Замен больше {0}: порядок подобран пошагово, не все последовательности проверены.": "More than {0} replacements: the order was chosen step by step, not all sequences were checked.",
+ "Итоговое состояние нарушает ограничения: {0}": "The final state breaks the constraints: {0}",
+ "Лучший по цели": "Best for the goal",
+ "Максимум защиты": "Maximum defence",
+ "Максимум урона": "Maximum damage",
+ "Минимум замен": "Minimum replacements",
+ "План вне подтверждённого бюджета.": "The plan is outside the confirmed budget.",
+ "Покупки затронули резерв: на новые предметы бюджета не осталось.": "The purchases used the reserve: no budget is left for new items.",
+ "Расчёт сделан другой версией PoB2.": "The calculation was made by another version of PoB2.",
+ "Самый дешёвый до цели": "Cheapest to the goal",
+ "Слишком много замен для плана покупок.": "Too many replacements for a shopping plan.",
+ "Шаги {0}–{1} зависят друг от друга ({2}). Купите всю группу до установки; по очереди персонаж временно нарушит: {3}": "Steps {0}–{1} depend on each other ({2}). Buy the whole group before equipping; one by one the character will temporarily break: {3}",
+ "Эффективность бюджета": "Budget efficiency"
+}

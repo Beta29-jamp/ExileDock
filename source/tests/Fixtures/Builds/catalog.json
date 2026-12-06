@@ -1,0 +1,387 @@
+{
+  "runtime": "0.23.1",
+  "commit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+  "fixtures": [
+    {
+      "id": "A-attack",
+      "description": "Ranger: unarmed, attack",
+      "treeVersion": "0_5",
+      "gameDataVersion": "0.23.1",
+      "skill": "Punch",
+      "actor": "Player",
+      "skillSet": 1,
+      "itemSet": 1,
+      "weaponSet": 1,
+      "passiveSpec": 1,
+      "configuration": 1,
+      "mechanics": [
+        "unarmed",
+        "attack"
+      ],
+      "positive": "CombinedDPS",
+      "limitations": "Synthetic control build."
+    },
+    {
+      "id": "B-spell",
+      "description": "Sorceress: spell, projectile",
+      "treeVersion": "0_5",
+      "gameDataVersion": "0.23.1",
+      "skill": "Fireball",
+      "actor": "Player",
+      "skillSet": 1,
+      "itemSet": 1,
+      "weaponSet": 1,
+      "passiveSpec": 1,
+      "configuration": 1,
+      "mechanics": [
+        "spell",
+        "projectile"
+      ],
+      "positive": "CombinedDPS",
+      "limitations": "Synthetic control build."
+    },
+    {
+      "id": "C-critical",
+      "description": "Sorceress: crit, spell",
+      "treeVersion": "0_5",
+      "gameDataVersion": "0.23.1",
+      "skill": "Spark",
+      "actor": "Player",
+      "skillSet": 1,
+      "itemSet": 1,
+      "weaponSet": 1,
+      "passiveSpec": 1,
+      "configuration": 1,
+      "mechanics": [
+        "crit",
+        "spell"
+      ],
+      "positive": "CritChance",
+      "limitations": "Synthetic control build."
+    },
+    {
+      "id": "D-conversion",
+      "description": "Ranger: conversion, attack",
+      "treeVersion": "0_5",
+      "gameDataVersion": "0.23.1",
+      "skill": "Punch",
+      "actor": "Player",
+      "skillSet": 1,
+      "itemSet": 1,
+      "weaponSet": 1,
+      "passiveSpec": 1,
+      "configuration": 1,
+      "mechanics": [
+        "conversion",
+        "attack"
+      ],
+      "positive": "LightningStoredCombinedAvg",
+      "limitations": "Synthetic control build."
+    },
+    {
+      "id": "E-dot",
+      "description": "Witch: chaos-dot",
+      "treeVersion": "0_5",
+      "gameDataVersion": "0.23.1",
+      "skill": "Contagion",
+      "actor": "Player",
+      "skillSet": 1,
+      "itemSet": 1,
+      "weaponSet": 1,
+      "passiveSpec": 1,
+      "configuration": 1,
+      "mechanics": [
+        "chaos-dot"
+      ],
+      "positive": "TotalDotDPS",
+      "limitations": "Synthetic control build."
+    },
+    {
+      "id": "F-minion",
+      "description": "Witch: minion",
+      "treeVersion": "0_5",
+      "gameDataVersion": "0.23.1",
+      "skill": "Skeletal Arsonist",
+      "actor": "Player and Minion",
+      "skillSet": 1,
+      "itemSet": 1,
+      "weaponSet": 1,
+      "passiveSpec": 1,
+      "configuration": 1,
+      "mechanics": [
+        "minion"
+      ],
+      "positive": null,
+      "limitations": "Synthetic control build."
+    },
+    {
+      "id": "G-trigger",
+      "description": "Sorceress: trigger, spirit",
+      "treeVersion": "0_5",
+      "gameDataVersion": "0.23.1",
+      "skill": "Spark",
+      "actor": "Player",
+      "skillSet": 1,
+      "itemSet": 1,
+      "weaponSet": 1,
+      "passiveSpec": 1,
+      "configuration": 1,
+      "mechanics": [
+        "trigger",
+        "spirit"
+      ],
+      "positive": null,
+      "limitations": "Synthetic control build."
+    },
+    {
+      "id": "H-full-dps",
+      "description": "Sorceress: full-dps, multiple-groups",
+      "treeVersion": "0_5",
+      "gameDataVersion": "0.23.1",
+      "skill": "Fireball",
+      "actor": "Player",
+      "skillSet": 1,
+      "itemSet": 1,
+      "weaponSet": 1,
+      "passiveSpec": 1,
+      "configuration": 1,
+      "mechanics": [
+        "full-dps",
+        "multiple-groups"
+      ],
+      "positive": "FullDPS",
+      "limitations": "Synthetic control build."
+    },
+    {
+      "id": "I-defences",
+      "description": "Witch: armour, energy-shield, resistances",
+      "treeVersion": "0_5",
+      "gameDataVersion": "0.23.1",
+      "skill": "Punch",
+      "actor": "Player",
+      "skillSet": 1,
+      "itemSet": 1,
+      "weaponSet": 1,
+      "passiveSpec": 1,
+      "configuration": 1,
+      "mechanics": [
+        "armour",
+        "energy-shield",
+        "resistances"
+      ],
+      "positive": "Armour",
+      "limitations": "Synthetic control build."
+    },
+    {
+      "id": "J-attributes",
+      "description": "Ranger: attributes, passives",
+      "treeVersion": "0_5",
+      "gameDataVersion": "0.23.1",
+      "skill": "Punch",
+      "actor": "Player",
+      "skillSet": 1,
+      "itemSet": 1,
+      "weaponSet": 1,
+      "passiveSpec": 1,
+      "configuration": 1,
+      "mechanics": [
+        "attributes",
+        "passives"
+      ],
+      "positive": "Dex",
+      "limitations": "Synthetic control build."
+    },
+    {
+      "id": "K-bow",
+      "description": "Ranger: attack, equipment, conversion",
+      "treeVersion": "0_5",
+      "gameDataVersion": "0.23.1",
+      "skill": "Lightning Arrow",
+      "actor": "Player",
+      "skillSet": 1,
+      "itemSet": 1,
+      "weaponSet": 1,
+      "passiveSpec": 1,
+      "configuration": 1,
+      "mechanics": [
+        "attack",
+        "equipment",
+        "conversion"
+      ],
+      "positive": "CombinedDPS",
+      "limitations": "Synthetic control build."
+    },
+    {
+      "id": "L-melee",
+      "description": "Warrior: melee, weapon",
+      "treeVersion": "0_5",
+      "gameDataVersion": "0.23.1",
+      "skill": "Boneshatter",
+      "actor": "Player",
+      "skillSet": 1,
+      "itemSet": 1,
+      "weaponSet": 1,
+      "passiveSpec": 1,
+      "configuration": 1,
+      "mechanics": [
+        "melee",
+        "weapon"
+      ],
+      "positive": "PhysicalMinOnWeapon 1",
+      "limitations": "Synthetic control build."
+    },
+    {
+      "id": "M-poison",
+      "description": "Ranger: poison, attack",
+      "treeVersion": "0_5",
+      "gameDataVersion": "0.23.1",
+      "skill": "Poisonburst Arrow",
+      "actor": "Player",
+      "skillSet": 1,
+      "itemSet": 1,
+      "weaponSet": 1,
+      "passiveSpec": 1,
+      "configuration": 1,
+      "mechanics": [
+        "poison",
+        "attack"
+      ],
+      "positive": "TotalDotDPS",
+      "limitations": "Synthetic control build."
+    },
+    {
+      "id": "N-ignite",
+      "description": "Sorceress: ignite, ailment",
+      "treeVersion": "0_5",
+      "gameDataVersion": "0.23.1",
+      "skill": "Fireball",
+      "actor": "Player",
+      "skillSet": 1,
+      "itemSet": 1,
+      "weaponSet": 1,
+      "passiveSpec": 1,
+      "configuration": 1,
+      "mechanics": [
+        "ignite",
+        "ailment"
+      ],
+      "positive": "IgniteDPS",
+      "limitations": "Synthetic control build."
+    },
+    {
+      "id": "O-regen",
+      "description": "Witch: recovery, mana",
+      "treeVersion": "0_5",
+      "gameDataVersion": "0.23.1",
+      "skill": "Punch",
+      "actor": "Player",
+      "skillSet": 1,
+      "itemSet": 1,
+      "weaponSet": 1,
+      "passiveSpec": 1,
+      "configuration": 1,
+      "mechanics": [
+        "recovery",
+        "mana"
+      ],
+      "positive": "LifeRegenRecovery",
+      "limitations": "Synthetic control build."
+    },
+    {
+      "id": "P-enemy",
+      "description": "Sorceress: enemy-level, enemy-resistance",
+      "treeVersion": "0_5",
+      "gameDataVersion": "0.23.1",
+      "skill": "Spark",
+      "actor": "Player",
+      "skillSet": 1,
+      "itemSet": 1,
+      "weaponSet": 1,
+      "passiveSpec": 1,
+      "configuration": 1,
+      "mechanics": [
+        "enemy-level",
+        "enemy-resistance"
+      ],
+      "positive": "CombinedDPS",
+      "limitations": "Synthetic control build."
+    },
+    {
+      "id": "Q-charges",
+      "description": "Sorceress: charges, buff",
+      "treeVersion": "0_5",
+      "gameDataVersion": "0.23.1",
+      "skill": "Spark",
+      "actor": "Player",
+      "skillSet": 1,
+      "itemSet": 1,
+      "weaponSet": 1,
+      "passiveSpec": 1,
+      "configuration": 1,
+      "mechanics": [
+        "charges",
+        "buff"
+      ],
+      "positive": "PowerCharges",
+      "limitations": "Synthetic control build."
+    },
+    {
+      "id": "R-config-set",
+      "description": "Sorceress: configuration-set, spell",
+      "treeVersion": "0_5",
+      "gameDataVersion": "0.23.1",
+      "skill": "Arc",
+      "actor": "Player",
+      "skillSet": 1,
+      "itemSet": 1,
+      "weaponSet": 1,
+      "passiveSpec": 1,
+      "configuration": 2,
+      "mechanics": [
+        "configuration-set",
+        "spell"
+      ],
+      "positive": "CombinedDPS",
+      "limitations": "Synthetic control build."
+    },
+    {
+      "id": "S-weapon-set",
+      "description": "Ranger: weapon-set, equipment",
+      "treeVersion": "0_5",
+      "gameDataVersion": "0.23.1",
+      "skill": "Spark",
+      "actor": "Player",
+      "skillSet": 1,
+      "itemSet": 1,
+      "weaponSet": 2,
+      "passiveSpec": 1,
+      "configuration": 1,
+      "mechanics": [
+        "weapon-set",
+        "equipment"
+      ],
+      "positive": "CombinedDPS",
+      "limitations": "Synthetic control build."
+    },
+    {
+      "id": "T-build-sets",
+      "description": "Sorceress: passive-spec, item-set, skill-set",
+      "treeVersion": "0_5",
+      "gameDataVersion": "0.23.1",
+      "skill": "Frostbolt",
+      "actor": "Player",
+      "skillSet": 2,
+      "itemSet": 2,
+      "weaponSet": 1,
+      "passiveSpec": 2,
+      "configuration": 1,
+      "mechanics": [
+        "passive-spec",
+        "item-set",
+        "skill-set"
+      ],
+      "positive": "CombinedDPS",
+      "limitations": "Synthetic control build."
+    }
+  ]
+}

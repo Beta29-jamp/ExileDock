@@ -1,0 +1,238 @@
+{
+  "section": "build:gear",
+  "version": 1,
+  "topics": [
+    {
+      "id": "Section.build:gear",
+      "section": "build:gear",
+      "title": "Equipment",
+      "what": "The character's items in the game's layout: weapons, armour, jewellery, flasks and charms. On the right is the panel of the selected item.",
+      "do": "Click a slot to see the item's properties. A right click on a slot opens the actions: paste, copy, remove, compare.",
+      "result": "Any replacement of an item is recalculated by PoB2 at once, and the new numbers are visible on the \"Overview\".",
+      "tutorial": "equipment.tour"
+    },
+    {
+      "id": "Equipment.Slots",
+      "section": "build:gear",
+      "title": "Equipment slots",
+      "what": "Each cell is a slot of the character. An empty slot is shown dark. The \"I\" and \"II\" buttons above the weapons switch the weapon set.",
+      "do": "Click a slot with the left mouse button to select it, or with the right one to open the actions menu. From the keyboard: Ctrl+V pastes an item from the clipboard into the selected slot, Ctrl+C copies it.",
+      "result": "The properties of the selected item appear in the panel on the right.",
+      "related": [
+        "Equipment.WeaponSet",
+        "Equipment.ItemImport"
+      ],
+      "tutorial": "equipment.tour"
+    },
+    {
+      "id": "Equipment.WeaponSet",
+      "section": "build:gear",
+      "title": "Weapon sets I and II",
+      "what": "A character can hold two weapon sets and switch between them in combat. Each set has its own weapon in the main and the off hand.",
+      "do": "Press \"I\" or \"II\" above the weapons to view and change the set you need. The set used for the damage calculation is chosen on the \"Overview\" in the \"Weapon set\" field.",
+      "example": "Set I has a staff for attack, set II has a shield and a sceptre for defence."
+    },
+    {
+      "id": "Equipment.ItemSet",
+      "section": "build:gear",
+      "title": "Equipment sets",
+      "what": "An equipment set (Item Set) is a separate set of all the items. If a build from Path of Building has several sets, you can switch between them and compare different versions of the character.",
+      "do": "The set is chosen on the \"Overview\" in the \"Item set\" field. The field appears only if the build has sets.",
+      "when": "build.multipleItemSets",
+      "otherwise": "Right now the build has one set. New sets are created in Path of Building; the gear optimizer can also save the option it found as a set."
+    },
+    {
+      "id": "Equipment.Details",
+      "section": "build:gear",
+      "title": "The selected item panel",
+      "what": "It shows the same text as the in-game tooltip: the name, rarity, requirements, properties, runes and sockets.",
+      "do": "If the panel is in the way, you can collapse it with the \"Hide the panel\" button under the layout."
+    },
+    {
+      "id": "Equipment.ItemImport",
+      "section": "build:gear",
+      "title": "How to move an item from the game",
+      "what": "ExileDock understands the item text that the game copies to the clipboard.",
+      "do": "In the game hover the cursor over an item and press Ctrl+C. Return to ExileDock, select the slot you need and press \"Paste\" (or Ctrl+V on the slot).",
+      "example": "The full description from the game must be pasted. You do not need to delete the name, the rarity or individual lines by hand.",
+      "result": "The item appears in the slot and PoB2 recalculates the stats.",
+      "mistakes": "If the item is not recognised, copy it in the game again and make sure nothing else got into the clipboard.",
+      "tutorial": "equipment.import-item"
+    },
+    {
+      "id": "Equipment.Paste",
+      "section": "build:gear",
+      "title": "Paste",
+      "what": "Puts the item from the clipboard into the selected slot.",
+      "do": "First copy an item in the game (Ctrl+C while hovering), then select a slot and press \"Paste\".",
+      "warning": "The old item in the slot will be replaced. If you want to keep the current version, first make a copy of the build in \"My Builds\"."
+    },
+    {
+      "id": "Equipment.Compare",
+      "section": "build:gear",
+      "title": "Compare",
+      "what": "Helps you understand whether the character becomes stronger with the item from the clipboard. The build itself does not change.",
+      "do": "Copy an item in the game (Ctrl+C) and press \"Compare\". \"Optimization → Passives & Attributes\" opens with the \"Items\" tool and the text already pasted. Press \"Calculate\" there.",
+      "result": "A row with the change of damage and defence appears in the candidate table. Select it to see the details: green is an improvement, red is a loss.",
+      "tutorial": "optimizer.items"
+    },
+    {
+      "id": "Equipment.Copy",
+      "section": "build:gear",
+      "title": "Copy",
+      "what": "Copies the text of the selected item to the clipboard — for example, to paste it into Smart Trade or into Path of Building."
+    },
+    {
+      "id": "Equipment.Clear",
+      "section": "build:gear",
+      "title": "Remove from the slot",
+      "what": "Leaves the slot empty. This changes the build: PoB2 recalculates the stats without this item."
+    },
+    {
+      "id": "Equipment.Trade",
+      "section": "build:gear",
+      "title": "Find an upgrade in Smart Trade",
+      "what": "Opens Smart Trade with the slot already selected, to look for a replacement for this item.",
+      "tutorial": "trade.tour"
+    },
+    {
+      "id": "Equipment.Craft",
+      "section": "build:gear",
+      "title": "Open in Crafting",
+      "what": "Opens the crafting workshop, where you can virtually create a replacement for this slot."
+    },
+    {
+      "id": "Equipment.Rarity",
+      "section": "build:gear",
+      "title": "Item rarity",
+      "what": "The colour of the name shows the rarity: white — normal, blue — magic (up to two properties), yellow — rare (up to six properties), orange — unique (special fixed properties)."
+    }
+  ],
+  "tutorials": [
+    {
+      "id": "equipment.welcome",
+      "kind": "Welcome",
+      "title": "Equipment",
+      "target": "build:gear",
+      "group": "Character",
+      "next": "equipment.tour",
+      "steps": [
+        {
+          "title": "What is this section",
+          "text": "Here you see the character's equipment in the same layout as in the game. From here items are replaced, compared and sent to the search for upgrades.",
+          "icon": "IconEquipment"
+        },
+        {
+          "title": "What to prepare",
+          "text": "To move an item from the game, hover over it in the game and press Ctrl+C — the item text goes to the clipboard.",
+          "tip": "The full description of the item must be pasted, without deleting anything.",
+          "icon": "IconDownload"
+        },
+        {
+          "title": "How to start",
+          "text": "Click a slot — the item's properties and the buttons \"Paste\", \"Compare\", \"Copy\" and \"Remove from the slot\" appear on the right. A right click on a slot opens the same actions.",
+          "icon": "IconEquipment"
+        },
+        {
+          "title": "Compare first",
+          "text": "The \"Compare\" button opens a calculation of how the character would change with the item from the clipboard and changes nothing in the build. \"Paste\" already replaces the item.",
+          "tip": "Before experiments make a copy of the build in \"My Builds\".",
+          "icon": "IconWarning"
+        }
+      ]
+    },
+    {
+      "id": "equipment.tour",
+      "kind": "Tour",
+      "title": "How to change the character's equipment",
+      "target": "build:gear",
+      "group": "Character",
+      "requires": "build.loaded",
+      "requiresText": "First import or create a build. After that you can change items and see how the stats change.",
+      "steps": [
+        {
+          "type": "Click",
+          "anchor": "Equipment.Slots",
+          "title": "Choose a slot",
+          "text": "Click the equipment slot you want to improve. For example, the helmet.",
+          "result": "The item's properties and the actions with it appear on the right."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Equipment.Details",
+          "title": "The item's properties",
+          "text": "It shows what the item gives: requirements, properties, runes and sockets. The colour of the name is the rarity: white, blue, yellow, or orange for unique items."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Equipment.Compare",
+          "title": "Compare with a new item",
+          "text": "Copy the new item in the game (Ctrl+C) and press \"Compare\". A comparison opens in the \"Optimization\" section: press \"Calculate\" there and you will see how damage, defence and resistances change. The build does not change.",
+          "result": "If Full DPS went up and the resistances did not drop below 75%, the item most likely fits."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Equipment.Paste",
+          "title": "Apply the item",
+          "text": "If the item fits, press \"Paste\". It replaces the item in the selected slot.",
+          "result": "PoB2 recalculates the stats. See the new values on the \"Overview\"."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Equipment.Trade",
+          "title": "Search for an upgrade",
+          "text": "The button opens Smart Trade with this slot to find a replacement on the trade site."
+        },
+        {
+          "type": "Info",
+          "target": "build:overview",
+          "anchor": "Overview.MainSkill",
+          "title": "Sets and weapon sets",
+          "text": "On the right of the \"Overview\" you choose the \"Item set\" (if the build has several) and the \"Weapon set\" — I or II. This helps to compare different versions of the character."
+        },
+        {
+          "type": "Completion",
+          "target": "build:overview",
+          "anchor": "Overview.Metrics",
+          "title": "Check the changes",
+          "text": "After replacing an item, check damage, EHP and resistances. If it got worse, put the old item back — its text can be copied beforehand with the \"Copy\" button."
+        }
+      ]
+    },
+    {
+      "id": "equipment.import-item",
+      "kind": "Tour",
+      "title": "How to move an item from the game into ExileDock",
+      "target": "build:gear",
+      "group": "Character",
+      "steps": [
+        {
+          "type": "Info",
+          "title": "Copy the item in the game",
+          "text": "Open the game, hover over an item and press Ctrl+C. The game copies the full description of the item to the clipboard.",
+          "example": "Item Class: Helmets\nRarity: Rare\n…\n+45 to maximum Life",
+          "result": "You do not need to delete anything by hand."
+        },
+        {
+          "type": "Click",
+          "anchor": "Equipment.Slots",
+          "title": "Choose a slot",
+          "text": "Return to ExileDock and click the slot the item fits: a helmet — the helmet slot, a ring — one of the ring slots."
+        },
+        {
+          "type": "Click",
+          "anchor": "Equipment.Paste",
+          "title": "Press \"Paste\"",
+          "text": "The button pastes the item from the clipboard into the selected slot. Ctrl+V does the same while a slot is selected.",
+          "result": "The item appears in the slot and PoB2 recalculates the stats."
+        },
+        {
+          "type": "Completion",
+          "anchor": "Equipment.Details",
+          "title": "Check the recognition",
+          "text": "Compare the properties in the panel with the description in the game. If the item is not recognised, copy it in the game again and make sure the text was pasted completely."
+        }
+      ]
+    }
+  ]
+}

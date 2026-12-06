@@ -1,0 +1,9 @@
+<UserControl x:Class="ExileCore.App.Hub.HubView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:ExileCore.App.Hub">
+    <!-- The build workspace stays alive for the whole session; the other tools are created on first use. -->
+    <Grid x:Name="Host">
+        <local:HubBuildView x:Name="BuildsHost" Visibility="Visible"/>
+    </Grid>
+</UserControl>

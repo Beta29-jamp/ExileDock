@@ -1,0 +1,21 @@
+{
+ "Gear Optimizer нашёл варианты": "Gear Optimizer found options",
+ "Советник уже выполнил анализ": "the Advisor has already run an analysis",
+ "в Gear Optimizer добавлены кандидаты": "candidates were added to Gear Optimizer",
+ "в билде есть группы умений": "the build has skill groups",
+ "в билде есть хотя бы один предмет": "the build has at least one item",
+ "в билде несколько наборов экипировки": "the build has several equipment sets",
+ "в билде распределены пассивы": "the build has allocated passives",
+ "в очереди умного поиска есть предметы": "the Smart Trade queue has items",
+ "в прайс-чеке есть проверенный предмет": "the price check has a checked item",
+ "данные крафта загружены": "the crafting data is loaded",
+ "дерево пассивов загружено": "the passive tree is loaded",
+ "дерево рисует аппаратный рендерер Direct3D 11": "the tree is drawn by the Direct3D 11 hardware renderer",
+ "каталог обновлений уже проверялся": "the update catalog has already been checked",
+ "оптимизатор пассивов и атрибутов вернул кандидатов": "the passive and attribute optimizer returned candidates",
+ "открыт билд": "a build is open",
+ "открыт файл результатов проверки": "a validation results file is open",
+ "у открытого билда есть результат расчёта PoB2": "the open build has a PoB2 calculation result",
+ "умный поиск уже рассчитал предложения": "Smart Trade has already calculated offers",
+ "файл Client.txt найден": "the Client.txt file was found"
+}

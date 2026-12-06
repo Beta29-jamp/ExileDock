@@ -1,0 +1,93 @@
+# Reproducible release pipeline. It runs only when someone starts it (no publication on every commit) and a production
+# release needs the manual approval of the "production" environment. Secrets live in the repository's protected secret store.
+name: release
+
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Distribution profile
+        type: choice
+        options: [InternalTest, PublicBeta, PublicStable]
+        default: InternalTest
+      channel:
+        description: Release channel
+        type: choice
+        options: [developer, beta, stable]
+        default: developer
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    environment: ${{ inputs.profile == 'PublicStable' && 'production' || 'staging' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore and build
+        run: dotnet build ExileDock.sln -c Release -m:1 --nologo
+
+      - name: Vulnerable and deprecated packages
+        shell: pwsh
+        run: |
+          foreach ($p in 'src/ExileCore.App', 'src/ExileCore.Core', 'tests/ExileCore.Tests') {
+            $out = dotnet package list --project $p --vulnerable --include-transitive
+            $out
+            if ($out -match 'has the following vulnerable packages') { throw "Vulnerable package in $p" }
+          }
+
+      - name: Offline tests
+        shell: pwsh
+        run: |
+          $env:EXILECORE_DATA_HOME = Join-Path $env:RUNNER_TEMP 'exilecore-tests'
+          dotnet tests/ExileCore.Tests/bin/Release/net10.0-windows/ExileDock.Tests.dll
+          dotnet tests/ExileCore.Tests/bin/Release/net10.0-windows/ExileDock.Tests.dll --stage17 . $env:RUNNER_TEMP/stage17
+
+      - name: PoB2 runtime
+        shell: pwsh
+        run: ./tools/prepare-pob2-runtime.ps1
+
+      - name: Secret scan (files and Git history)
+        shell: pwsh
+        run: |
+          dotnet build tools/release/ExileCore.ReleaseTools -c Release --nologo
+          dotnet tools/release/ExileCore.ReleaseTools/bin/Release/net10.0/ExileDock.ReleaseTools.dll scan $env:RUNNER_TEMP/secrets.json . --history=.
+
+      - name: Package (gate, manifest, SBOM, checksums)
+        shell: pwsh
+        env:
+          PUBLISHER_PUBLIC_KEY: ${{ secrets.PUBLISHER_PUBLIC_KEY }}
+          PUBLISHER_PRIVATE_KEY: ${{ secrets.PUBLISHER_PRIVATE_KEY }}
+        run: |
+          $args = @('-Profile', '${{ inputs.profile }}', '-Channel', '${{ inputs.channel }}', '-Release', '-SkipTests', '-Output', 'dist')
+          if ($env:PUBLISHER_PUBLIC_KEY) { Set-Content -Path "$env:RUNNER_TEMP/pub.pem" -Value $env:PUBLISHER_PUBLIC_KEY; $args += @('-UpdatePublisherKey', "$env:RUNNER_TEMP/pub.pem") }
+          if ($env:PUBLISHER_PRIVATE_KEY) { Set-Content -Path "$env:RUNNER_TEMP/priv.pem" -Value $env:PUBLISHER_PRIVATE_KEY; $args += @('-SigningKey', "$env:RUNNER_TEMP/priv.pem") }
+          ./build.ps1 @args
+          Remove-Item "$env:RUNNER_TEMP/priv.pem" -ErrorAction SilentlyContinue
+
+      - name: Authenticode signing (needs a certificate)
+        shell: pwsh
+        env:
+          SIGNING_CERT_BASE64: ${{ secrets.SIGNING_CERT_BASE64 }}
+          SIGNING_CERT_PASSWORD: ${{ secrets.SIGNING_CERT_PASSWORD }}
+        run: |
+          if (-not $env:SIGNING_CERT_BASE64) { Write-Warning 'No certificate: the executable is NOT signed (production signing is BLOCKED).'; exit 0 }
+          ./tools/release/Sign-Release.ps1 -Path dist/ExileDock -CertificateBase64 $env:SIGNING_CERT_BASE64 -Password $env:SIGNING_CERT_PASSWORD
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exilecore-${{ inputs.profile }}
+          path: |
+            dist/*.zip
+            dist/*.json
+            dist/*.sig
+            dist/SHA256SUMS.txt
+          if-no-files-found: error

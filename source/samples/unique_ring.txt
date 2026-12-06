@@ -1,0 +1,16 @@
+Item Class: Rings
+Rarity: Unique
+Andvarius
+Gold Ring
+--------
+Quality: +20% (augmented)
+--------
+Requires: Level 20
+--------
+Item Level: 72
+--------
++10 to all Attributes
+--------
++55 to maximum Life
+15% increased Rarity of Items found
+-10% to all Elemental Resistances

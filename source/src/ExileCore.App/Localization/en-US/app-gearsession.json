@@ -1,0 +1,11 @@
+{
+ "PoB2 не вернул активный набор предметов.": "PoB2 did not return the active item set.",
+ "PoB2 не вернул сведения о предметах.": "PoB2 did not return the item information.",
+ "PoB2 не вернул экипировку кандидата.": "PoB2 did not return the candidate's equipment.",
+ "{0}: PoB2 не распознал предмет.": "{0}: PoB2 did not recognise the item.",
+ "{0}: предложение из другой лиги ({1}).": "{0}: the offer is from another league ({1}).",
+ "{0}: цена не указана.": "{0}: no price is given.",
+ "библиотека": "library",
+ "набор": "set",
+ "набор предметов": "item set"
+}

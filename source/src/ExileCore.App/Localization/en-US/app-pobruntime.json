@@ -1,0 +1,7 @@
+{
+ "LuaJIT завершился с ошибкой 0xC0000005.": "LuaJIT ended with the error 0xC0000005.",
+ "PoB2 не вернул характеристики. Код завершения 0x{0}.": "PoB2 did not return the stats. Exit code 0x{0}.",
+ "Компонент расчёта PoB2 отсутствует в сборке.": "The PoB2 calculation component is missing from the build.",
+ "Не удалось запустить LuaJIT.": "LuaJIT could not be started.",
+ "Расчёт PoB2 не завершился за {0} секунд.": "The PoB2 calculation did not finish within {0} seconds."
+}

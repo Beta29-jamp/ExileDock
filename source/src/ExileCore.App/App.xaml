@@ -1,0 +1,30 @@
+<Application x:Class="ExileCore.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:ExileCore.App.Controls"
+             ShutdownMode="OnExplicitShutdown">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Theme/Tokens.xaml"/>
+                <ResourceDictionary Source="Theme/Controls.xaml"/>
+                <ResourceDictionary Source="Theme/Components.xaml"/>
+                <ResourceDictionary Source="Theme/Help.xaml"/>
+                <ResourceDictionary Source="Theme/Styles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+            <controls:ItemIconConverter x:Key="ItemIcon"/>
+            <controls:NullToVisibleConverter x:Key="NullToVisible"/>
+            <!-- Game names and prices as shown; the bound values stay the original English data. -->
+            <controls:GameNameConverter x:Key="GameName"/>
+            <controls:GameNameTipConverter x:Key="GameNameTip"/>
+            <controls:RateLabelConverter x:Key="RateLabel"/>
+            <controls:ListingPriceConverter x:Key="ListingPrice"/>
+            <controls:GemListConverter x:Key="GemList"/>
+            <controls:GameModConverter x:Key="GameMod"/>
+            <controls:CraftModConverter x:Key="CraftModRow"/>
+            <controls:CurrencyIdConverter x:Key="CurrencyId"/>
+            <controls:MetricNameConverter x:Key="MetricName"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

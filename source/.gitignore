@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+**/*_wpftmp.csproj
+*.log
+/ui-*.png
+/composite-node.png
+/dist/
+/vendor/pob2/
+/artifacts/validation/

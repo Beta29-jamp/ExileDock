@@ -1,0 +1,19 @@
+{
+ ", без редких Lineage-камней.": ", without rare Lineage gems.",
+ ": по одному старшему рангу семейства": ": one highest rank per family",
+ "Заняты не все гнёзда ({0} из {1}). Наличие свободных гнёзд в игре не проверяется.": "Not all sockets are filled ({0} of {1}). Free sockets in the game are not checked.",
+ "Из {0} совместимых камней рассчитываются {1}{2}{3} Это меняется в настройках анализа.": "Of {0} compatible gems, {1} are calculated{2}{3} This is changed in the analysis settings.",
+ "Наличие камней, их уровень и качество в игре не проверяются: новый камень считается максимального уровня без качества.": "The availability of the gems, their level and quality in the game are not checked: a new gem is treated as the maximum level without quality.",
+ "Поддержки": "Supports",
+ "Поддержки: Beam Search": "Supports: Beam Search",
+ "Поддержки: вклад текущих камней": "Supports: contribution of the current gems",
+ "Поддержки: все сочетания отобранных камней": "Supports: all combinations of the selected gems",
+ "Поддержки: жадный подбор": "Supports: greedy selection",
+ "Поддержки: локальный поиск": "Supports: local search",
+ "Поддержки: одиночные замены": "Supports: single replacements",
+ "Поддержки: пары": "Supports: pairs",
+ "Проверено {0} из {1} совместимых камней: закончился лимит расчётов.": "Checked {0} of {1} compatible gems: the calculation limit ended.",
+ "У основного умения нет заменяемых гнёзд поддержки. Укажите число гнёзд в настройках анализа.": "The main skill has no replaceable support sockets. Enter the number of sockets in the analysis settings.",
+ "Часть предложенных камней уже стоит в другой группе. Ограничения игры на повторы не проверяются.": "Some of the suggested gems are already in another group. The game's restrictions on repeats are not checked.",
+ "свободное гнездо": "free socket"
+}

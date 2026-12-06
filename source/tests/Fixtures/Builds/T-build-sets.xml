@@ -1,0 +1,16 @@
+<PathOfBuilding2>
+  <Build targetVersion="0_1" level="65" className="Sorceress" mainSocketGroup="1"/>
+  <Tree activeSpec="2"><Spec treeVersion="0_5" classInternalId="7" ascendClassId="0" nodes=""></Spec><Spec treeVersion="0_5" classInternalId="7" ascendClassId="0" nodes=""></Spec></Tree>
+  <Config><Input name="enemyLevel" number="65"/></Config>
+  <Skills activeSkillSet="2"><SkillSet id="1"><Skill enabled="true" mainActiveSkill="1" mainActiveSkillCalcs="1" includeInFullDPS="false"><Gem nameSpec="Fireball" level="15" quality="0" enabled="true"/></Skill></SkillSet><SkillSet id="2"><Skill enabled="true" mainActiveSkill="1" mainActiveSkillCalcs="1" includeInFullDPS="false"><Gem nameSpec="Frostbolt" level="15" quality="0" enabled="true"/></Skill></SkillSet></Skills>
+  <Items activeItemSet="2" useSecondWeaponSet="false"><Item id="1">Rarity: NORMAL
+Dualstring Bow
+Quality: 0
+Implicits: 0
+</Item><Item id="2">Rarity: NORMAL
+Siphoning Wand
+Quality: 0
+Implicits: 0
+</Item><ItemSet id="1" useSecondWeaponSet="false"><Slot name="Weapon 1" itemId="1"/></ItemSet><ItemSet id="2"><Slot name="Weapon 1" itemId="2"/></ItemSet></Items>
+  <Calcs><Input name="skill_number" number="1"/></Calcs>
+</PathOfBuilding2>

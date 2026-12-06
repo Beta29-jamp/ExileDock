@@ -1,0 +1,130 @@
+{
+  "section": "build:skills",
+  "version": 1,
+  "topics": [
+    {
+      "id": "Section.build:skills",
+      "section": "build:skills",
+      "title": "Skills",
+      "what": "The skill groups of the build. A group is an active skill gem and the support gems that strengthen it.",
+      "do": "Here you add, rename and delete groups and change the set of gems. The main skill, the gem levels and quality are set on the \"Overview\" page.",
+      "tutorial": "skills.tour"
+    },
+    {
+      "id": "Skills.Groups",
+      "section": "build:skills",
+      "title": "Skill groups",
+      "what": "Each row is one group: on the left its name, on the right the gems separated by commas.",
+      "do": "Press \"Add a group\", enter the name and the gems. The cross on the right deletes the group.",
+      "example": "Name: \"Main attack\". Gems: Lightning Arrow, Martial Tempo, Primal Armament",
+      "result": "After a change PoB2 recalculates the damage.",
+      "tutorial": "skills.tour"
+    },
+    {
+      "id": "Skills.Gems",
+      "section": "build:skills",
+      "title": "Gems of the group",
+      "what": "The list of gems separated by commas: first the active skill, then the support gems.",
+      "do": "To add a support, append its name after a comma. To remove it, delete it from the list together with the comma. Write the names the same way as in Path of Building.",
+      "example": "Spark, Arcane Tempo, Lightning Penetration",
+      "mistakes": "A typo in a name — the gem will not be recognised. Copy the name from Path of Building if you are not sure."
+    },
+    {
+      "id": "Skills.SupportGem",
+      "section": "build:skills",
+      "title": "Support Gem",
+      "what": "A support gem (Support Gem) does not work by itself but strengthens the active skill of its group: it adds damage, speed or a new effect.",
+      "warning": "The biggest DPS gain is not always the best choice: a support can noticeably raise the mana cost or the attribute requirements. Check the warnings on the \"Overview\" after a replacement."
+    },
+    {
+      "id": "Skills.GemLevels",
+      "section": "build:skills",
+      "title": "Gem level and quality",
+      "what": "The gem level strengthens the skill. Quality may change its properties — what effect the quality gives is written in the description of the particular gem.",
+      "do": "On the \"Overview\" on the right expand \"Levels, quality and state of the gems\". The level is from 1 to 100, the quality from 0 to 100. The tick at a gem turns it on or off in the calculation.",
+      "example": "Level 20, quality 20."
+    }
+  ],
+  "tutorials": [
+    {
+      "id": "skills.welcome",
+      "kind": "Welcome",
+      "title": "Skills",
+      "target": "build:skills",
+      "group": "Character",
+      "next": "skills.tour",
+      "steps": [
+        {
+          "title": "What is this section",
+          "text": "The skill groups are set here: an active gem and the support gems that strengthen it.",
+          "icon": "IconSkills"
+        },
+        {
+          "title": "Where things are set",
+          "text": "This page holds the make-up of the groups. The main skill, inclusion in Full DPS, and the level and quality of gems are on the \"Overview\" page, on the right.",
+          "tip": "Write the gem names the same way as in Path of Building.",
+          "icon": "IconOverview"
+        },
+        {
+          "title": "Common mistakes",
+          "text": "• A typo in a gem name.\n• Two mutually exclusive versions of a skill are both included in Full DPS.\n• A support raises damage but the skill no longer fits in the mana — check the warnings.",
+          "icon": "IconWarning"
+        }
+      ]
+    },
+    {
+      "id": "skills.tour",
+      "kind": "Tour",
+      "title": "How to set up the character's skills",
+      "target": "build:skills",
+      "group": "Character",
+      "requires": "build.loaded",
+      "requiresText": "First import or create a build — then its skill groups appear here.",
+      "steps": [
+        {
+          "type": "Highlight",
+          "anchor": "Skills.List",
+          "title": "Skill groups",
+          "text": "Each row is a group: a name and gems separated by commas. Usually the active skill comes first, followed by the supports.",
+          "when": "build.hasSkills",
+          "otherwise": "This build has no skill groups yet. The next step shows how to add them."
+        },
+        {
+          "type": "Click",
+          "anchor": "Skills.AddGroup",
+          "title": "Create a group",
+          "text": "Press \"Add a group\". A new row appears.",
+          "result": "Enter a name, for example \"Main attack\", and the gems separated by commas."
+        },
+        {
+          "type": "Info",
+          "anchor": "Skills.List",
+          "title": "Add or remove a support",
+          "text": "To add a support gem, append its name after a comma in the \"Gems\" field. To remove it, delete the name together with the comma.",
+          "example": "Spark, Arcane Tempo → Spark, Arcane Tempo, Lightning Penetration"
+        },
+        {
+          "type": "Select",
+          "target": "build:overview",
+          "anchor": "Overview.MainSkill",
+          "title": "Choose the main skill",
+          "text": "On the \"Overview\" in the \"Group\" field choose the skill you want to see the damage metrics for. Usually this is the skill the character attacks with most often.",
+          "result": "Combined DPS and the damage in the optimizers will be calculated for this group."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Overview.MainSkill",
+          "title": "Full DPS and gems",
+          "text": "The \"Count in Full DPS\" tick adds the group to the total damage. Below, in \"Levels, quality and state of the gems\", the level (1–100) and the quality (0–100) of each gem are changed.",
+          "example": "Level 20, quality 20."
+        },
+        {
+          "type": "Completion",
+          "anchor": "Overview.Warnings",
+          "title": "Check the requirements",
+          "text": "After the changes look at the warnings: if attributes or mana are lacking for a skill, they say what and how much."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+<UserControl x:Class="ExileCore.App.Hub.GearOptimizerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:help="clr-namespace:ExileCore.App.Help">
+    <UserControl.Resources>
+        <Style x:Key="Rows" TargetType="ListBox">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+            <Setter Property="VirtualizingPanel.IsVirtualizing" Value="True"/>
+            <Setter Property="VirtualizingPanel.VirtualizationMode" Value="Recycling"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="285"/>
+            <ColumnDefinition Width="*" MinWidth="340"/>
+            <ColumnDefinition Width="350"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Budget, objective, constraints -->
+        <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="0,0,8,0">
+            <StackPanel>
+                <Border Style="{StaticResource Section}">
+                    <StackPanel>
+                        <TextBlock Text="Бюджет и цель" Style="{StaticResource Heading}"/>
+                        <help:LearningHint Topic="Gear.Hint"/>
+                        <TextBlock Text="Лига" Style="{StaticResource Caption}"/>
+                        <ComboBox x:Name="League" help:Help.Anchor="Gear.League" IsEditable="True" Height="28" Style="{StaticResource EditableCombo}" ToolTip="Выберите из списка или введите название лиги"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                            <help:LabelWithHelp Text="Бюджет, бож. сф." Topic="Gear.Budget" TextStyle="{StaticResource Caption}" Grid.Row="0" Grid.Column="0"/>
+                            <TextBox x:Name="Budget" help:Help.Anchor="Gear.Budget" Text="10" Grid.Row="1" Grid.Column="0"/>
+                            <help:LabelWithHelp Text="Резерв, бож. сф." Topic="Gear.Reserve" TextStyle="{StaticResource Caption}" Grid.Row="0" Grid.Column="2"/>
+                            <TextBox x:Name="Reserve" help:Help.Anchor="Gear.Reserve" Text="0" Grid.Row="1" Grid.Column="2"/>
+                        </Grid>
+                        <help:LabelWithHelp Text="Курс: валюта и цена в божественных сферах (общий с умным поиском, 24 ч)" Topic="Gear.Rate" TextStyle="{StaticResource Caption}"/>
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Content="Сохранить" Click="Rate_Click" Style="{StaticResource GhostButton}" Padding="8,3"/>
+                            <ComboBox x:Name="RateCurrency" IsEditable="True" Width="118" Height="28" Style="{StaticResource EditableCombo}" Margin="0,0,4,0">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate><TextBlock Text="{Binding Converter={StaticResource CurrencyId}}"/></DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <TextBox x:Name="RateValue" help:Help.Anchor="Gear.Rate" Margin="0,0,4,0"/>
+                        </DockPanel>
+                        <help:LabelWithHelp Text="Цель" Topic="Gear.Objective" TextStyle="{StaticResource Caption}"/>
+                        <ComboBox x:Name="Objective" help:Help.Anchor="Gear.Objective" Height="28" SelectionChanged="Objective_SelectionChanged"/>
+                        <StackPanel x:Name="TargetPanel" Visibility="Collapsed">
+                            <TextBlock x:Name="TargetCaption" Text="Целевое значение" Style="{StaticResource Caption}"/>
+                            <ComboBox x:Name="TargetMetric" Height="28"><ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Converter={StaticResource MetricName}}"/></DataTemplate></ComboBox.ItemTemplate></ComboBox>
+                            <TextBox x:Name="TargetValue" help:Help.Anchor="Gear.Target" Margin="0,4,0,0"/>
+                        </StackPanel>
+                        <StackPanel x:Name="WeightsPanel" Visibility="Collapsed">
+                            <TextBlock Text="Веса: DPS · EHP · макс. удар · здоровье · щит · сопротивления · расход маны · цена · замены" Style="{StaticResource Caption}"/>
+                            <TextBox x:Name="Weights" help:Help.Anchor="Gear.Weights" Text="1 1 0 0 0 0 0 0 0"/>
+                        </StackPanel>
+                        <help:LabelWithHelp Text="Режим поиска" Topic="Gear.Mode" TextStyle="{StaticResource Caption}"/>
+                        <ComboBox x:Name="Mode" help:Help.Anchor="Gear.Mode" Height="28" SelectionChanged="Mode_SelectionChanged"/>
+                        <Expander Header="Дополнительные параметры поиска" help:Help.Anchor="Gear.Advanced" Margin="0,8,0,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                            <help:LabelWithHelp Text="Макс. расчётов" Topic="Gear.Advanced" TextStyle="{StaticResource Caption}" Grid.Row="0" Grid.Column="0"/>
+                            <TextBox x:Name="MaxEvaluations" Grid.Row="1" Grid.Column="0"/>
+                            <TextBlock Text="Макс. минут" Style="{StaticResource Caption}" Grid.Row="0" Grid.Column="2"/>
+                            <TextBox x:Name="MaxMinutes" Grid.Row="1" Grid.Column="2"/>
+                            <TextBlock Text="Ширина поиска (beam width)" Style="{StaticResource Caption}" Grid.Row="2" Grid.Column="0"/>
+                            <TextBox x:Name="BeamWidth" Grid.Row="3" Grid.Column="0"/>
+                            <TextBlock Text="Кандидатов на слот" Style="{StaticResource Caption}" Grid.Row="2" Grid.Column="2"/>
+                            <TextBox x:Name="PerSlot" Grid.Row="3" Grid.Column="2"/>
+                        </Grid>
+                        </Expander>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Section}">
+                    <StackPanel>
+                        <help:LabelWithHelp Text="Ограничения" Topic="Gear.Rules" TextStyle="{StaticResource Heading}"/>
+                        <CheckBox x:Name="KeepSkill" help:Help.Anchor="Gear.KeepSkill" Content="Не менять основное умение" IsChecked="True"/>
+                        <CheckBox x:Name="KeepRequirements" Content="Не нарушать требования" IsChecked="True" Margin="0,3,0,0"/>
+                        <TextBlock Style="{StaticResource Caption}" Text="По строке: FullDPS &gt;= 2000000 · ManaCost &lt;= 120 · TotalEHP -5% · Life ~ 4000 (пожелание)"/>
+                        <TextBox x:Name="RuleLines" help:Help.Anchor="Gear.Rules" AcceptsReturn="True" MinHeight="74" TextWrapping="Wrap" VerticalContentAlignment="Top"
+                                 Text="FireResist -0%&#10;ColdResist -0%&#10;LightningResist -0%"/>
+                        <help:LabelWithHelp Text="Обязательный текст предмета («Amulet: название»)" Topic="Gear.Required" TextStyle="{StaticResource Caption}"/>
+                        <TextBox x:Name="Required" help:Help.Anchor="Gear.Required" AcceptsReturn="True" MinHeight="28"/>
+                        <TextBlock Text="Запрещённый текст" Style="{StaticResource Caption}"/>
+                        <TextBox x:Name="Forbidden" AcceptsReturn="True" MinHeight="28"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                            <help:LabelWithHelp Text="Макс. замен" Topic="Gear.MaxReplacements" TextStyle="{StaticResource Caption}" Grid.Row="0" Grid.Column="0"/>
+                            <TextBox x:Name="MaxReplacements" Grid.Row="1" Grid.Column="0"/>
+                            <TextBlock Text="Штраф за замену, %" Style="{StaticResource Caption}" Grid.Row="0" Grid.Column="2"/>
+                            <TextBox x:Name="ReplacementPenalty" Grid.Row="1" Grid.Column="2"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Section}">
+                    <StackPanel>
+                        <help:LabelWithHelp Text="Слоты" Topic="Gear.Slots" TextStyle="{StaticResource Heading}"/>
+                        <TextBlock Text="Режим и лимит цены в божественных сферах" Style="{StaticResource Caption}"/>
+                        <ItemsControl x:Name="Slots" help:Help.Anchor="Gear.Slots">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="0,0,0,7">
+                                        <TextBlock Text="{Binding Title}" Foreground="{StaticResource TextPrimary}" FontSize="11" TextTrimming="CharacterEllipsis" ToolTip="{Binding Current}"/>
+                                        <DockPanel>
+                                            <TextBox DockPanel.Dock="Right" Width="58" Text="{Binding Cap, UpdateSourceTrigger=PropertyChanged}" ToolTip="Лимит слота, бож. сф."/>
+                                            <ComboBox Style="{DynamicResource OffenceCombo}" ItemsSource="{Binding Modes}" SelectedIndex="{Binding Mode}" Height="25" Margin="0,0,4,0"/>
+                                        </DockPanel>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Candidates and results -->
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="0,0,8,0">
+            <StackPanel>
+                <Border Style="{StaticResource Section}">
+                    <StackPanel>
+                        <help:LabelWithHelp Text="Кандидаты" Topic="Gear.Candidates" TextStyle="{StaticResource Heading}"/>
+                        <TextBlock x:Name="Context" Style="{StaticResource Caption}"/>
+                        <WrapPanel>
+                            <Button Content="Предмет из буфера" help:Help.Anchor="Gear.AddClipboard" Click="Paste_Click" Style="{StaticResource GhostButton}" Padding="9,4" Margin="0,0,5,5"/>
+                            <Button Content="Из умного поиска" help:Help.Anchor="Gear.FromTrade" Click="FromTrade_Click" Style="{StaticResource GhostButton}" Padding="9,4" Margin="0,0,5,5"/>
+                            <Button Content="Из библиотеки" Click="FromLibrary_Click" Style="{StaticResource GhostButton}" Padding="9,4" Margin="0,0,5,5"/>
+                            <Button Content="Из наборов предметов" help:Help.Anchor="Gear.FromSets" Click="FromSets_Click" Style="{StaticResource GhostButton}" Padding="9,4" Margin="0,0,5,5"/>
+                            <Button Content="Очистить" Click="ClearCandidates_Click" Style="{StaticResource GhostButton}" Padding="9,4" Margin="0,0,5,5"/>
+                        </WrapPanel>
+                        <ListBox x:Name="Candidates" help:Help.Anchor="Gear.Candidates" Style="{StaticResource Rows}" MaxHeight="260">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,2">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="34"/><ColumnDefinition Width="*"/><ColumnDefinition Width="62"/>
+                                            <ColumnDefinition Width="76"/><ColumnDefinition Width="112"/><ColumnDefinition Width="26"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Image Source="{Binding Icon}" Width="30" Height="34" Stretch="Uniform" ToolTip="{Binding Tip}"/>
+                                        <StackPanel Grid.Column="1" Margin="4,0,0,0" ToolTip="{Binding Tip}" ToolTipService.ShowDuration="60000" Background="Transparent">
+                                            <TextBlock Text="{Binding Name, Converter={StaticResource GameName}, ConverterParameter=Item}" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Text="{Binding Detail}" FontSize="10" Foreground="{StaticResource TextSecondary}" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                        <TextBox Grid.Column="2" Margin="3,0" Height="26" Padding="3,2" Text="{Binding Price, UpdateSourceTrigger=PropertyChanged}" ToolTip="Цена продавца"/>
+                                        <TextBox Grid.Column="3" Margin="0,0,3,0" Height="26" Padding="3,2" Text="{Binding Currency, UpdateSourceTrigger=PropertyChanged}" ToolTip="Валюта"/>
+                                        <ComboBox Style="{DynamicResource OffenceCombo}" Grid.Column="4" Height="26" ItemsSource="{Binding Owners}" SelectedIndex="{Binding Owner}"/>
+                                        <Button Grid.Column="5" Content="×" Padding="0" Margin="3,0,0,0" Tag="{Binding}" Click="RemoveCandidate_Click" Style="{StaticResource GhostButton}" ToolTip="Убрать кандидата"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <WrapPanel Margin="0,8,0,0">
+                            <Button x:Name="Find" help:Help.Anchor="Gear.Find" Content="Найти комбинации" Click="Find_Click" Style="{StaticResource PrimaryButton}"/>
+                            <Button x:Name="StopButton" Content="Стоп" Click="Stop_Click" IsEnabled="False" Margin="6,0"/>
+                        </WrapPanel>
+                        <TextBlock x:Name="Status" Foreground="{StaticResource TextPrimary}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Section}">
+                    <StackPanel>
+                        <help:LabelWithHelp Text="Варианты" Topic="Gear.Plans" TextStyle="{StaticResource Heading}"/>
+                        <ListBox x:Name="Plans" help:Help.Anchor="Gear.Plans" Style="{StaticResource Rows}" MaxHeight="260" SelectionChanged="Plans_SelectionChanged">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="0,3">
+                                        <TextBlock Text="{Binding Title}" Foreground="{StaticResource TextPrimary}" TextWrapping="Wrap"/>
+                                        <TextBlock Text="{Binding Summary}" FontSize="11" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Section}">
+                    <StackPanel>
+                        <help:LabelWithHelp Text="Анализ слотов" Topic="Gear.Priorities" TextStyle="{StaticResource Heading}"/>
+                        <TextBlock Text="Эвристика по рассчитанным одиночным заменам, не гарантия оптимального распределения." Style="{StaticResource Caption}"/>
+                        <ListBox x:Name="Priorities" help:Help.Anchor="Gear.Priorities" Style="{StaticResource Rows}" MaxHeight="220"/>
+                        <help:LabelWithHelp Text="Бюджет → лучший найденный результат" Topic="Gear.Curve" TextStyle="{StaticResource Heading}" Margin="0,8,0,4"/>
+                        <ListBox x:Name="Curve" help:Help.Anchor="Gear.Curve" Style="{StaticResource Rows}" MaxHeight="200">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="0,1">
+                                        <TextBlock Text="{Binding Text}" FontSize="11"/>
+                                        <Border Height="4" Background="{StaticResource AccentGold}" HorizontalAlignment="Left" Width="{Binding Bar}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <Expander Header="Отклонённые кандидаты и диагностика" Foreground="{StaticResource TextSecondary}" Margin="0,8,0,0">
+                            <TextBox x:Name="Diagnostics" IsReadOnly="True" TextWrapping="Wrap" MaxHeight="220" VerticalScrollBarVisibility="Auto"/>
+                        </Expander>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Comparison and shopping plan -->
+        <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel>
+                <Border Style="{StaticResource Section}">
+                    <StackPanel>
+                        <help:LabelWithHelp Text="Сравнение" Topic="Gear.Comparison" TextStyle="{StaticResource Heading}"/>
+                        <TextBlock x:Name="PlanText" Foreground="{StaticResource TextPrimary}" TextWrapping="Wrap" FontSize="11"/>
+                        <Grid Margin="4,8,4,2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/><ColumnDefinition Width="50"/><ColumnDefinition Width="50"/><ColumnDefinition Width="96"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Характеристика" Style="{StaticResource FieldLabel}"/>
+                            <TextBlock Grid.Column="1" Text="Сейчас" Style="{StaticResource FieldLabel}" HorizontalAlignment="Right"/>
+                            <TextBlock Grid.Column="2" Text="После" Style="{StaticResource FieldLabel}" HorizontalAlignment="Right"/>
+                            <TextBlock Grid.Column="3" Text="Разница" Style="{StaticResource FieldLabel}" HorizontalAlignment="Right"/>
+                        </Grid>
+                        <ListBox x:Name="Comparison" help:Help.Anchor="Gear.Comparison" Style="{StaticResource Rows}" MaxHeight="300">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/><ColumnDefinition Width="50"/><ColumnDefinition Width="50"/><ColumnDefinition Width="96"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding Name}" FontSize="11" TextWrapping="Wrap" ToolTip="{Binding Name}"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding Before}" FontSize="11" TextAlignment="Right" Foreground="{StaticResource TextSecondary}"/>
+                                        <TextBlock Grid.Column="2" Text="{Binding After}" FontSize="11" TextAlignment="Right"/>
+                                        <TextBlock Grid.Column="3" Text="{Binding Change}" FontSize="11" TextAlignment="Right" Foreground="{Binding Color}"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <WrapPanel Margin="0,8,0,0">
+                            <Button x:Name="Shop" help:Help.Anchor="Gear.Shop" Content="План покупок" Click="Shop_Click" IsEnabled="False" Style="{StaticResource GoldButton}" Padding="9,4" Margin="0,0,5,5"/>
+                            <Button x:Name="CalcsDiff" Content="Разница расчётов" Click="CalcsDiff_Click" IsEnabled="False" Style="{StaticResource GhostButton}" Padding="9,4" Margin="0,0,5,5"/>
+                            <Button x:Name="SaveSet" help:Help.Anchor="Gear.SaveSet" Content="Сохранить набор" Click="SaveSet_Click" IsEnabled="False" Style="{StaticResource GhostButton}" Padding="9,4" Margin="0,0,5,5"/>
+                            <Button x:Name="Apply" help:Help.Anchor="Gear.Apply" Content="Применить…" Click="Apply_Click" IsEnabled="False" Style="{StaticResource GhostButton}" Padding="9,4" Margin="0,0,5,5"/>
+                        </WrapPanel>
+                        <TextBox x:Name="CalcsText" IsReadOnly="True" TextWrapping="Wrap" MaxHeight="200" VerticalScrollBarVisibility="Auto" Visibility="Collapsed"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Section}">
+                    <StackPanel>
+                        <help:LabelWithHelp Text="План покупок" Topic="Gear.Steps" TextStyle="{StaticResource Heading}"/>
+                        <TextBlock x:Name="ShopWarnings" Foreground="{StaticResource AccentGoldLight}" TextWrapping="Wrap" FontSize="11"/>
+                        <ListBox x:Name="Steps" help:Help.Anchor="Gear.Steps" Style="{StaticResource Rows}" MaxHeight="300">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="0,4">
+                                        <TextBlock Text="{Binding Title}" TextWrapping="Wrap" FontSize="11"/>
+                                        <TextBlock Text="{Binding State}" TextWrapping="Wrap" FontSize="10" Foreground="{StaticResource TextSecondary}"/>
+                                        <DockPanel Margin="0,3,0,0">
+                                            <TextBox DockPanel.Dock="Right" Width="70" Padding="3,2" Text="{Binding Paid, UpdateSourceTrigger=PropertyChanged}" ToolTip="Фактическая цена, бож. сф."/>
+                                            <ComboBox Style="{DynamicResource OffenceCombo}" ItemsSource="{Binding Statuses}" SelectedIndex="{Binding Status}" Height="26" Margin="0,0,4,0"/>
+                                        </DockPanel>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <Button x:Name="Reoptimize" help:Help.Anchor="Gear.Reoptimize" Content="Учесть покупки и пересчитать остаток" Click="Reoptimize_Click" IsEnabled="False" Style="{StaticResource GhostButton}" Padding="9,4" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Section}">
+                    <StackPanel>
+                        <help:LabelWithHelp Text="История" Topic="Gear.History" TextStyle="{StaticResource Heading}"/>
+                        <ComboBox x:Name="History" help:Help.Anchor="Gear.History" Height="28" DisplayMemberPath="Text"/>
+                        <TextBox x:Name="PlanName" Margin="0,5,0,0" ToolTip="Новое название первого плана записи"/>
+                        <WrapPanel Margin="0,5,0,0">
+                            <Button Content="Открыть" Click="Restore_Click" Style="{StaticResource GhostButton}" Padding="9,3" Margin="0,0,5,5"/>
+                            <Button Content="Переименовать" Click="Rename_Click" Style="{StaticResource GhostButton}" Padding="9,3" Margin="0,0,5,5"/>
+                            <Button Content="Копия" Click="Duplicate_Click" Style="{StaticResource GhostButton}" Padding="9,3" Margin="0,0,5,5"/>
+                            <Button Content="Удалить" Click="Delete_Click" Style="{StaticResource GhostButton}" Padding="9,3" Margin="0,0,5,5"/>
+                            <Button Content="Экспорт" Click="Export_Click" Style="{StaticResource GhostButton}" Padding="9,3" Margin="0,0,5,5"/>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

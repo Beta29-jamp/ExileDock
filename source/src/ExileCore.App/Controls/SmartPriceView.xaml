@@ -1,0 +1,362 @@
+<UserControl x:Class="ExileCore.App.Controls.SmartPriceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:help="clr-namespace:ExileCore.App.Help">
+    <!-- Price Checker 2.0: the modifiers of the item drive the trade query; the estimate is built from listings, not sales. -->
+    <!-- Below its minimum width the page scrolls sideways instead of cutting the estimate panel -->
+    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+    <Grid MinWidth="800">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" MinWidth="450"/>
+            <ColumnDefinition Width="0.62*" MinWidth="330" MaxWidth="430"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Item and modifier table -->
+        <Border Style="{StaticResource Card}" Margin="0,0,12,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="46"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Width="42" Height="42" CornerRadius="6" Background="{StaticResource ApplicationBackground}"
+                            BorderBrush="{StaticResource BorderDefault}" BorderThickness="1" VerticalAlignment="Top">
+                        <Grid>
+                            <Image x:Name="ItemIcon" Stretch="Uniform" Margin="4" RenderOptions.BitmapScalingMode="HighQuality"/>
+                            <TextBlock x:Name="ItemIconFallback" Text="◈" FontSize="16" Foreground="{StaticResource AccentGold}"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+                    </Border>
+                    <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                        <TextBlock x:Name="ItemName" Text="Предмет ещё не выбран" FontSize="{StaticResource FontSectionTitle}" FontWeight="SemiBold"
+                                   TextTrimming="CharacterEllipsis"/>
+                        <TextBlock x:Name="ItemBase" Text="Нажмите Ctrl+D в игре или «Из буфера»." FontSize="{StaticResource FontSecondary}"
+                                   Foreground="{StaticResource AccentGold}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock x:Name="ItemSummary" Style="{StaticResource Hint}" Margin="0,3,0,0" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                    <Border x:Name="RarityChip" Grid.Column="2" Style="{StaticResource Chip}" VerticalAlignment="Top" Visibility="Collapsed">
+                        <TextBlock x:Name="RarityText" Style="{StaticResource ChipText}"/>
+                    </Border>
+                </Grid>
+
+                <Border Grid.Row="1" Style="{StaticResource Divider}" Margin="0,10"/>
+
+                <StackPanel Grid.Row="2">
+                <WrapPanel help:Help.Anchor="Price.Profiles">
+                    <RadioButton x:Name="QuickProfile" Content="Быстрый" Style="{StaticResource Segment}" GroupName="PriceProfile" Tag="Quick"
+                                 Checked="Profile_Checked" ToolTip="Значимые свойства со значениями самого предмета"/>
+                    <RadioButton x:Name="BroadProfile" Content="Широкий −10%" Style="{StaticResource Segment}" GroupName="PriceProfile" Tag="Broad"
+                                 Checked="Profile_Checked" ToolTip="Те же свойства, границы ослаблены на 10%"/>
+                    <RadioButton x:Name="ExactProfile" Content="Точный" Style="{StaticResource Segment}" GroupName="PriceProfile" Tag="Exact"
+                                 Checked="Profile_Checked" ToolTip="Все распознанные моды, значения не ниже, чем у предмета, уровень предмета"/>
+                    <RadioButton x:Name="BaseProfile" Content="База" Style="{StaticResource Segment}" GroupName="PriceProfile" Tag="CraftingBase"
+                                 Checked="Profile_Checked" ToolTip="Оценка базы для крафта: тип, уровень предмета, расколотые моды и свободные места"/>
+                    <RadioButton x:Name="CustomProfile" Content="Свой" Style="{StaticResource Segment}" GroupName="PriceProfile" Tag="Custom"
+                                 Checked="Profile_Checked" ToolTip="Фильтры, которые вы выбрали сами"/>
+                    <help:HelpIcon Topic="Price.Profiles" Margin="2,0,14,0" VerticalAlignment="Center"/>
+                    <ComboBox x:Name="RangeCombo" Width="140" Margin="0,0,6,0" SelectionChanged="Range_Changed" help:Help.Anchor="Price.Range"
+                              ToolTip="Допуск значений модов">
+                        <ComboBoxItem Content="Допуск 70%" Tag="P70"/>
+                        <ComboBoxItem Content="Допуск 80%" Tag="P80"/>
+                        <ComboBoxItem Content="Допуск 90%" Tag="P90"/>
+                        <ComboBoxItem Content="Допуск 95%" Tag="P95"/>
+                        <ComboBoxItem Content="Не ниже моих" Tag="P100"/>
+                        <ComboBoxItem Content="Только мин." Tag="MinOnly"/>
+                        <ComboBoxItem Content="Только макс." Tag="MaxOnly"/>
+                        <ComboBoxItem Content="± вокруг" Tag="Symmetric"/>
+                        <ComboBoxItem Content="Точно" Tag="Exact"/>
+                        <ComboBoxItem Content="Вручную" Tag="Custom"/>
+                    </ComboBox>
+                    <ComboBox x:Name="IlvlCombo" Width="206" Margin="0,0,6,0" SelectionChanged="Ilvl_Changed" ToolTip="Уровень предмета в поиске">
+                        <ComboBoxItem Content="Ур. предмета: не учитывать" Tag="Ignore"/>
+                        <ComboBoxItem Content="Ур. предмета: не ниже" Tag="Min"/>
+                        <ComboBoxItem Content="Ур. предмета: точно" Tag="Exact"/>
+                        <ComboBoxItem Content="Ур. предмета: ±2" Tag="Range"/>
+                        <ComboBoxItem Content="Ур. предмета: вручную" Tag="Custom" ToolTip="Свой диапазон, заданный в окне оценки"/>
+                    </ComboBox>
+                    <ComboBox x:Name="MaxModsCombo" Width="96" SelectionChanged="MaxMods_Changed" ToolTip="Сколько модов выбирать автоматически">
+                        <ComboBoxItem Content="Модов: 2" Tag="2"/>
+                        <ComboBoxItem Content="Модов: 3" Tag="3"/>
+                        <ComboBoxItem Content="Модов: 4" Tag="4"/>
+                        <ComboBoxItem Content="Модов: 5" Tag="5"/>
+                        <ComboBoxItem Content="Модов: 6" Tag="6"/>
+                    </ComboBox>
+                    <help:HelpIcon Topic="Price.Range" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                </WrapPanel>
+                <WrapPanel Margin="0,6,0,0">
+                    <ComboBox x:Name="ListingCombo" Width="186" Margin="0,0,6,0" SelectionChanged="Trade_Condition_Changed" ToolTip="Тип торговли"
+                              AutomationProperties.Name="Тип торговли" help:Help.Anchor="Price.Listing"/>
+                    <ComboBox x:Name="ListedCombo" Width="140" Margin="0,0,6,0" SelectionChanged="Trade_Condition_Changed" ToolTip="Когда выставлен"
+                              AutomationProperties.Name="Время размещения"/>
+                    <ComboBox x:Name="CurrencyCombo" Width="190" SelectionChanged="Trade_Condition_Changed"
+                              ToolTip="Ограничение поиска: в какой валюте выставлен лот" AutomationProperties.Name="Валюта цены в поиске"/>
+                    <help:HelpIcon Topic="Price.Listing" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                </WrapPanel>
+                </StackPanel>
+
+                <Grid Grid.Row="3" Margin="0,10,0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="26"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="58"/>
+                        <ColumnDefinition Width="58"/>
+                        <ColumnDefinition Width="46"/>
+                        <ColumnDefinition Width="58"/>
+                        <ColumnDefinition Width="58"/>
+                        <ColumnDefinition Width="70"/>
+                        <ColumnDefinition Width="34"/>
+                    </Grid.ColumnDefinitions>
+                    <help:LabelWithHelp Text="Свойства и фильтры" Topic="Price.Mods" Grid.Column="1" TextStyle="{StaticResource Overline}"/>
+                    <TextBlock Grid.Column="2" Text="Значение" Style="{StaticResource Hint}" HorizontalAlignment="Right"/>
+                    <TextBlock Grid.Column="3" Text="Тир" Style="{StaticResource Hint}" HorizontalAlignment="Center"/>
+                    <TextBlock Grid.Column="4" Text="Ролл" Style="{StaticResource Hint}" HorizontalAlignment="Center"/>
+                    <TextBlock Grid.Column="5" Text="Мин" Style="{StaticResource Hint}" HorizontalAlignment="Center"/>
+                    <TextBlock Grid.Column="6" Text="Макс" Style="{StaticResource Hint}" HorizontalAlignment="Center"/>
+                    <TextBlock Grid.Column="7" Text="Группа" Style="{StaticResource Hint}" HorizontalAlignment="Center"/>
+                    <TextBlock Grid.Column="8" Text="Вес" Style="{StaticResource Hint}" HorizontalAlignment="Center" ToolTip="Значимость мода для этой категории (0–11)"/>
+                </Grid>
+
+                <Grid Grid.Row="4">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <ItemsControl x:Name="RowsList" help:Help.Anchor="Price.Mods">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="{StaticResource BorderSubtle}" BorderThickness="0,0,0,1" Padding="0,4" Background="Transparent"
+                                            ToolTip="{Binding Tooltip}">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="26"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="58"/>
+                                                <ColumnDefinition Width="58"/>
+                                                <ColumnDefinition Width="46"/>
+                                                <ColumnDefinition Width="58"/>
+                                                <ColumnDefinition Width="58"/>
+                                                <ColumnDefinition Width="70"/>
+                                                <ColumnDefinition Width="34"/>
+                                            </Grid.ColumnDefinitions>
+                                            <CheckBox IsChecked="{Binding Enabled, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanUse}"
+                                                      VerticalAlignment="Center" AutomationProperties.Name="{Binding Label}"/>
+                                            <StackPanel Grid.Column="1" Margin="2,0,6,0">
+                                                <TextBlock Text="{Binding Label}" FontSize="{StaticResource FontSecondary}" TextTrimming="CharacterEllipsis"
+                                                           Foreground="{Binding LabelBrush}"/>
+                                                <TextBlock Text="{Binding Detail}" Style="{StaticResource Hint}" TextTrimming="CharacterEllipsis"/>
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="2" Text="{Binding ValueText}" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                       FontFamily="{StaticResource MonoFont}" FontSize="{StaticResource FontSecondary}"/>
+                                            <TextBlock Grid.Column="3" Text="{Binding TierText}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                       Style="{StaticResource Hint}"/>
+                                            <TextBlock Grid.Column="4" Text="{Binding RollText}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                       Style="{StaticResource Hint}"/>
+                                            <TextBox Grid.Column="5" Text="{Binding MinText, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Margin="2,0"
+                                                     IsEnabled="{Binding CanUse}" HorizontalContentAlignment="Right" KeyDown="RangeBox_KeyDown"
+                                                     MinHeight="0" Height="26" Padding="4,0" VerticalContentAlignment="Center"
+                                                     AutomationProperties.Name="Минимум"/>
+                                            <TextBox Grid.Column="6" Text="{Binding MaxText, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Margin="2,0"
+                                                     IsEnabled="{Binding CanUse}" HorizontalContentAlignment="Right" KeyDown="RangeBox_KeyDown"
+                                                     MinHeight="0" Height="26" Padding="4,0" VerticalContentAlignment="Center"
+                                                     AutomationProperties.Name="Максимум"/>
+                                            <ComboBox Grid.Column="7" SelectedIndex="{Binding GroupIndex, Mode=TwoWay}" IsEnabled="{Binding CanGroup}" Margin="2,0" MinHeight="0" Height="26"
+                                                      AutomationProperties.Name="Группа фильтра">
+                                                <ComboBoxItem Content="И" ToolTip="AND: обязательный фильтр"/>
+                                                <ComboBoxItem Content="Счёт" ToolTip="COUNT: достаточно части фильтров группы"/>
+                                                <ComboBoxItem Content="Вес" ToolTip="WEIGHT: сумма значений с весами"/>
+                                                <ComboBoxItem Content="НЕ" ToolTip="NOT: исключить предметы с этим модом"/>
+                                            </ComboBox>
+                                            <TextBlock Grid.Column="8" Text="{Binding ScoreText}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                       Style="{StaticResource Hint}"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                    <Border x:Name="RowsEmpty" Style="{StaticResource EmptyState}">
+                        <StackPanel VerticalAlignment="Center" Margin="0,24">
+                            <TextBlock Text="Свойства появятся после проверки" Style="{StaticResource EmptyTitle}"/>
+                            <TextBlock x:Name="RowsEmptyText" Text="Скопируйте предмет в игре (Ctrl+C) или нажмите Ctrl+D." Style="{StaticResource EmptyText}"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <Grid Grid.Row="5" Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="QueryText" Style="{StaticResource Hint}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" Margin="0,0,10,0"/>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button x:Name="CopyFiltersButton" Content="Копировать фильтры" Click="CopyFilters_Click" IsEnabled="False" Margin="0,0,6,0"
+                                ToolTip="Список фильтров и тело запроса — для ручного поиска"/>
+                        <Button x:Name="TradeButton" Content="ПЛОЩАДКА ↗" Click="Trade_Click" IsEnabled="False" Margin="0,0,6,0" help:Help.Anchor="Price.OpenTrade"
+                                ToolTip="Открыть официальную торговую площадку с этими фильтрами"/>
+                        <Button x:Name="SearchButton" Content="Искать" Style="{StaticResource PrimaryButton}" Click="Search_Click" IsEnabled="False"/>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- Estimate and listings -->
+        <Border Grid.Column="1" Style="{StaticResource Card}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid>
+                    <StackPanel Orientation="Horizontal">
+                        <help:LabelWithHelp Text="Рыночная оценка" Topic="Price.Estimate" TextStyle="{StaticResource Overline}" VerticalAlignment="Center"/>
+                        <Border x:Name="StateChip" Style="{StaticResource Chip}" Margin="10,0,0,0">
+                            <TextBlock x:Name="StateText" Text="ОЖИДАНИЕ" Style="{StaticResource ChipText}"/>
+                        </Border>
+                    </StackPanel>
+                    <Button x:Name="RefreshButton" Content="↻" Style="{StaticResource IconButton}" HorizontalAlignment="Right" ToolTip="Повторить поиск без кэша"
+                            Click="Refresh_Click" AutomationProperties.Name="Повторить поиск" IsEnabled="False"/>
+                </Grid>
+
+                <!-- Three tiles: each places its own number, currency and note; a long number shrinks instead of covering its neighbour -->
+                <Grid x:Name="EstimateTiles" Grid.Row="1" Margin="0,10,0,0" help:Help.Anchor="Price.Estimate">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" MinWidth="70"/>
+                        <ColumnDefinition Width="1.25*" MinWidth="86"/>
+                        <ColumnDefinition Width="*" MinWidth="70"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,8,0" ToolTip="Нижний квартиль цен: продать быстрее">
+                        <TextBlock Text="Быстрая продажа" Style="{StaticResource Hint}"/>
+                        <Viewbox StretchDirection="DownOnly" Stretch="Uniform" HorizontalAlignment="Left">
+                            <TextBlock x:Name="QuickText" Text="—" FontSize="{StaticResource FontSecondaryMetric}" FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextPrimary}"/>
+                        </Viewbox>
+                        <TextBlock x:Name="QuickUnit" Style="{StaticResource Hint}" Foreground="{StaticResource TextSecondary}"/>
+                        <TextBlock x:Name="QuickSubText" Style="{StaticResource Hint}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="0,0,8,0" ToolTip="Взвешенная медиана: сходство и свежесть объявлений">
+                        <TextBlock Text="Рыночная" Style="{StaticResource Hint}"/>
+                        <Viewbox StretchDirection="DownOnly" Stretch="Uniform" HorizontalAlignment="Left">
+                            <TextBlock x:Name="MarketText" Text="—" FontSize="{StaticResource FontPrimaryMetric}" FontWeight="SemiBold"
+                                       Foreground="{StaticResource AccentGoldLight}"/>
+                        </Viewbox>
+                        <TextBlock x:Name="MarketUnit" Style="{StaticResource Hint}" Foreground="{StaticResource TextSecondary}"/>
+                        <TextBlock x:Name="MarketSubText" Style="{StaticResource Hint}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" ToolTip="Верхний квартиль цен: можно подождать покупателя">
+                        <TextBlock Text="Без спешки" Style="{StaticResource Hint}"/>
+                        <Viewbox StretchDirection="DownOnly" Stretch="Uniform" HorizontalAlignment="Left">
+                            <TextBlock x:Name="NoRushText" Text="—" FontSize="{StaticResource FontSecondaryMetric}" FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextPrimary}"/>
+                        </Viewbox>
+                        <TextBlock x:Name="NoRushUnit" Style="{StaticResource Hint}" Foreground="{StaticResource TextSecondary}"/>
+                        <TextBlock x:Name="NoRushSubText" Style="{StaticResource Hint}"/>
+                    </StackPanel>
+                </Grid>
+
+                <StackPanel Grid.Row="2" Margin="0,10,0,0" help:Help.Anchor="Price.Reliability">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Надёжность:" Style="{StaticResource Hint}" VerticalAlignment="Center"/>
+                        <Border x:Name="ReliabilityChip" Style="{StaticResource Chip}" Margin="6,0,0,0">
+                            <TextBlock x:Name="ReliabilityText" Text="нет данных" Style="{StaticResource ChipText}"/>
+                        </Border>
+                        <help:HelpIcon Topic="Price.Reliability" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="StatsText" Style="{StaticResource Hint}" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock x:Name="ReasonsText" Style="{StaticResource Hint}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                    <TextBlock x:Name="DisclaimerText" Text="Оценка основана на выставленных предметах, а не на фактических продажах."
+                               Style="{StaticResource Hint}" Foreground="{StaticResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                    <TextBlock x:Name="MessageText" Style="{StaticResource Hint}" Foreground="{StaticResource Warning}" TextWrapping="Wrap" Margin="0,4,0,0"
+                               Visibility="Collapsed"/>
+                </StackPanel>
+
+                <WrapPanel x:Name="SuggestionsPanel" Grid.Row="3" Margin="0,8,0,0" Visibility="Collapsed" help:Help.Anchor="Price.Suggestions"/>
+
+                <Grid Grid.Row="4" Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <help:LabelWithHelp Text="Похожие объявления" Topic="Price.Listings" TextStyle="{StaticResource Overline}"/>
+                    <TextBlock x:Name="ListingsCount" Grid.Column="1" Text="0" HorizontalAlignment="Right" TextAlignment="Right" Margin="10,0,0,0" Style="{StaticResource Hint}"/>
+                </Grid>
+
+                <Grid Grid.Row="5" Margin="0,6,0,0">
+                    <ListBox x:Name="ListingsList" help:Help.Anchor="Price.Listings">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ToolTip="{Binding Tooltip}" Background="Transparent" Opacity="{Binding RowOpacity}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="24"/>
+                                        <ColumnDefinition Width="92"/>
+                                        <ColumnDefinition Width="44"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <CheckBox IsChecked="{Binding Included, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center"
+                                              ToolTip="Учитывать в оценке" AutomationProperties.Name="Учитывать объявление"/>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding PriceText}" FontWeight="SemiBold" Foreground="{StaticResource AccentGoldLight}"
+                                                   TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="{Binding DivineText}" Style="{StaticResource Hint}"/>
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="2" Text="{Binding SimilarityText}" Style="{StaticResource Hint}" VerticalAlignment="Center"
+                                               ToolTip="Сходство с проверяемым предметом"/>
+                                    <StackPanel Grid.Column="3" Margin="6,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Account}" FontSize="{StaticResource FontSecondary}" Foreground="{StaticResource TextSecondary}"
+                                                   TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="{Binding Note}" Style="{StaticResource Hint}" TextTrimming="CharacterEllipsis"/>
+                                    </StackPanel>
+                                    <Button Grid.Column="4" Content="сообщение" Style="{StaticResource LinkButton}" Click="CopyWhisper_Click"
+                                            ToolTip="Скопировать сообщение продавцу (отправляете вы сами)"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <Border x:Name="ListingsEmpty" Style="{StaticResource EmptyState}">
+                        <StackPanel VerticalAlignment="Center" Margin="0,20">
+                            <TextBlock Text="Здесь появятся похожие предметы" Style="{StaticResource EmptyTitle}"/>
+                            <TextBlock x:Name="ListingsEmptyText" Text="Сначала проверьте предмет" Style="{StaticResource EmptyText}"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <StackPanel Grid.Row="6" Margin="0,8,0,0">
+                    <Expander x:Name="ManualExpander" Header="Ручной ввод цен" help:Help.Anchor="Price.Manual">
+                        <StackPanel Margin="0,6,0,0">
+                            <TextBlock Text="По одной цене в строке: «5 divine», «350 exalted», «12 chaos». Используйте, если поиск через API недоступен."
+                                       Style="{StaticResource Hint}" TextWrapping="Wrap"/>
+                            <TextBox x:Name="ManualBox" AcceptsReturn="True" Height="70" Margin="0,6,0,0" VerticalScrollBarVisibility="Auto"
+                                     AutomationProperties.Name="Цены для ручной оценки"/>
+                            <Button Content="Оценить" HorizontalAlignment="Right" Margin="0,6,0,0" Click="Manual_Click"/>
+                        </StackPanel>
+                    </Expander>
+                    <Expander x:Name="DiagnosticsExpander" Header="Диагностика" Margin="0,4,0,0" help:Help.Anchor="Price.Diagnostics">
+                        <StackPanel Margin="0,6,0,0">
+                            <TextBox x:Name="DiagnosticsBox" IsReadOnly="True" Height="120" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                                     FontFamily="{StaticResource MonoFont}" FontSize="{StaticResource FontCaption}" AutomationProperties.Name="Диагностика"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,6,0,0">
+                                <Button x:Name="SensitivityButton" Content="Анализ влияния" Click="Sensitivity_Click" IsEnabled="False" Margin="0,0,6,0"
+                                        ToolTip="Повторяет поиск без каждого фильтра по очереди — несколько запросов к площадке"/>
+                                <Button Content="Копировать" Click="CopyDiagnostics_Click" Margin="0,0,6,0"/>
+                                <Button Content="Экспорт…" Click="ExportDiagnostics_Click"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Expander>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+    </ScrollViewer>
+</UserControl>

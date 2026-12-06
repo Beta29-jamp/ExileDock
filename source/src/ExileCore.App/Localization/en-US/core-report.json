@@ -1,0 +1,21 @@
+{
+ "CONDITIONAL · зависит от условия": "CONDITIONAL · depends on a condition",
+ "ESTIMATED · сравнение значений PoB2": "ESTIMATED · comparison of PoB2 values",
+ "HYPOTHETICAL · теоретический модификатор": "HYPOTHETICAL · a theoretical modifier",
+ "UNSUPPORTED · не поддерживается": "UNSUPPORTED · not supported",
+ "UNVERIFIED · не проверено": "UNVERIFIED · not verified",
+ "VERIFIED · рассчитано PoB2": "VERIFIED · calculated by PoB2",
+ "Восстановление маны": "Mana recovery",
+ "Высокий": "High",
+ "Критично": "Critical",
+ "Низкий": "Low",
+ "Приспешник · {0}": "Minion · {0}",
+ "Расход маны в секунду": "Mana cost per second",
+ "Свободная мана": "Free mana",
+ "Скорость передвижения": "Movement speed",
+ "Скорость применения": "Use speed",
+ "Справка": "Help",
+ "Средний": "Medium",
+ "Стоимость в мане": "Mana cost",
+ "Требования и цели": "Requirements and goals"
+}

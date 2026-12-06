@@ -1,0 +1,10 @@
+{
+ "PoB2 вернул неполный пакет.": "PoB2 returned an incomplete batch.",
+ "PoB2 не вернул описание билда.": "PoB2 did not return the build description.",
+ "PoB2 не вернул пакетный расчёт.": "PoB2 did not return the batch calculation.",
+ "PoB2 отклонил изменение: {0}": "PoB2 rejected the change: {0}",
+ "Не удалось сохранить набор предметов.": "The item set could not be saved.",
+ "Основное умение": "Main Skill",
+ "Требования": "Requirements",
+ "не действует": "inactive"
+}

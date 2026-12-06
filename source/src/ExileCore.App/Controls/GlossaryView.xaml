@@ -1,0 +1,38 @@
+<UserControl x:Class="ExileCore.App.Controls.GlossaryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:theme="clr-namespace:ExileCore.App.Theme"
+             xmlns:help="clr-namespace:ExileCore.App.Help">
+    <!-- Settings → Справочник терминов: search by Russian or English name -->
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="320"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Border Style="{StaticResource Section}" Margin="0,0,12,0">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Справочник терминов" Style="{StaticResource Heading}"/>
+                        <help:HelpIcon Topic="Glossary.Search"/>
+                    </StackPanel>
+                    <TextBox x:Name="SearchBox" theme:Hint.Text="Например: EHP или сопротивление" Height="30" Margin="0,8,0,0"
+                             TextChanged="Search_Changed" help:Help.Anchor="Glossary.Search" AutomationProperties.AutomationId="GlossarySearch"/>
+                    <TextBlock x:Name="CountText" Style="{StaticResource Caption}" Margin="0,6,0,6"/>
+                </StackPanel>
+                <ListBox x:Name="Terms" DisplayMemberPath="Display" SelectionChanged="Terms_SelectionChanged" BorderThickness="0"
+                         Background="Transparent" help:Help.Anchor="Glossary.List" AutomationProperties.AutomationId="GlossaryList"/>
+            </DockPanel>
+        </Border>
+        <Border Grid.Column="1" Style="{StaticResource Section}">
+            <StackPanel MaxWidth="720" HorizontalAlignment="Left">
+                <TextBlock x:Name="TermTitle" Style="{StaticResource Heading}" Text="Выбери термин в списке" TextWrapping="Wrap"/>
+                <TextBlock x:Name="TermEnglish" Style="{StaticResource Caption}" Margin="0,2,0,10"/>
+                <TextBlock x:Name="TermText" Style="{StaticResource HelpText}" FontSize="{StaticResource FontBody}" LineHeight="21"
+                           AutomationProperties.AutomationId="GlossaryText"/>
+                <TextBlock x:Name="TermEmpty" Style="{StaticResource Hint}" TextWrapping="Wrap" Margin="0,12,0,0"
+                           Text="Справочник объясняет слова, которые встречаются в ExileDock и Path of Building, простым языком. Ищи по-русски или по-английски."/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

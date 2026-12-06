@@ -1,0 +1,504 @@
+<UserControl x:Class="ExileCore.App.Hub.HubBuildView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:help="clr-namespace:ExileCore.App.Help"
+             xmlns:theme="clr-namespace:ExileCore.App.Theme"
+             xmlns:controls="clr-namespace:ExileCore.App.Controls"
+             xmlns:local="clr-namespace:ExileCore.App.Hub">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Build header: the one place that selects, creates and saves the current build -->
+        <Border x:Name="BuildHeader" Style="{StaticResource Card}" Padding="10,7">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <controls:ItemPicker x:Name="BuildPicker" help:Help.Anchor="Build.Picker" MinWidth="230" MaxWidth="340" Height="32" SearchEnabled="False" Placeholder="Выберите билд"
+                                     AutomationProperties.Name="Текущий билд"/>
+                <!-- Character summary: wraps under the selector when the window is narrow, never over it -->
+                <WrapPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="14,0,8,0">
+                    <TextBlock x:Name="HeaderClassText" Text="—" FontSize="{StaticResource FontSecondary}" Foreground="{StaticResource TextPrimary}"
+                               VerticalAlignment="Center"/>
+                    <TextBlock Text="·" Margin="8,0" Foreground="{StaticResource TextMuted}" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="HeaderLevelText" Text="—" FontSize="{StaticResource FontSecondary}" Foreground="{StaticResource TextSecondary}"
+                               VerticalAlignment="Center"/>
+                    <TextBlock Text="·" Margin="8,0" Foreground="{StaticResource TextMuted}" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="HeaderSkillText" Text="—" FontSize="{StaticResource FontSecondary}" Foreground="{StaticResource AccentGold}"
+                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="260"
+                               ToolTip="Основное умение, рассчитанное PoB2"/>
+                    <TextBlock x:Name="HeaderSetsText" FontSize="{StaticResource FontCaption}" Foreground="{StaticResource TextMuted}"
+                               VerticalAlignment="Center" Margin="12,0,0,0" TextTrimming="CharacterEllipsis"/>
+                </WrapPanel>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="+ Новый" help:Help.Anchor="Build.New" Click="NewBuild_Click" Margin="0,0,6,0" ToolTip="Создать пустой билд"/>
+                    <Button Content="Удалить" help:Help.Anchor="Build.Delete" Click="DeleteBuild_Click" Margin="0,0,6,0" ToolTip="Удалить билд после подтверждения"/>
+                    <Button Content="Сохранить" help:Help.Anchor="Build.Save" Style="{StaticResource PrimaryButton}" Click="Save_Click" ToolTip="Сохранить билд · Ctrl+S"/>
+                    <help:HelpIcon Topic="Build.Header" Margin="8,0,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Section switch: driven by the main navigation, kept for automation and keyboard access -->
+        <Border x:Name="SectionTabs" Grid.Row="1" Visibility="Collapsed">
+            <WrapPanel>
+                <RadioButton x:Name="OverviewTab" Content="Обзор" Style="{StaticResource Segment}"
+                             GroupName="BuildTab" Tag="overview" Checked="Tab_Checked" IsChecked="True"/>
+                <RadioButton x:Name="GearTab" Content="Экипировка" Style="{StaticResource Segment}"
+                             GroupName="BuildTab" Tag="gear" Checked="Tab_Checked"/>
+                <RadioButton x:Name="SkillsTab" Content="Умения" Style="{StaticResource Segment}"
+                             GroupName="BuildTab" Tag="skills" Checked="Tab_Checked"/>
+                <RadioButton x:Name="PassivesTab" Content="Пассивки" Style="{StaticResource Segment}"
+                             GroupName="BuildTab" Tag="passives" Checked="Tab_Checked"/>
+                <RadioButton x:Name="ConfigurationTab" Content="Настройки боя" Style="{StaticResource Segment}"
+                             GroupName="BuildTab" Tag="configuration" Checked="Tab_Checked"/>
+                <RadioButton x:Name="CalcsTab" Content="Расчёты" Style="{StaticResource Segment}"
+                             GroupName="BuildTab" Tag="calcs" Checked="Tab_Checked"/>
+                <RadioButton x:Name="SmartTradeTab" Content="Умный поиск" Style="{StaticResource Segment}"
+                             GroupName="BuildTab" Tag="smart-trade" Checked="Tab_Checked"/>
+                <RadioButton x:Name="OptimizerTab" Content="Оптимизация" Style="{StaticResource Segment}"
+                             GroupName="BuildTab" Tag="optimizer" Checked="Tab_Checked"/>
+                <RadioButton x:Name="GearOptimizerTab" Content="Экипировка" Style="{StaticResource Segment}"
+                             GroupName="BuildTab" Tag="gear-optimizer" Checked="Tab_Checked"/>
+                <RadioButton x:Name="AdvisorTab" Content="Советник" Style="{StaticResource Segment}"
+                             GroupName="BuildTab" Tag="advisor" Checked="Tab_Checked"/>
+                <RadioButton x:Name="ImportTab" Content="Импорт и экспорт" Style="{StaticResource Segment}"
+                             GroupName="BuildTab" Tag="import" Checked="Tab_Checked"/>
+                <RadioButton x:Name="LibraryTab" Content="Мои билды" Style="{StaticResource Segment}"
+                             GroupName="BuildTab" Tag="library" Checked="Tab_Checked"/>
+            </WrapPanel>
+        </Border>
+
+        <Grid Grid.Row="2" Margin="0,10,0,0">
+            <!-- Overview: character dashboard -->
+            <Grid x:Name="OverviewPanel">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MinWidth="440"/>
+                    <ColumnDefinition Width="340"/>
+                </Grid.ColumnDefinitions>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="0,0,10,0">
+                    <StackPanel>
+                        <Border Style="{StaticResource Section}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock x:Name="DashboardTitle" Text="—" Style="{StaticResource SectionTitle}" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock x:Name="DashboardSubtitle" Text="—" Style="{StaticResource MutedText}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                                <Border Grid.Column="1" Style="{StaticResource Chip}" VerticalAlignment="Center" MaxWidth="320">
+                                    <TextBlock x:Name="OverviewStatus" help:Help.Anchor="Overview.Status" Text="" Style="{StaticResource ChipText}" TextTrimming="CharacterEllipsis"
+                                               ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+                                </Border>
+                            </Grid>
+                        </Border>
+
+                        <!-- Key metrics: chosen from the character, filled from PoB2 results -->
+                        <ItemsControl x:Name="MetricCards" help:Help.Anchor="Overview.Metrics" Focusable="False">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Columns="3"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource StatCard}" ToolTip="{Binding Tip}">
+                                        <StackPanel>
+                                            <DockPanel>
+                                                <help:HelpIcon DockPanel.Dock="Right" Topic="{Binding HelpTopic}" Margin="6,0,0,0"/>
+                                                <TextBlock Text="{Binding Label}" Style="{StaticResource MetricLabel}"/>
+                                            </DockPanel>
+                                            <TextBlock Text="{Binding Value}" Style="{StaticResource MetricValue}" Foreground="{Binding Brush}"/>
+                                            <TextBlock Text="{Binding Note}" Style="{StaticResource Hint}" Margin="0,2,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <Border Style="{StaticResource Section}">
+                            <StackPanel>
+                                <help:LabelWithHelp Text="Сопротивления" Topic="Overview.Resistances" TextStyle="{StaticResource Heading}"/>
+                                <ItemsControl x:Name="ResistanceCards" help:Help.Anchor="Overview.Resistances" Focusable="False">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <UniformGrid Columns="4"/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Style="{StaticResource SubtleCard}" Margin="0,0,6,0" Padding="6,7">
+                                                <StackPanel HorizontalAlignment="Center">
+                                                    <TextBlock Text="{Binding Label}" Style="{StaticResource MetricLabel}" HorizontalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding Value}" Style="{StaticResource SecondaryMetric}" Foreground="{Binding Brush}"
+                                                               HorizontalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <UniformGrid Columns="3" Margin="0,12,0,0">
+                                    <StackPanel HorizontalAlignment="Center">
+                                        <help:LabelWithHelp Text="Сила" Topic="Overview.Attributes" TextStyle="{StaticResource MetricLabel}" HorizontalAlignment="Center"/>
+                                        <TextBlock x:Name="StrengthText" help:Help.Anchor="Overview.Attributes" Text="—" Style="{StaticResource SecondaryMetric}" Foreground="{StaticResource Strength}"
+                                                   HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                    <StackPanel HorizontalAlignment="Center">
+                                        <TextBlock Text="Ловкость" Style="{StaticResource MetricLabel}" HorizontalAlignment="Center"/>
+                                        <TextBlock x:Name="DexterityText" Text="—" Style="{StaticResource SecondaryMetric}" Foreground="{StaticResource Dexterity}"
+                                                   HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                    <StackPanel HorizontalAlignment="Center">
+                                        <TextBlock Text="Интеллект" Style="{StaticResource MetricLabel}" HorizontalAlignment="Center"/>
+                                        <TextBlock x:Name="IntelligenceText" Text="—" Style="{StaticResource SecondaryMetric}" Foreground="{StaticResource Intelligence}"
+                                                   HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </UniformGrid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Compact warnings: never colour alone, always text -->
+                        <ItemsControl x:Name="Warnings" help:Help.Anchor="Overview.Warnings" Focusable="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource WarningBanner}" Margin="0,0,0,6">
+                                        <StackPanel Orientation="Horizontal">
+                                            <Path Data="{StaticResource IconWarning}" Stroke="{StaticResource Warning}" Style="{StaticResource StatusIcon}"/>
+                                            <TextBlock Text="{Binding}" Margin="8,0,0,0" Foreground="{StaticResource TextPrimary}" TextWrapping="Wrap"
+                                                       FontSize="{StaticResource FontSecondary}"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock x:Name="AttributeRequirementsText" Visibility="Collapsed"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource Section}" Margin="0,0,5,8">
+                                <StackPanel x:Name="OffenceOutput"/>
+                            </Border>
+                            <Border Grid.Column="1" Style="{StaticResource Section}" Margin="5,0,0,8">
+                                <StackPanel>
+                                    <help:LabelWithHelp Text="Защита и ресурсы" Topic="Overview.Stats" TextStyle="{StaticResource Heading}"/>
+                                    <ItemsControl x:Name="BuildStats" help:Help.Anchor="Overview.Stats" Focusable="False">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid Margin="0,2">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{Binding Name}" Style="{StaticResource RowLabel}" Foreground="{StaticResource TextSecondary}"/>
+                                                    <TextBlock Grid.Column="1" Text="{Binding Value}" Style="{StaticResource RowValue}"/>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <Border Style="{StaticResource Section}">
+                            <UniformGrid Columns="4">
+                                <StackPanel>
+                                    <TextBlock Text="Предметы" Style="{StaticResource MetricLabel}"/>
+                                    <TextBlock x:Name="GearCountText" Text="0" Style="{StaticResource SecondaryMetric}"/>
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock Text="Группы умений" Style="{StaticResource MetricLabel}"/>
+                                    <TextBlock x:Name="SkillCountText" Text="0" Style="{StaticResource SecondaryMetric}"/>
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock Text="Пассивные узлы" Style="{StaticResource MetricLabel}"/>
+                                    <TextBlock x:Name="PassiveCountText" Text="0" Style="{StaticResource SecondaryMetric}"/>
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock Text="Показатели PoB2" Style="{StaticResource MetricLabel}"/>
+                                    <TextBlock x:Name="StatsCountText" Text="0" Style="{StaticResource SecondaryMetric}"/>
+                                </StackPanel>
+                            </UniformGrid>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel>
+                        <Border Style="{StaticResource Section}">
+                            <StackPanel x:Name="OffenceSelection" help:Help.Anchor="Overview.MainSkill"/>
+                        </Border>
+                        <Border Style="{StaticResource Section}">
+                            <StackPanel>
+                                <help:LabelWithHelp Text="Персонаж" Topic="Overview.Character" TextStyle="{StaticResource Heading}"/>
+                                <TextBlock Text="Название" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="BuildNameBox" help:Help.Anchor="Overview.Character" Height="30" ToolTip="Название билда" LostFocus="Field_LostFocus"
+                                         AutomationProperties.Name="Название билда"/>
+                                <!-- Under each other: the full width keeps long Russian class and ascendancy names readable -->
+                                <StackPanel Margin="0,8,0,0">
+                                    <TextBlock Text="Класс" Style="{StaticResource FieldLabel}"/>
+                                    <controls:ItemPicker x:Name="ClassPicker" help:Help.Anchor="Overview.Class" Height="30" SearchEnabled="False" Placeholder="Класс"/>
+                                </StackPanel>
+                                <StackPanel Margin="0,8,0,0">
+                                    <help:LabelWithHelp Text="Восхождение" Topic="Overview.Class" TextStyle="{StaticResource FieldLabel}"/>
+                                    <controls:ItemPicker x:Name="AscPicker" Height="30" SearchEnabled="False" Placeholder="Восхождение"/>
+                                </StackPanel>
+                                <Grid Margin="0,8,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="90"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="Уровень" Style="{StaticResource FieldLabel}"/>
+                                        <TextBox x:Name="LevelBox" help:Help.Anchor="Overview.Level" Height="30" LostFocus="Field_LostFocus" AutomationProperties.Name="Уровень персонажа"/>
+                                    </StackPanel>
+                                    <TextBlock x:Name="SubtitleText" Grid.Column="1" Text="" Style="{StaticResource Hint}" VerticalAlignment="Bottom"
+                                               Margin="10,0,0,6"/>
+                                </Grid>
+                                <Expander Header="Заметки" Margin="0,8,0,0">
+                                    <TextBox x:Name="NotesBox" Height="130" AcceptsReturn="True" TextWrapping="Wrap" Style="{StaticResource Lines}"
+                                             VerticalScrollBarVisibility="Auto" LostFocus="Field_LostFocus" AutomationProperties.Name="Заметки"/>
+                                </Expander>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+
+            <local:EquipmentView x:Name="GearPanel" help:Help.Anchor="Equipment.View" Visibility="Collapsed"/>
+
+            <!-- Skills: one row per group, the main group first -->
+            <Grid x:Name="SkillsPanel" Visibility="Collapsed">
+                <Border Style="{StaticResource Card}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid>
+                            <StackPanel>
+                                <help:LabelWithHelp Text="Группы умений" Topic="Skills.Groups" TextStyle="{StaticResource Heading}"/>
+                                <TextBlock Text="Название группы и камни через запятую. Основное умение, уровни и качество камней — на странице «Обзор»."
+                                           Style="{StaticResource Hint}"/>
+                            </StackPanel>
+                            <Button Content="Добавить группу" help:Help.Anchor="Skills.AddGroup" HorizontalAlignment="Right" VerticalAlignment="Top" Click="AddSkillGroup_Click"/>
+                        </Grid>
+                        <Grid Grid.Row="1" Margin="0,10,0,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <Grid Margin="10,0,40,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="220"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Группа" Style="{StaticResource FieldLabel}"/>
+                                <help:LabelWithHelp Text="Камни" Topic="Skills.Gems" Grid.Column="1" TextStyle="{StaticResource FieldLabel}" Margin="8,0,0,4"/>
+                            </Grid>
+                            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                                <ItemsControl x:Name="SkillList" help:Help.Anchor="Skills.List">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Style="{StaticResource SubtleCard}" Padding="8,6" Margin="0,0,0,6">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="220"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="32"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBox Text="{Binding Label, UpdateSourceTrigger=PropertyChanged}" Height="30"
+                                                             LostFocus="SkillText_LostFocus" KeyDown="SkillText_KeyDown"
+                                                             AutomationProperties.Name="Название группы"/>
+                                                    <StackPanel Grid.Column="1" Margin="8,0">
+                                                        <TextBox x:Name="GemsBox" Text="{Binding Gems, UpdateSourceTrigger=PropertyChanged}" Height="30"
+                                                                 ToolTip="Камни через запятую (названия как в PoB2, на английском)" LostFocus="SkillText_LostFocus" KeyDown="SkillText_KeyDown"
+                                                                 AutomationProperties.Name="Камни группы"/>
+                                                        <!-- The official names of the same gems; the box keeps the names the calculation reads. -->
+                                                        <TextBlock x:Name="GemNames" Text="{Binding Text, ElementName=GemsBox, Converter={StaticResource GemList}}"
+                                                                   ToolTip="{Binding Text, ElementName=GemsBox, Converter={StaticResource GemList}, ConverterParameter=Tip}"
+                                                                   ToolTipService.ShowDuration="60000" Style="{StaticResource Hint}" TextWrapping="Wrap" Margin="2,3,0,0"/>
+                                                    </StackPanel>
+                                                    <Button Grid.Column="2" Content="✕" Style="{StaticResource IconButton}" Width="28" Height="28"
+                                                            Tag="{Binding}" Click="RemoveSkillGroup_Click" ToolTip="Удалить группу"
+                                                            AutomationProperties.Name="Удалить группу"/>
+                                                </Grid>
+                                            </Border>
+                                            <DataTemplate.Triggers>
+                                                <Trigger SourceName="GemNames" Property="Text" Value="">
+                                                    <Setter TargetName="GemNames" Property="Visibility" Value="Collapsed"/>
+                                                </Trigger>
+                                            </DataTemplate.Triggers>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <Grid x:Name="PassivesPanel" Visibility="Collapsed">
+                <local:HubTreeView x:Name="TreeView" help:Help.Anchor="PassiveTree.View"/>
+            </Grid>
+
+            <!-- Configuration: a settings page built from the PoB2 option list -->
+            <Border x:Name="ConfigPanel" Style="{StaticResource Card}" Visibility="Collapsed">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="260"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <help:LabelWithHelp Text="Условия боя PoB2" Topic="Config.Section" TextStyle="{StaticResource Heading}"/>
+                            <help:LearningHint Topic="Config.Hint"/>
+                            <TextBlock Text="Список, типы и подписи параметров приходят из оригинальной схемы PoB2 для текущего билда."
+                                       Style="{StaticResource Hint}"/>
+                        </StackPanel>
+                        <TextBox x:Name="ConfigSearch" help:Help.Anchor="Config.Search" theme:Hint.Text="Поиск по названию или ключу…" Grid.Column="1" Height="30" VerticalAlignment="Top" TextChanged="ConfigSearch_TextChanged"
+                                 ToolTip="Поиск по названию и ключу параметра" AutomationProperties.Name="Поиск настроек боя"/>
+                    </Grid>
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <StackPanel x:Name="ConfigEditor" help:Help.Anchor="Config.Editor" MaxWidth="760" HorizontalAlignment="Left"/>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+            <local:CalcsView x:Name="CalcsPanel" Visibility="Collapsed"/>
+            <local:OptimizerView x:Name="OptimizerPanel" Visibility="Collapsed"/>
+            <local:SmartTradeView x:Name="SmartTradePanel" Visibility="Collapsed"/>
+            <local:GearOptimizerView x:Name="GearOptimizerPanel" Visibility="Collapsed"/>
+            <local:AdvisorView x:Name="AdvisorPanel" Visibility="Collapsed"/>
+
+            <!-- Import and export -->
+            <Grid x:Name="ImportPanel" Visibility="Collapsed">
+                <Border Style="{StaticResource Card}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <StackPanel>
+                            <help:LabelWithHelp Text="Импорт и экспорт PoB2" Topic="Import.Code" TextStyle="{StaticResource Heading}"/>
+                            <help:LearningHint Topic="Import.Hint"/>
+                            <TextBlock Text="Вставьте код Path of Building 2 или XML. Импорт заменяет персонажа, экипировку, умения, дерево и заметки текущего билда."
+                                       Style="{StaticResource Hint}" Margin="0,0,0,8"/>
+                        </StackPanel>
+                        <TextBox x:Name="PobBox" help:Help.Anchor="Import.Box" Grid.Row="1" AcceptsReturn="True" TextWrapping="Wrap" Style="{StaticResource Lines}"
+                                 VerticalScrollBarVisibility="Auto" FontFamily="{StaticResource MonoFont}" FontSize="11"
+                                 AutomationProperties.Name="Код или XML PoB2"/>
+                        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10,0,0">
+                            <Button Content="Импортировать" help:Help.Anchor="Import.Import" Style="{StaticResource PrimaryButton}" Click="ImportPob_Click"/>
+                            <Button Content="Экспортировать XML" help:Help.Anchor="Import.Export" Margin="8,0,0,0" Click="ExportPob_Click"/>
+                            <Button Content="Скопировать" Margin="8,0,0,0" Click="CopyPob_Click"/>
+                            <TextBlock x:Name="PobStatus" help:Help.Anchor="Import.Status" Text="" Foreground="{StaticResource Success}" VerticalAlignment="Center" Margin="12,0,0,0"
+                                       TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- My builds: saved metadata only, no recalculation when the list opens -->
+            <Grid x:Name="LibraryPanel" Visibility="Collapsed">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="0.45*" MinWidth="220" MaxWidth="300"/>
+                </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource Card}" Margin="0,0,10,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid>
+                            <help:LabelWithHelp Text="Сохранённые билды" Topic="Library.List" TextStyle="{StaticResource Heading}"/>
+                            <TextBox x:Name="LibrarySearch" help:Help.Anchor="Library.Search" theme:Hint.Text="Поиск билдов…" Width="240" Height="30" HorizontalAlignment="Right" VerticalAlignment="Top"
+                                     TextChanged="LibrarySearch_TextChanged" ToolTip="Поиск по названию, классу и умению"
+                                     AutomationProperties.Name="Поиск билдов"/>
+                        </Grid>
+                        <Grid Grid.Row="1" Margin="10,8,10,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="1.6*"/>
+                                <ColumnDefinition Width="48"/>
+                                <ColumnDefinition Width="92"/>
+                                <ColumnDefinition Width="104"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Название" Style="{StaticResource FieldLabel}"/>
+                            <TextBlock Grid.Column="1" Text="Класс и восхождение" TextWrapping="Wrap" Style="{StaticResource FieldLabel}"/>
+                            <TextBlock Grid.Column="2" Text="Уровень" Style="{StaticResource FieldLabel}" HorizontalAlignment="Right"/>
+                            <TextBlock Grid.Column="3" Text="Общий урон в секунду (Full DPS)" TextWrapping="Wrap" Style="{StaticResource FieldLabel}" HorizontalAlignment="Right"/>
+                            <TextBlock Grid.Column="4" Text="Сохранено" TextWrapping="Wrap" Style="{StaticResource FieldLabel}" HorizontalAlignment="Right"/>
+                        </Grid>
+                        <ListBox x:Name="LibraryList" help:Help.Anchor="Library.List" Grid.Row="2" MouseDoubleClick="LibraryOpen_Click" SelectionChanged="LibraryList_SelectionChanged"
+                                 AutomationProperties.Name="Сохранённые билды">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="2*"/>
+                                            <ColumnDefinition Width="1.6*"/>
+                                            <ColumnDefinition Width="48"/>
+                                            <ColumnDefinition Width="92"/>
+                                            <ColumnDefinition Width="136"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Text="{Binding Skill}" Style="{StaticResource Hint}" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="1" Text="{Binding Character}" Foreground="{StaticResource TextSecondary}"
+                                                   VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Grid.Column="2" Text="{Binding Level}" Style="{StaticResource RowValue}" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="3" Text="{Binding Dps}" Style="{StaticResource RowValue}" VerticalAlignment="Center"
+                                                   ToolTip="Последний сохранённый расчёт PoB2, без пересчёта"/>
+                                        <TextBlock Grid.Column="4" Text="{Binding Saved}" Style="{StaticResource RowValue}" Foreground="{StaticResource TextSecondary}"
+                                                   VerticalAlignment="Center"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Grid>
+                </Border>
+                <StackPanel Grid.Column="1">
+                    <Border Style="{StaticResource Section}">
+                        <StackPanel>
+                            <help:LabelWithHelp Text="Действия" Topic="Library.Actions" TextStyle="{StaticResource Heading}"/>
+                            <Button x:Name="LibraryOpen" help:Help.Anchor="Library.Open" Content="Открыть" Style="{StaticResource PrimaryButton}" Click="LibraryOpen_Click"
+                                    HorizontalAlignment="Stretch" IsEnabled="False"/>
+                            <Button x:Name="LibraryDuplicate" help:Help.Anchor="Library.Duplicate" Content="Дублировать" Click="LibraryDuplicate_Click" Margin="0,8,0,0"
+                                    HorizontalAlignment="Stretch" IsEnabled="False"/>
+                            <Button Content="Новый билд" help:Help.Anchor="Library.New" Click="NewBuild_Click" Margin="0,8,0,0" HorizontalAlignment="Stretch"/>
+                            <Button Content="Импорт или экспорт PoB2" help:Help.Anchor="Library.Import" Click="LibraryImport_Click" Margin="0,8,0,0" HorizontalAlignment="Stretch"/>
+                            <Button x:Name="LibraryDelete" help:Help.Anchor="Library.Delete" Content="Удалить…" Style="{StaticResource DangerButton}" Click="LibraryDelete_Click"
+                                    Margin="0,8,0,0" HorizontalAlignment="Stretch" IsEnabled="False"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Section}">
+                        <StackPanel>
+                            <help:LabelWithHelp Text="Как хранятся билды" Topic="Library.Storage" TextStyle="{StaticResource Heading}"/>
+                            <TextBlock Style="{StaticResource MutedText}"
+                                       Text="Список показывает сохранённые данные без пересчёта. Актуальный DPS появляется после открытия билда, когда PoB2 его пересчитает. Удаление требует подтверждения."/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

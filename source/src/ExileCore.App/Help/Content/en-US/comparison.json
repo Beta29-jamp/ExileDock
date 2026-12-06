@@ -1,0 +1,57 @@
+{
+  "section": "build:smart-trade",
+  "version": 1,
+  "topics": [
+    {
+      "id": "Comparison.Read",
+      "section": "build:smart-trade",
+      "title": "How to read a comparison",
+      "what": "The comparison table shows the metric \"Now\" (the original state), \"After\" (the compared option) and \"Difference\".",
+      "do": "A green difference is an improvement, a red one is a loss. An empty difference or \"—\" means the metric did not change or was not calculated.",
+      "example": "Full DPS grew by 15% → the new option raises the calculated total damage by 15% under the same conditions. Resistance changed from 75% to 68% → it dropped by 7 percentage points (\"pp\").",
+      "warning": "If the mana cost went up, that may be a drawback even when the damage is higher.",
+      "tutorial": "comparison.tour"
+    }
+  ],
+  "tutorials": [
+    {
+      "id": "comparison.tour",
+      "kind": "Tour",
+      "title": "How to tell which item or build is better",
+      "target": "build:smart-trade",
+      "group": "Improvements",
+      "steps": [
+        {
+          "type": "Info",
+          "title": "The original state and the option",
+          "text": "Every comparison in ExileDock is two PoB2 calculations: \"Now\" is your build as it is, \"After\" is the same build with a change (another item, passive or gem). The combat conditions are the same in both."
+        },
+        {
+          "type": "Info",
+          "title": "Colours and signs",
+          "text": "A green difference means the metric got better, a red one means worse. For defence and damage \"better\" is more, and for the mana cost it is less.",
+          "example": "Full DPS +15% — green. Mana cost +12 — red."
+        },
+        {
+          "type": "Info",
+          "title": "Percent and percentage points",
+          "text": "For damage and defence the difference is shown in percent of the old value. For resistances and chances — in percentage points (pp).",
+          "example": "Fire resistance 75% → 68%: a difference of −7 pp. This is not the same as \"−7%\"."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Trade.Comparison",
+          "title": "The comparison table",
+          "text": "Here, in Smart Trade, the table shows the selected offer against the current item. The same table is in the gear optimizer and in the passive optimizer.",
+          "otherwise": "The table fills in when you calculate the offers and select one of them in the results list.",
+          "when": "trade.hasResults"
+        },
+        {
+          "type": "Completion",
+          "title": "How to choose",
+          "text": "Do not look at a single number only. First check that resistances and attributes did not drop, then compare damage and EHP. To find out the reason for a change, press \"Calculation difference\". You can keep an option without touching the original build with a copy of the build in \"My Builds\" or with the \"Save the option\" / \"Save Item Set\" button in the optimizers."
+        }
+      ]
+    }
+  ]
+}

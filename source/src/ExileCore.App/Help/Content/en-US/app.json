@@ -1,0 +1,24 @@
+{
+  "section": "app",
+  "version": 1,
+  "topics": [
+    {
+      "id": "App.LearningToggle",
+      "section": "app",
+      "title": "Learning Mode",
+      "what": "One switch for the whole application. When it is on, short welcome slides appear the first time you open a section, and the \"Section Tutorial\" button shows a step-by-step guide right on the screen.",
+      "do": "Click the switch to turn learning on or off.",
+      "result": "Turning learning off removes all the learning panels and highlights at once. The \"?\" icons next to the fields keep working.",
+      "related": [
+        "Learning.Mode"
+      ]
+    },
+    {
+      "id": "App.LearningNotice",
+      "section": "app",
+      "title": "Tooltips and Learning Mode",
+      "what": "\"?\" icons appeared next to the complex fields and buttons. Hover over them — a short explanation with an example opens.",
+      "do": "If you want step-by-step instructions in all sections, turn on the \"Learning\" switch at the top right. You can turn it off at any time."
+    }
+  ]
+}

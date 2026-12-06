@@ -1,0 +1,262 @@
+{
+  "section": "build:configuration",
+  "version": 1,
+  "topics": [
+    {
+      "id": "Section.build:configuration",
+      "section": "build:configuration",
+      "title": "Configuration",
+      "what": "\"Configuration\" tells the program the conditions the character and the enemy are in. These settings affect the calculation of damage and defence.",
+      "do": "Find an option with the search, tick the box, enter a number or choose a value from the list. The list of options comes from the original Path of Building 2 for the current build.",
+      "warning": "Turning on an extra buff in \"Configuration\" does not make the real character stronger. It only changes the conditions under which the program calculates the stats.",
+      "tutorial": "configuration.tour"
+    },
+    {
+      "id": "Config.Section",
+      "section": "build:configuration",
+      "title": "PoB2 combat conditions",
+      "what": "Each row is one PoB2 option: on the left its name (as in Path of Building, in English), on the right the value.",
+      "do": "A tick turns the condition on, a number sets the amount, a list sets the variant. \"Default\" in a list means the value PoB2 chooses by itself.",
+      "result": "After a change PoB2 recalculates damage and defence at once.",
+      "mistakes": "Turn a buff on only if the character can really get it in the game. Otherwise the damage in ExileDock will be higher than the real one.",
+      "tutorial": "configuration.tour"
+    },
+    {
+      "id": "Config.Search",
+      "section": "build:configuration",
+      "title": "Option search",
+      "what": "Filters the rows by the name and by the internal PoB2 key.",
+      "do": "Enter a part of the English name or of the key.",
+      "example": "\"boss\" shows \"Is the enemy a Boss?\", \"charges\" shows the charge options."
+    },
+    {
+      "id": "Config.Hint",
+      "section": "build:configuration",
+      "title": "Set it up as in a real fight",
+      "what": "The calculation is accurate only when the conditions match how you play.",
+      "do": "First set the enemy type (regular, boss), then turn on only the charges and buffs the character has all the time."
+    },
+    {
+      "id": "Config.enemyIsBoss",
+      "section": "build:configuration",
+      "title": "Is the enemy a Boss? — the enemy type",
+      "what": "Bosses take less damage from some effects and hit harder. The options: No (a regular enemy), Standard Boss (a regular boss), Guardian/Pinnacle Boss (a guardian or a pinnacle boss), Uber Pinnacle Boss (an empowered pinnacle boss).",
+      "do": "Choose the enemy you want to evaluate the character against.",
+      "example": "For map farming — No; to test against strong bosses — Guardian/Pinnacle Boss."
+    },
+    {
+      "id": "Config.enemyLevel",
+      "section": "build:configuration",
+      "title": "Enemy Level — the enemy's level",
+      "what": "The enemy's level affects the hit chance, evasion and damage reduction. According to the PoB2 hint: the maximum level of regular enemies and all bosses is 85, for pinnacle bosses the default and the minimum level is 82.",
+      "do": "Usually the field can stay empty: then the enemy's level follows the character's level.",
+      "example": "84"
+    },
+    {
+      "id": "Config.usePowerCharges",
+      "section": "build:configuration",
+      "title": "Power Charges",
+      "what": "When on, the calculation assumes the character has power charges. Without a separate number the maximum is used; the number is set by the field \"# of Power Charges (if not maximum)\".",
+      "warning": "If charges appear only under a certain condition, the maximum is not necessarily held all the time. Enter the real number."
+    },
+    {
+      "id": "Config.useFrenzyCharges",
+      "section": "build:configuration",
+      "title": "Frenzy Charges",
+      "what": "When on, the calculation assumes the character has frenzy charges. The amount is set by the field \"# of Frenzy Charges (if not maximum)\", otherwise the maximum is used.",
+      "warning": "Do not set the maximum if the charges quickly disappear in combat."
+    },
+    {
+      "id": "Config.useEnduranceCharges",
+      "section": "build:configuration",
+      "title": "Endurance Charges",
+      "what": "When on, the calculation assumes the character has endurance charges. The amount is in the field \"# of Endurance Charges (if not maximum)\".",
+      "warning": "Consider how steadily you keep the charges in the game."
+    },
+    {
+      "id": "Config.buffOnslaught",
+      "section": "build:configuration",
+      "title": "Onslaught",
+      "what": "According to the description, PoB2 turns on the Onslaught effect itself (+20% to attack, cast and movement speed) and all the properties that work \"while you have Onslaught\".",
+      "do": "Turn it on only if the character has Onslaught constantly or almost constantly."
+    },
+    {
+      "id": "Config.buffElusive",
+      "section": "build:configuration",
+      "title": "Elusive",
+      "what": "According to the description, PoB2 turns on the Elusive effect (a chance to avoid damage from hits and movement speed) and the properties that work \"while Elusive\". The effect weakens over time.",
+      "do": "Turn it on only if the character has a source of Elusive."
+    },
+    {
+      "id": "Config.conditionFullLife",
+      "section": "build:configuration",
+      "title": "Always on Full Life",
+      "what": "Assumes the character's life is always full. It is needed for properties that work \"on Full Life\".",
+      "warning": "In a hard fight life rarely stays full: the damage by this calculation may be overstated."
+    },
+    {
+      "id": "Config.conditionLowLife",
+      "section": "build:configuration",
+      "title": "Always on Low Life",
+      "what": "Assumes the character always has low life. It is needed for properties that work \"on Low Life\".",
+      "warning": "Turn it on only for builds that keep their life low on purpose."
+    },
+    {
+      "id": "Config.conditionMoving",
+      "section": "build:configuration",
+      "title": "Are you always moving?",
+      "what": "Turns on the properties that work while the character is moving."
+    },
+    {
+      "id": "Config.conditionStationary",
+      "section": "build:configuration",
+      "title": "Time spent stationary — the time without moving",
+      "what": "How many seconds the character stands still. It is needed for properties that grow stronger while you do not move."
+    },
+    {
+      "id": "Config.conditionEnemyShocked",
+      "section": "build:configuration",
+      "title": "Is the enemy Shocked? — shock on the enemy",
+      "what": "According to the description, PoB2 turns on the properties \"against shocked enemies\" and lets you set the strength of the shock.",
+      "do": "Turn it on if you apply shock steadily."
+    },
+    {
+      "id": "Config.conditionEnemyIgnited",
+      "section": "build:configuration",
+      "title": "Is the enemy Ignited? — ignite",
+      "what": "Assumes the enemy is ignited (and so burning). Turns on the properties \"against ignited enemies\"."
+    },
+    {
+      "id": "Config.conditionEnemyChilled",
+      "section": "build:configuration",
+      "title": "Is the enemy Chilled? — chill",
+      "what": "Assumes the enemy is chilled. Turns on the properties \"against chilled enemies\"."
+    },
+    {
+      "id": "Config.conditionEnemyFrozen",
+      "section": "build:configuration",
+      "title": "Is the enemy Frozen? — freeze",
+      "what": "Assumes the enemy is frozen. Turns on the properties \"against frozen enemies\"."
+    },
+    {
+      "id": "Config.conditionEnemyElectrocuted",
+      "section": "build:configuration",
+      "title": "Is the enemy Electrocuted? — electrocute",
+      "what": "Assumes the enemy is electrocuted. Turns on the matching properties."
+    },
+    {
+      "id": "Config.conditionEnemyArmourBroken",
+      "section": "build:configuration",
+      "title": "Is enemy Armour Broken? — broken armour",
+      "what": "According to the description, some skills and items break the enemy's armour. If the armour is reduced to zero, it is fully broken for 12 seconds.",
+      "do": "Turn it on if your build really breaks armour."
+    },
+    {
+      "id": "Config.multiplierPoisonOnEnemy",
+      "section": "build:configuration",
+      "title": "# of Poisons on enemy — the number of poisons",
+      "what": "How many poisons are on the enemy at the same time, if the PoB2 average is not used.",
+      "example": "5"
+    },
+    {
+      "id": "Config.resistancePenalty",
+      "section": "build:configuration",
+      "title": "Elemental Resistance penalty — the resistance penalty",
+      "what": "The penalty to elemental resistances that depends on progress in the game: from \"Act 1 (0%)\" to \"Endgame (-60%)\".",
+      "do": "Choose the stage the character is playing at. For the late game — Endgame (-60%)."
+    },
+    {
+      "id": "Config.conditionKilledRecently",
+      "section": "build:configuration",
+      "title": "Have you Killed Recently? — a recent kill",
+      "what": "Turns on the properties that work \"if you have killed an enemy recently\".",
+      "warning": "Against bosses this condition is often not met."
+    },
+    {
+      "id": "Config.conditionCritRecently",
+      "section": "build:configuration",
+      "title": "Have you Crit Recently? — a recent critical hit",
+      "what": "Turns on the properties \"if you have dealt a critical hit recently\". According to the PoB2 description this condition also works for skills."
+    }
+  ],
+  "tutorials": [
+    {
+      "id": "configuration.welcome",
+      "kind": "Welcome",
+      "title": "Configuration",
+      "target": "build:configuration",
+      "group": "Character",
+      "next": "configuration.tour",
+      "steps": [
+        {
+          "title": "What is this section",
+          "text": "\"Configuration\" tells the program the conditions the character and the enemy are in: who the enemy is, which charges and buffs you have, which effects are on the enemy.",
+          "icon": "IconConfiguration"
+        },
+        {
+          "title": "Why it matters",
+          "text": "The same items deal different damage under different conditions. If you turn on an extra buff, the damage comes out higher than the real one; if you forget a needed one — lower.",
+          "icon": "IconCalcs"
+        },
+        {
+          "title": "How to start",
+          "text": "First choose the enemy type (Is the enemy a Boss?). Then turn on only the charges and buffs the character has all the time.",
+          "tip": "The option names come from Path of Building and are in English. Some of them have a \"?\" with an explanation.",
+          "icon": "IconConfiguration"
+        },
+        {
+          "title": "Important",
+          "text": "Turning on an extra buff in \"Configuration\" does not make the real character stronger. It only changes the conditions under which the program calculates the stats.",
+          "icon": "IconWarning"
+        }
+      ]
+    },
+    {
+      "id": "configuration.tour",
+      "kind": "Tour",
+      "title": "How to set up the combat conditions correctly",
+      "target": "build:configuration",
+      "group": "Character",
+      "requires": "build.calculated",
+      "requiresText": "The options of the \"Configuration\" section come from the PoB2 calculation. First open or import a build and wait for the recalculation.",
+      "steps": [
+        {
+          "type": "Input",
+          "anchor": "Config.Search",
+          "title": "Find an option",
+          "text": "Enter a part of the name or of the key. First we will find the enemy type.",
+          "example": "boss",
+          "result": "Only the matching rows remain."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Config.Editor",
+          "title": "Choose the enemy",
+          "text": "In the row \"Is the enemy a Boss?\" choose the enemy type: No — regular, Standard Boss — a boss, Guardian/Pinnacle Boss — a guardian or a pinnacle boss.",
+          "example": "To test against strong bosses — Guardian/Pinnacle Boss."
+        },
+        {
+          "type": "Info",
+          "anchor": "Config.Editor",
+          "title": "Charges and buffs",
+          "text": "Find \"charges\" to see the power, frenzy and endurance charges. Turn them on only if the character really gets them. The number in the \"if not maximum\" row sets how many charges you actually hold.",
+          "example": "You usually hold 2 frenzy charges out of 3 → turn on Frenzy Charges and enter 2."
+        },
+        {
+          "type": "Info",
+          "anchor": "Config.Editor",
+          "title": "Effects on the enemy",
+          "text": "Options like \"Is the enemy Shocked / Ignited / Chilled?\" turn on the properties that work against enemies with that effect. Turn them on if you apply the effect steadily.",
+          "result": "After every change PoB2 recalculates the damage — see the result on the \"Overview\" or in \"Calcs\"."
+        },
+        {
+          "type": "Completion",
+          "anchor": "Config.Search",
+          "title": "Put it back",
+          "text": "To put an option back, clear the tick, empty the number or choose \"Default\". To test different scenarios without changing the build, use \"Custom combat scenario\" in the Advisor.",
+          "result": "The selected combat settings are saved together with the build."
+        }
+      ]
+    }
+  ]
+}

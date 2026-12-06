@@ -1,0 +1,7 @@
+Item Class: Stackable Currency
+Rarity: Currency
+Divine Orb
+--------
+Stack Size: 1/10
+--------
+Can be exchanged for other currencies at the Currency Exchange.

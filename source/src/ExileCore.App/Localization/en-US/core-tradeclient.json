@@ -1,0 +1,13 @@
+{
+ "Trade API вернул ошибку {0}.": "The trade API returned the error {0}.",
+ "Лимит запросов trade API исчерпан. Подождите и повторите.": "The trade API request limit is exhausted. Wait and try again.",
+ "Лимит запросов trade API: следующий запрос через {0} с.": "Trade API request limit: the next request in {0} s.",
+ "Некорректный поисковый запрос.": "Invalid search query.",
+ "Нет связи с сайтом Path of Exile: {0}": "No connection to the Path of Exile site: {0}",
+ "Поиск объявлений через API выключен. Откройте PoE 2 Trade или импортируйте предмет в Smart Trade.": "The listing search through the API is turned off. Open PoE 2 Trade or import the item into Smart Trade.",
+ "Сайт Path of Exile не ответил вовремя. Повторите позже.": "The Path of Exile site did not answer in time. Try again later.",
+ "Сайт Path of Exile сейчас не принимает запросы ExileDock (защита Cloudflare). Откройте поиск кнопкой TRADE — он откроется в браузере с этим предметом.": "The Path of Exile site is not accepting ExileDock requests right now (Cloudflare protection). Open the search with the TRADE button — it opens in the browser with this item.",
+ "Сервер Path of Exile временно недоступен.": "The Path of Exile server is temporarily unavailable.",
+ "Слишком много запросов. Подождите.": "Too many requests. Wait.",
+ "Этот базовый тип не найден в текущей лиге.": "This base type was not found in the current league."
+}

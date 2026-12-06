@@ -1,0 +1,10 @@
+{
+ "GitHub вернул HTTP {0}.": "GitHub returned HTTP {0}.",
+ "SHA-256 или размер загрузки не совпадает с каталогом.": "The SHA-256 or the size of the download does not match the catalog.",
+ "Для файла нужен SHA-256 из официального каталога.": "The file needs a SHA-256 from the official catalog.",
+ "Недостаточно места для загрузки.": "Not enough space for the download.",
+ "Переадресация GitHub ведёт вне разрешённых источников.": "The GitHub redirect leads outside the allowed sources.",
+ "Получено больше заявленного размера.": "More than the declared size was received.",
+ "Превышено число перенаправлений GitHub.": "The number of GitHub redirects was exceeded.",
+ "Размер файла в ответе GitHub не совпадает с каталогом.": "The file size in the GitHub response does not match the catalog."
+}

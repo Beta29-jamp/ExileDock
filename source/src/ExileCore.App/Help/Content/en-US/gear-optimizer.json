@@ -1,0 +1,284 @@
+{
+  "section": "build:gear-optimizer",
+  "version": 1,
+  "topics": [
+    {
+      "id": "Section.build:gear-optimizer",
+      "section": "build:gear-optimizer",
+      "title": "Gear Optimization by budget",
+      "what": "This tool searches for which items are worth replacing. It compares several replacements at once and takes the total budget into account.",
+      "do": "Set a budget and an objective, add candidates (items you found with prices) and press \"Find Combinations\".",
+      "warning": "The plans found are limited by the candidates added and the search depth: this is the best option found, not guaranteed to be the best of all possible ones.",
+      "tutorial": "gear.tour"
+    },
+    {
+      "id": "Gear.Hint",
+      "section": "build:gear-optimizer",
+      "title": "Candidates first",
+      "what": "The optimizer chooses only from the items you added to \"Candidates\".",
+      "do": "Add candidates with the buttons \"From Smart Trade\", \"From the library\", \"From the item sets\" or \"Item from the clipboard\", then set a budget and press \"Find Combinations\".",
+      "when": "gear.hasCandidates",
+      "otherwise": "There are no candidates yet. Add items from Smart Trade, the library or your own sets — otherwise the optimizer has nothing to choose from."
+    },
+    {
+      "id": "Gear.Budget",
+      "section": "build:gear-optimizer",
+      "title": "Total budget",
+      "what": "How many divine orbs you are ready to spend on improving the whole character.",
+      "example": "You have 30 divine orbs for everything → enter 30. The program will respect the total spending limit.",
+      "related": [
+        "Gear.Reserve"
+      ]
+    },
+    {
+      "id": "Gear.Reserve",
+      "section": "build:gear-optimizer",
+      "title": "Reserve",
+      "what": "The part of the budget that the optimizer does not spend — for example, for unforeseen expenses.",
+      "example": "Budget 30, reserve 5 → the plans will have no more than 25 divine orbs."
+    },
+    {
+      "id": "Gear.Rate",
+      "section": "build:gear-optimizer",
+      "title": "Currency rate",
+      "what": "How many divine orbs one unit of another currency costs. The rate is shared with Smart Trade and counts as fresh for 24 hours.",
+      "do": "Choose a currency, enter its price in divine orbs and press \"Save\".",
+      "example": "exalted — 0,01"
+    },
+    {
+      "id": "Gear.Objective",
+      "section": "build:gear-optimizer",
+      "title": "Optimization objective",
+      "what": "What to improve: maximum damage (Combined or Full DPS), EHP, life, shield, armour, evasion or max hit; a balance by weights; the gain per divine orb; or the cheapest way to reach a given value.",
+      "do": "If unsure, choose \"Maximum Combined DPS\" for damage or \"Maximum EHP\" for defence. For \"The cheapest way to reach the goal\" enter the metric and the target value in the field below.",
+      "example": "The cheapest way to reach the goal: FullDPS 2000000."
+    },
+    {
+      "id": "Gear.Weights",
+      "section": "build:gear-optimizer",
+      "title": "Weights",
+      "what": "Nine numbers separated by spaces for the \"Balance by weights\" objective: DPS, EHP, max hit, life, shield, resistances, mana cost, price, number of replacements.",
+      "example": "1 1 0 0 0 0 0 0 0 — damage and EHP equally."
+    },
+    {
+      "id": "Gear.Mode",
+      "section": "build:gear-optimizer",
+      "title": "Search depth",
+      "what": "\"Quick\" checks fewer options. \"Balanced\" is a reasonable middle. \"Deep\" considers more combinations but takes longer. \"Full enumeration\" checks all the combinations and suits only a small number of candidates.",
+      "do": "Start with \"Balanced\"."
+    },
+    {
+      "id": "Gear.Advanced",
+      "section": "build:gear-optimizer",
+      "title": "Additional search options",
+      "what": "Limits of the search: the maximum number of PoB2 calculations, the maximum minutes, the beam width (how many of the best partial options to keep at each step) and the number of candidates per slot.",
+      "do": "Usually they can be left alone. If the search takes too long, lower \"Max minutes\"."
+    },
+    {
+      "id": "Gear.Rules",
+      "section": "build:gear-optimizer",
+      "title": "Constraints",
+      "what": "Stats that must not get worse or must be no lower than a given value. One rule per line.",
+      "do": "Write the PoB2 key, a sign and a value. \"-0%\" — must not drop at all, \"-5%\" — may drop by no more than 5%, \">=\" and \"<=\" — a bound, \"~\" — a wish.",
+      "example": "FireResist -0%\nTotalEHP -5%\nManaCost <= 120",
+      "result": "Combinations that break a rule are rejected; ExileDock does not loosen the rules by itself.",
+      "related": [
+        "Gear.KeepSkill"
+      ]
+    },
+    {
+      "id": "Gear.KeepSkill",
+      "section": "build:gear-optimizer",
+      "title": "Do not change the main skill / do not break the requirements",
+      "what": "\"Do not change the main skill\" requires that the main skill stays the same after the replacements. \"Do not break the requirements\" rejects combinations after which the character lacks the attributes for the items and gems."
+    },
+    {
+      "id": "Gear.Required",
+      "section": "build:gear-optimizer",
+      "title": "Required and forbidden text",
+      "what": "Text that the item in the given slot must (or must not) have.",
+      "example": "Amulet: +1 to Level of all Spell Skills"
+    },
+    {
+      "id": "Gear.MaxReplacements",
+      "section": "build:gear-optimizer",
+      "title": "Max replacements and replacement penalty",
+      "what": "\"Max replacements\" limits the number of items changed at the same time. \"Replacement penalty\" slightly lowers the score of each change, so that with an equal result the plan with fewer purchases is chosen.",
+      "example": "Max replacements 3, penalty 2%."
+    },
+    {
+      "id": "Gear.Slots",
+      "section": "build:gear-optimizer",
+      "title": "Slot modes",
+      "what": "For each slot: \"Optimize\", \"Locked\" (do not change), \"Must replace\", \"Own items only\" (only your items from the sets), \"Purchases only\". On the right is the price limit for the slot in divine orbs.",
+      "do": "Mark the items that must stay as \"Locked\". For example, a unique weapon without which your build does not work.",
+      "example": "Amulet — \"Locked\", helmet — limit 5."
+    },
+    {
+      "id": "Gear.Candidates",
+      "section": "build:gear-optimizer",
+      "title": "Candidates",
+      "what": "The items the optimizer builds plans from, with a price and a currency.",
+      "do": "Add candidates: \"Item from the clipboard\", \"From Smart Trade\", \"From the library\" or \"From the item sets\". Check the price and the currency of each one; × removes a candidate.",
+      "mistakes": "Check the price and the currency of each purchased candidate: the budget is calculated from them."
+    },
+    {
+      "id": "Gear.Plans",
+      "section": "build:gear-optimizer",
+      "title": "Options",
+      "what": "The plans found: which items to replace and how much it costs.",
+      "do": "Click an option — the \"Now — After — Difference\" comparison appears on the right.",
+      "tutorial": "comparison.tour"
+    },
+    {
+      "id": "Gear.Priorities",
+      "section": "build:gear-optimizer",
+      "title": "Slot Analysis",
+      "what": "An estimate of which slots give the most gain when replaced. It is built from single replacements.",
+      "warning": "It is a heuristic, not a guarantee of the optimal split of the budget."
+    },
+    {
+      "id": "Gear.Curve",
+      "section": "build:gear-optimizer",
+      "title": "Budget → result",
+      "what": "The best result found at different amounts of the budget. It helps you see whether it is worth spending more."
+    },
+    {
+      "id": "Gear.Comparison",
+      "section": "build:gear-optimizer",
+      "title": "Plan comparison",
+      "what": "The stats now and after all the replacements of the plan. Green is better, red is worse.",
+      "do": "\"Calculation difference\" shows the details, \"Save Item Set\" saves the plan as a separate equipment set, \"Apply…\" puts the items into the build after a confirmation.",
+      "tutorial": "comparison.tour"
+    },
+    {
+      "id": "Gear.Steps",
+      "section": "build:gear-optimizer",
+      "title": "Shopping Plan",
+      "what": "It shows which items you need to buy and in which order they are best applied.",
+      "do": "After buying, enter the actual price in the row and press \"Count the purchases and recalculate the remainder\" — the optimizer recalculates the plan for the remaining budget.",
+      "warning": "ExileDock buys nothing by itself. You mark the purchases."
+    },
+    {
+      "id": "Gear.History",
+      "section": "build:gear-optimizer",
+      "title": "History",
+      "what": "The saved search results: they can be opened, renamed, copied, deleted or exported."
+    }
+  ],
+  "tutorials": [
+    {
+      "id": "gear.welcome",
+      "kind": "Welcome",
+      "title": "Gear Optimization",
+      "target": "build:gear-optimizer",
+      "group": "Improvements",
+      "next": "gear.tour",
+      "steps": [
+        {
+          "title": "What is this section",
+          "text": "This tool searches for which items are worth replacing. It can compare several replacements at once and take the total budget into account.",
+          "icon": "IconOptimize"
+        },
+        {
+          "title": "What to prepare",
+          "text": "Candidates are items with prices. The easiest way is to find them in Smart Trade and add them here with the \"From Smart Trade\" button. Your own spare items are added with the \"From the item sets\" button.",
+          "tip": "The optimizer chooses only from the candidates that were added.",
+          "icon": "IconTrade"
+        },
+        {
+          "title": "How to start",
+          "text": "Set a budget in divine orbs, choose an objective, lock the items that must not be changed and press \"Find Combinations\".",
+          "icon": "IconOptimize"
+        },
+        {
+          "title": "How to read the result",
+          "text": "Select an option in the list — the comparison appears on the right. \"Shopping Plan\" shows what to buy and in which order.",
+          "icon": "IconCalcs"
+        },
+        {
+          "title": "Common mistakes",
+          "text": "• No candidates — there is nothing to search from.\n• The candidates have no price.\n• A key unique item is not locked.\n• \"Full enumeration\" with a large number of candidates — the search takes a very long time.",
+          "icon": "IconWarning"
+        }
+      ]
+    },
+    {
+      "id": "gear.tour",
+      "kind": "Tour",
+      "title": "How to improve all the equipment within a budget",
+      "target": "build:gear-optimizer",
+      "group": "Improvements",
+      "requires": "build.calculated",
+      "requiresText": "First import or create a build and wait for the PoB2 calculation. The optimizer compares all the replacements with the current equipment.",
+      "steps": [
+        {
+          "type": "Input",
+          "anchor": "Gear.Budget",
+          "title": "Set the total budget",
+          "text": "Enter how many divine orbs you are ready to spend on the whole improvement.",
+          "example": "30"
+        },
+        {
+          "type": "Select",
+          "anchor": "Gear.Objective",
+          "title": "Choose an objective",
+          "text": "For example, \"Maximum Combined DPS\" for damage or \"Maximum EHP\" for defence."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Gear.Slots",
+          "title": "Lock the items you need",
+          "text": "For the items that must stay, choose the \"Locked\" mode. For example, a unique weapon without which the build does not work. On the right you can set a price limit for the slot."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Gear.Rules",
+          "title": "Set the constraints",
+          "text": "One rule per line: which stats must not get worse. By default lowering elemental resistances is forbidden.",
+          "example": "TotalEHP -5% — survivability may drop by no more than 5%."
+        },
+        {
+          "type": "Click",
+          "anchor": "Gear.FromTrade",
+          "title": "Add candidates",
+          "text": "Press \"From Smart Trade\" to take the items from the Smart Trade queue. There are also \"From the library\", \"From the item sets\" and \"Item from the clipboard\".",
+          "result": "The candidates appear in the list below together with their prices."
+        },
+        {
+          "type": "Select",
+          "anchor": "Gear.Mode",
+          "title": "Choose the search depth",
+          "text": "\"Quick\" checks fewer options, \"Deep\" more combinations but takes longer. \"Balanced\" is fine to begin with."
+        },
+        {
+          "type": "Click",
+          "anchor": "Gear.Find",
+          "title": "Run the optimization",
+          "text": "Press \"Find Combinations\". You can stop the search with the \"Stop\" button.",
+          "result": "The options found appear below.",
+          "when": "gear.hasCandidates",
+          "otherwise": "Add candidates first: without them the optimizer has nothing to choose from."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Gear.Plans",
+          "title": "Choose a plan",
+          "text": "Click an option. The \"Now — After — Difference\" comparison appears on the right."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Gear.Shop",
+          "title": "Shopping Plan",
+          "text": "The button shows which items to buy and in which order to apply them. After buying, enter the actual price — the rest of the budget is recalculated."
+        },
+        {
+          "type": "Completion",
+          "anchor": "Gear.SaveSet",
+          "title": "Save the set",
+          "text": "\"Save Item Set\" saves the plan as a separate equipment set without changing the current one. \"Apply…\" puts the items into the build only after a confirmation."
+        }
+      ]
+    }
+  ]
+}

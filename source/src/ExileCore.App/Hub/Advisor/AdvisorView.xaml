@@ -1,0 +1,177 @@
+<UserControl x:Class="ExileCore.App.Hub.AdvisorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:help="clr-namespace:ExileCore.App.Help">
+    <UserControl.Resources>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="290"/>
+            <ColumnDefinition Width="*" MinWidth="200"/>
+            <ColumnDefinition Width="0.7*" MinWidth="220" MaxWidth="420"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Goals, limits, sources -->
+        <DockPanel Grid.Column="0" Margin="0,0,8,0">
+            <Border DockPanel.Dock="Top" Style="{StaticResource Section}">
+                <StackPanel>
+                    <ComboBox x:Name="Mode" help:Help.Anchor="Advisor.Mode" Height="28" ToolTip="Режимы отличаются объёмом поиска, а не точностью расчёта"/>
+                    <DockPanel Margin="0,7,0,0">
+                        <Button DockPanel.Dock="Right" x:Name="CancelButton" Content="Отмена" Click="Cancel_Click" Style="{DynamicResource GhostButton}" Height="32" Padding="12,0" Margin="6,0,0,0" IsEnabled="False"/>
+                        <Button x:Name="RunButton" help:Help.Anchor="Advisor.Run" Content="Анализировать" Click="Run_Click" Style="{DynamicResource GoldButton}" Height="32" Padding="6,0"/>
+                    </DockPanel>
+                    <TextBlock x:Name="Status" Style="{StaticResource Caption}" Text="Анализ не запускался."/>
+                    <ProgressBar x:Name="Progress" Height="5" Minimum="0" Maximum="1" Background="{StaticResource PanelBackground}" Foreground="{StaticResource AccentGold}" BorderThickness="0"/>
+                </StackPanel>
+            </Border>
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel>
+                    <Border Style="{StaticResource Section}">
+                        <Expander Header="Ваши цели" help:Help.Anchor="Advisor.Goals" IsExpanded="True" Foreground="{StaticResource AccentGold}" FontWeight="SemiBold">
+                        <StackPanel TextElement.FontWeight="Normal">
+                            <help:LearningHint Topic="Advisor.Hint"/>
+                            <TextBlock Text="Пустое поле — цели нет: она не оценивается (N/A)." Style="{StaticResource Caption}"/>
+                            <help:LabelWithHelp Text="Метрика урона" Topic="Advisor.DpsMetric" TextStyle="{StaticResource Caption}"/>
+                            <ComboBox x:Name="DpsMetric" help:Help.Anchor="Advisor.DpsMetric" Height="28"><ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Converter={StaticResource MetricName}}"/></DataTemplate></ComboBox.ItemTemplate></ComboBox>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                <TextBlock Text="Урон ≥" Style="{StaticResource Caption}" Grid.Row="0" Grid.Column="0"/>
+                                <TextBox x:Name="GoalDps" help:Help.Anchor="Advisor.GoalDps" Grid.Row="1" Grid.Column="0"/>
+                                <help:LabelWithHelp Text="EHP ≥" Topic="Advisor.GoalEhp" TextStyle="{StaticResource Caption}" Grid.Row="0" Grid.Column="2"/>
+                                <TextBox x:Name="GoalEhp" help:Help.Anchor="Advisor.GoalEhp" Grid.Row="1" Grid.Column="2"/>
+                                <TextBlock Text="Здоровье ≥" Style="{StaticResource Caption}" Grid.Row="2" Grid.Column="0"/>
+                                <TextBox x:Name="GoalLife" Grid.Row="3" Grid.Column="0"/>
+                                <TextBlock Text="Щит ≥" Style="{StaticResource Caption}" Grid.Row="2" Grid.Column="2"/>
+                                <TextBox x:Name="GoalShield" Grid.Row="3" Grid.Column="2"/>
+                                <TextBlock Text="Стихийные сопр., %" Style="{StaticResource Caption}" Grid.Row="4" Grid.Column="0"/>
+                                <TextBox x:Name="GoalResist" help:Help.Anchor="Advisor.GoalResist" Grid.Row="5" Grid.Column="0"/>
+                                <TextBlock Text="Сопр. хаосу, %" Style="{StaticResource Caption}" Grid.Row="4" Grid.Column="2"/>
+                                <TextBox x:Name="GoalChaos" Grid.Row="5" Grid.Column="2"/>
+                                <help:LabelWithHelp Text="Любой удар ≥" Topic="Advisor.GoalMaxHit" TextStyle="{StaticResource Caption}" Grid.Row="6" Grid.Column="0"/>
+                                <TextBox x:Name="GoalMaxHit" Grid.Row="7" Grid.Column="0"/>
+                                <help:LabelWithHelp Text="Шанс попадания, %" Topic="Advisor.GoalHit" TextStyle="{StaticResource Caption}" Grid.Row="6" Grid.Column="2"/>
+                                <TextBox x:Name="GoalHit" Grid.Row="7" Grid.Column="2"/>
+                            </Grid>
+                            <CheckBox x:Name="Sustain" Content="Проверять расход ресурсов" IsChecked="True" Margin="0,6,0,0"/>
+                            <help:LabelWithHelp Text="Веса: урон · защита · ресурсы · требования" Topic="Advisor.Weights" TextStyle="{StaticResource Caption}"/>
+                            <TextBox x:Name="Weights" Text="1 1 0,5 1"/>
+                        </StackPanel>
+                        </Expander>
+                    </Border>
+                    <Border Style="{StaticResource Section}">
+                        <Expander Header="Жёсткие ограничения" help:Help.Anchor="Advisor.Constraints" IsExpanded="False" Foreground="{StaticResource AccentGold}" FontWeight="SemiBold">
+                        <StackPanel TextElement.FontWeight="Normal">
+                            <CheckBox x:Name="KeepSkill" Content="Не менять основное умение" IsChecked="True" Margin="0,6,0,0"/>
+                            <CheckBox x:Name="KeepRequirements" Content="Не нарушать требования" IsChecked="True" Margin="0,6,0,0"/>
+                            <TextBlock Text="По строке: TotalEHP -5% · ManaCost &lt;= 120 · Life &gt;= 3000. Не ослабляются автоматически." Style="{StaticResource Caption}"/>
+                            <TextBox x:Name="RuleLines" AcceptsReturn="True" MinHeight="56" TextWrapping="Wrap" Style="{StaticResource Lines}"/>
+                        </StackPanel>
+                        </Expander>
+                    </Border>
+                    <Border Style="{StaticResource Section}">
+                        <Expander Header="Что можно менять" help:Help.Anchor="Advisor.Changes" IsExpanded="False" Foreground="{StaticResource AccentGold}" FontWeight="SemiBold">
+                        <StackPanel TextElement.FontWeight="Normal">
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                <help:LabelWithHelp Text="Свободные очки" Topic="Advisor.FreePoints" TextStyle="{StaticResource Caption}" Grid.Row="0" Grid.Column="0"/>
+                                <TextBox x:Name="FreePoints" help:Help.Anchor="Advisor.FreePoints" Text="0" Grid.Row="1" Grid.Column="0"/>
+                                <TextBlock Text="Очки восхождения" Style="{StaticResource Caption}" Grid.Row="0" Grid.Column="2"/>
+                                <TextBox x:Name="FreeAscendancy" Text="0" Grid.Row="1" Grid.Column="2"/>
+                                <help:LabelWithHelp Text="Перераспределить ≤" Topic="Advisor.MaxRespec" TextStyle="{StaticResource Caption}" Grid.Row="2" Grid.Column="0"/>
+                                <TextBox x:Name="MaxRespec" help:Help.Anchor="Advisor.MaxRespec" Text="0" Grid.Row="3" Grid.Column="0"/>
+                                <help:LabelWithHelp Text="Гнёзд поддержки" Topic="Advisor.Sockets" TextStyle="{StaticResource Caption}" Grid.Row="2" Grid.Column="2"/>
+                                <TextBox x:Name="Sockets" ToolTip="Пусто или 0 — столько, сколько занято сейчас" Grid.Row="3" Grid.Column="2"/>
+                            </Grid>
+                            <TextBlock x:Name="PointHint" Style="{StaticResource Caption}"/>
+                            <CheckBox x:Name="Lineage" Content="Редкие Lineage-камни" Margin="0,6,0,0"/>
+                            <CheckBox x:Name="LowerTiers" Content="Все ранги камней, не только старшие" Margin="0,6,0,0"/>
+                            <TextBlock Text="Не менять камни (названия через запятую)" Style="{StaticResource Caption}"/>
+                            <TextBox x:Name="LockedGems"/>
+                            <help:LabelWithHelp Text="Не трогать узлы (номера через запятую)" Topic="Advisor.Locks" TextStyle="{StaticResource Caption}"/>
+                            <TextBox x:Name="LockedNodes"/>
+                            <TextBlock Text="Не менять слоты (Helmet, Belt…: названия слотов PoB2)" Style="{StaticResource Caption}"/>
+                            <TextBox x:Name="LockedSlots"/>
+                        </StackPanel>
+                        </Expander>
+                    </Border>
+                    <Border Style="{StaticResource Section}">
+                        <Expander Header="Экипировка для подбора" help:Help.Anchor="Advisor.Gear" IsExpanded="False" Foreground="{StaticResource AccentGold}" FontWeight="SemiBold">
+                        <StackPanel TextElement.FontWeight="Normal">
+                            <CheckBox x:Name="UseSets" Content="Мои предметы из других наборов" Margin="0,6,0,0" ToolTip="Подтверждает, что эти предметы у вас есть"/>
+                            <CheckBox x:Name="UseTrade" Content="Очередь и библиотека умного поиска" Margin="0,6,0,0" ToolTip="Участвуют только предложения с ценой в пределах бюджета"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                <help:LabelWithHelp Text="Бюджет, бож. сф." Topic="Advisor.Budget" TextStyle="{StaticResource Caption}" Grid.Row="0" Grid.Column="0"/>
+                                <TextBox x:Name="Budget" help:Help.Anchor="Advisor.Budget" Text="0" Grid.Row="1" Grid.Column="0"/>
+                                <TextBlock Text="Резерв, бож. сф." Style="{StaticResource Caption}" Grid.Row="0" Grid.Column="2"/>
+                                <TextBox x:Name="Reserve" Text="0" Grid.Row="1" Grid.Column="2"/>
+                            </Grid>
+                            <TextBlock Text="Курсы и лига берутся из «Умного поиска»." Style="{StaticResource Caption}"/>
+                        </StackPanel>
+                        </Expander>
+                    </Border>
+                    <Border Style="{StaticResource Section}">
+                        <Expander Header="Свой боевой сценарий" help:Help.Anchor="Advisor.Scenario" IsExpanded="False" Foreground="{StaticResource AccentGold}" FontWeight="SemiBold">
+                        <StackPanel TextElement.FontWeight="Normal">
+                            <TextBlock Text="Отдельный снимок настроек боя: сам билд не меняется." Style="{StaticResource Caption}"/>
+                            <help:LabelWithHelp Text="Выключить настройки (имена через запятую)" Topic="Advisor.ScenarioOff" TextStyle="{StaticResource Caption}"/>
+                            <TextBox x:Name="ScenarioOff"/>
+                            <help:LabelWithHelp Text="Противник" Topic="Advisor.Boss" TextStyle="{StaticResource Caption}"/>
+                            <ComboBox x:Name="ScenarioBoss" help:Help.Anchor="Advisor.Boss" Height="28"/>
+                        </StackPanel>
+                        </Expander>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </DockPanel>
+
+        <!-- Sections -->
+        <DockPanel Grid.Column="1" Margin="0,0,8,0">
+            <TextBlock DockPanel.Dock="Top" x:Name="Context" Style="{StaticResource Caption}" Margin="0,0,0,5"/>
+            <WrapPanel DockPanel.Dock="Top" x:Name="Sections" help:Help.Anchor="Advisor.Sections" Margin="0,0,0,4"/>
+            <WrapPanel DockPanel.Dock="Top" x:Name="SubSections" Margin="2,0,0,8"/>
+            <Border DockPanel.Dock="Top" x:Name="StaleBanner" Background="{StaticResource SelectedBackground}" BorderBrush="{StaticResource BorderSelected}" BorderThickness="1" CornerRadius="6" Padding="9,6" Margin="0,0,0,8" Visibility="Collapsed">
+                <TextBlock x:Name="StaleText" help:Help.Anchor="Advisor.Stale" Foreground="{StaticResource AccentGoldLight}" FontSize="11.5" TextWrapping="Wrap"/>
+            </Border>
+            <WrapPanel DockPanel.Dock="Top" x:Name="SectionActions" Margin="0,0,0,4"/>
+            <Border Style="{StaticResource Section}" Margin="0" Padding="4">
+                <ListBox x:Name="Rows" help:Help.Anchor="Advisor.Rows" Background="Transparent" BorderThickness="0" Foreground="{StaticResource TextPrimary}"
+                         HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"
+                         SelectionChanged="Rows_SelectionChanged">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="3,4">
+                                <TextBlock Text="{Binding Title}" Foreground="{Binding Colour}" FontSize="12.5" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding Subtitle}" Foreground="{StaticResource TextSecondary}" FontSize="11" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding Badge}" Foreground="{StaticResource TextSecondary}" FontSize="10.5" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Border>
+        </DockPanel>
+
+        <!-- Details and actions -->
+        <DockPanel Grid.Column="2">
+            <Border DockPanel.Dock="Bottom" Style="{StaticResource Section}" Margin="0">
+                <StackPanel>
+                    <CheckBox x:Name="KeepCopy" help:Help.Anchor="Advisor.KeepCopy" Content="Сохранить копию билда до применения" IsChecked="True" Margin="0,0,0,6"/>
+                    <WrapPanel x:Name="Actions"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Section}">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" x:Name="DetailTitle" Style="{StaticResource Heading}" Text="Подробности"/>
+                    <TextBox x:Name="Detail" help:Help.Anchor="Advisor.Detail" IsReadOnly="True" TextWrapping="Wrap" Style="{StaticResource Lines}"
+                             Background="Transparent" VerticalScrollBarVisibility="Auto"
+                             Text="Выберите строку, чтобы увидеть объяснение и действия."/>
+                </DockPanel>
+            </Border>
+        </DockPanel>
+    </Grid>
+</UserControl>

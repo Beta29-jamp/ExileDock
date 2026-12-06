@@ -1,0 +1,11 @@
+{
+ "PoB2-код слишком большой.": "The PoB2 code is too large.",
+ "XML слишком большой.": "The XML is too large.",
+ "Группа умений": "Skill group",
+ "Импортированный билд": "Imported build",
+ "Набор 1": "Set 1",
+ "Не удалось прочитать PoB2: {0}": "PoB2 could not be read: {0}",
+ "Ожидается PoB2-код или XML.": "A PoB2 code or XML is expected.",
+ "Пустой PoB2-код.": "Empty PoB2 code.",
+ "Это не XML Path of Building.": "This is not a Path of Building XML."
+}

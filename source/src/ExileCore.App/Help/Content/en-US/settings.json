@@ -1,0 +1,134 @@
+{
+  "section": "page:settings",
+  "version": 1,
+  "topics": [
+    {
+      "id": "Section.page:settings",
+      "section": "page:settings",
+      "title": "Settings",
+      "what": "The general settings of ExileDock: the league, the price check overlay, the path to the game log, the hotkeys, the data folder and the diagnostics mode.",
+      "do": "Change what you need and press \"Save settings\" at the bottom of the page.",
+      "result": "Learning is set up in \"Settings → Learning\", and the glossary is in the neighbouring tab.",
+      "tutorial": "settings.tour"
+    },
+    {
+      "id": "Settings.Language",
+      "section": "page:settings",
+      "title": "Application language",
+      "what": "The language of the whole application: the interface, the names of items, currencies, properties, skills and passives, the hints and the tutorials. Russian game texts come from a ready-made language pack. Calculations, trade queries and saves always use the original data.",
+      "do": "Choose \"Русский\" or \"English\". The change applies at once, without a restart. The pack version and its update are in the \"Updates\" section."
+    },
+    {
+      "id": "Settings.League",
+      "section": "page:settings",
+      "title": "League",
+      "what": "The league shared by Price Check, Smart Trade and equipment selection. Prices differ between leagues.",
+      "do": "Choose a league from the list. \"Leagues from the local list\" refreshes the list if the league you need is missing."
+    },
+    {
+      "id": "Settings.Overlay",
+      "section": "page:settings",
+      "title": "Overlay",
+      "what": "The item evaluation window that opens over the game after a hotkey.",
+      "do": "\"Transparency\" changes the window's opacity. Closing by a timer is turned on in the settings of the window itself (⚙), where you also find the keyboard focus and hiding when switching programs. The ticks below turn on counting the property values in the price search, minimizing to the tray and the sound of a new message."
+    },
+    {
+      "id": "Settings.AutoHide",
+      "section": "page:settings",
+      "title": "Overlay auto-hide",
+      "what": "After how many seconds an untouched evaluation window hides by itself, if this is turned on in the window's settings (⚙). By default the window is not hidden by a timer.",
+      "example": "22"
+    },
+    {
+      "id": "Settings.LogPath",
+      "section": "page:settings",
+      "title": "Path to Client.txt",
+      "what": "The game log from which ExileDock reads the trade messages for the \"Messages\" section.",
+      "do": "\"Auto\" tries to find the file by itself, \"Browse\" lets you choose it by hand.",
+      "example": "…\\Path of Exile 2\\logs\\Client.txt"
+    },
+    {
+      "id": "Settings.Hotkeys",
+      "section": "page:settings",
+      "title": "Hotkeys",
+      "what": "The key combinations for the price check of the item under the cursor, for showing the overlay and for the overlay's click-through mode (clicks pass through the window into the game).",
+      "do": "Click the field with a combination and press a new key combination. Esc cancels the recording.",
+      "example": "Ctrl+D"
+    },
+    {
+      "id": "Settings.Storage",
+      "section": "page:settings",
+      "title": "Storage and diagnostics",
+      "what": "\"Open the data folder\" shows where the builds and settings are kept. \"Open the log\" opens the technical log of the application. \"Clear the cache\" deletes temporary data (for example, downloaded images) but not the builds.",
+      "do": "The tick at the bottom shows memory, CPU and LuaJIT processes in the status bar — useful when looking for performance problems. It is better not to turn it on in everyday use."
+    }
+  ],
+  "tutorials": [
+    {
+      "id": "settings.welcome",
+      "kind": "Welcome",
+      "title": "Settings",
+      "target": "page:settings",
+      "group": "System",
+      "next": "settings.tour",
+      "steps": [
+        {
+          "title": "What is set up here",
+          "text": "The league, the price check window over the game, the path to the game log, the hotkeys and the data folder.",
+          "icon": "IconSettings"
+        },
+        {
+          "title": "Do not forget to save",
+          "text": "After the changes press \"Save settings\" at the bottom of the page.",
+          "tip": "Learning and the glossary are in the neighbouring tabs \"Learning\" and \"Glossary\".",
+          "icon": "IconCheck"
+        }
+      ]
+    },
+    {
+      "id": "settings.tour",
+      "kind": "Tour",
+      "title": "How to set up ExileDock for yourself",
+      "target": "page:settings",
+      "group": "System",
+      "steps": [
+        {
+          "type": "Select",
+          "anchor": "Settings.League",
+          "title": "League",
+          "text": "Choose the league you play in. It is used in Price Check, Smart Trade and equipment selection."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Settings.Overlay",
+          "title": "Overlay",
+          "text": "Set the transparency and the auto-hide time of the price check window."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Settings.LogPath",
+          "title": "The game log",
+          "text": "The path to Client.txt is needed for the \"Messages\" section. \"Auto\" tries to find it by itself."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Settings.Hotkeys",
+          "title": "Hotkeys",
+          "text": "Click the field and press a new combination. Esc cancels the recording."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Settings.Cache",
+          "title": "Cache and log",
+          "text": "\"Clear the cache\" deletes temporary data but does not touch the builds. \"Open the log\" is useful when you need to sort out an error."
+        },
+        {
+          "type": "Completion",
+          "anchor": "Settings.Save",
+          "title": "Save",
+          "text": "Press \"Save settings\". Manage learning in the \"Learning\" tab."
+        }
+      ]
+    }
+  ]
+}

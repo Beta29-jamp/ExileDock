@@ -1,0 +1,19 @@
+Item Class: Rings
+Rarity: Rare
+Storm Circle
+Gold Ring
+--------
+Quality (Fire Modifiers): +20% (augmented)
+--------
+Requires: Level 60
+--------
+Item Level: 80
+--------
+8% increased Rarity of Items found (implicit)
+--------
+36% increased Fire Damage
++169 to maximum Mana
+Adds 15 to 31 Physical Damage to Attacks
++39% to Lightning Resistance
++13% to all Elemental Resistances
+16% increased Rarity of Items found

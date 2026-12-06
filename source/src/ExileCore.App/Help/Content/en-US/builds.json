@@ -1,0 +1,298 @@
+{
+  "section": "build:library",
+  "version": 1,
+  "topics": [
+    {
+      "id": "Section.build:library",
+      "section": "build:library",
+      "title": "My Builds",
+      "what": "All the builds saved in ExileDock: name, class, level, the Full DPS at the time of saving and the date.",
+      "do": "Select a build in the list and press \"Open\". Before big changes make a copy with the \"Duplicate\" button.",
+      "result": "The open build becomes the current one in all sections: \"Overview\", \"Equipment\", \"Passives\" and others.",
+      "tutorial": "library.tour"
+    },
+    {
+      "id": "Section.build:import",
+      "section": "build:import",
+      "title": "Import and export",
+      "what": "Here a build is moved from Path of Building to ExileDock and back.",
+      "do": "Paste a Path of Building 2 code or XML and press \"Import\". To take a build back to Path of Building, press \"Export XML\" and then \"Copy\".",
+      "warning": "Import replaces the build that is currently open. If you do not want to lose it, create a new build or make a copy first.",
+      "tutorial": "onboarding.first-steps"
+    },
+    {
+      "id": "Section.tool:catalog",
+      "section": "tool:catalog",
+      "title": "Build Catalog",
+      "what": "A list of popular builds from an external guide site: name, author, class and ascendancy.",
+      "do": "Filter by class or search by name, then press \"Open ↗\" — the guide opens in the browser.",
+      "result": "The build itself is not loaded into ExileDock: to calculate it, take the Path of Building code from the guide and import it.",
+      "tutorial": "catalog.tour"
+    },
+    {
+      "id": "Catalog.Search",
+      "section": "tool:catalog",
+      "title": "Search and filters of the catalog",
+      "what": "Search by build name or author and filters by class and ascendancy.",
+      "example": "Lightning, class \"Monk\"."
+    },
+    {
+      "id": "Catalog.List",
+      "section": "tool:catalog",
+      "title": "List of builds",
+      "what": "Popular builds from the guide site: name, author, class, ascendancy and the number of additions to favourites.",
+      "do": "\"Open ↗\" opens the guide in the browser. To calculate a build in ExileDock, copy the Path of Building code from the guide and import it into \"My Builds\"."
+    },
+    {
+      "id": "Build.Header",
+      "section": "build:overview",
+      "title": "The current build bar",
+      "what": "This row is visible in all the character sections. On the left are the open build, its class, level and main skill, on the right the control buttons.",
+      "do": "\"+ New\" creates an empty build, \"Delete\" deletes the current one after a confirmation, \"Save\" saves the changes at once (Ctrl+S does the same).",
+      "mistakes": "Importing into a build that is already open replaces its content. For a new character press \"+ New\" first.",
+      "related": [
+        "Build.Picker"
+      ],
+      "tutorial": "library.tour"
+    },
+    {
+      "id": "Build.Picker",
+      "section": "build:overview",
+      "title": "Build selection",
+      "what": "The list of all saved builds.",
+      "do": "Click the list and select a build.",
+      "result": "The selected build opens in all sections and PoB2 recalculates its stats."
+    },
+    {
+      "id": "Library.List",
+      "section": "build:library",
+      "title": "Saved builds",
+      "what": "The table of builds. The Full DPS column shows the value at the time of the last save — the list does not recalculate the builds, so that it opens fast.",
+      "do": "Click a row to select a build, then press \"Open\".",
+      "result": "The current DPS appears after opening, when PoB2 recalculates the build."
+    },
+    {
+      "id": "Library.Search",
+      "section": "build:library",
+      "title": "Build search",
+      "what": "A filter by name, class and main skill.",
+      "example": "For example, \"Monk\" shows only the monk builds."
+    },
+    {
+      "id": "Library.Actions",
+      "section": "build:library",
+      "title": "Actions with a build",
+      "what": "\"Open\" makes the selected build the current one. \"Duplicate\" creates a copy you can experiment with. \"Delete…\" deletes the build after a confirmation.",
+      "do": "Before replacing equipment or reallocating passives, make a copy of the build. That way you can experiment without losing the original.",
+      "warning": "A deleted build cannot be restored from the list. If in doubt, export it first in the \"Import and export\" section."
+    },
+    {
+      "id": "Library.Storage",
+      "section": "build:library",
+      "title": "How builds are stored",
+      "what": "Builds are stored in the ExileDock data folder on your computer. Many changes (for example, allocating passives) are saved automatically; the \"Save\" button or Ctrl+S saves the current state at once.",
+      "do": "To move a build to another computer or to Path of Building, use \"Import and export\".",
+      "warning": "Before the calculation core is updated, ExileDock makes a backup of the builds by itself."
+    },
+    {
+      "id": "Import.Code",
+      "section": "build:import",
+      "title": "Path of Building 2 code",
+      "what": "The build code is a string that Path of Building creates on export. It holds the character, items, gems, passives and settings.",
+      "do": "In Path of Building open Import/Export Build, press Generate, then Copy. In ExileDock click the big field and paste the code (Ctrl+V).",
+      "example": "eNrtXW1z2zYS… (one long line) or XML that starts with <PathOfBuilding2>",
+      "result": "After \"Import\" the build loads and is recalculated.",
+      "mistakes": "A code from Path of Building for the first game (Path of Exile 1) will not work. Also do not cut the code — paste it whole.",
+      "tutorial": "onboarding.first-steps"
+    },
+    {
+      "id": "Import.Hint",
+      "section": "build:import",
+      "title": "Create a new build first",
+      "what": "Import replaces the build that is currently open.",
+      "do": "If you want to keep the current build, press \"+ New\" at the top of the page and only then import the code."
+    }
+  ],
+  "tutorials": [
+    {
+      "id": "library.welcome",
+      "kind": "Welcome",
+      "title": "My Builds",
+      "target": "build:library",
+      "group": "First steps",
+      "next": "library.tour",
+      "steps": [
+        {
+          "title": "What is this section",
+          "text": "All your builds are kept here. You can open any of them, make a copy to experiment with, or delete one you do not need.",
+          "icon": "IconBuilds"
+        },
+        {
+          "title": "How to start",
+          "text": "If the list is empty, press \"PoB2 import or export\" and load a code from Path of Building. You can also create an empty build with the \"Create an empty build\" button and fill it in by hand.",
+          "tip": "Import replaces the open build, so for a new character create a new build first.",
+          "icon": "IconDownload"
+        },
+        {
+          "title": "Copies and saving",
+          "text": "Before big changes press \"Duplicate\". A copy is a separate build: whatever you change in it does not affect the original.\n\nMany changes are saved automatically, and \"Save\" (Ctrl+S) saves at once.",
+          "icon": "IconCheck"
+        },
+        {
+          "title": "Common mistakes",
+          "text": "• Importing over a build you need — it will be replaced.\n• Deleting without a copy — a deleted build cannot be restored.\n• The DPS in the list is the value at the time of saving. A fresh value appears after the build is opened.",
+          "icon": "IconWarning"
+        }
+      ]
+    },
+    {
+      "id": "library.tour",
+      "kind": "Tour",
+      "title": "How to save and open characters",
+      "target": "build:library",
+      "group": "First steps",
+      "steps": [
+        {
+          "type": "Highlight",
+          "anchor": "Library.List",
+          "title": "List of builds",
+          "text": "All the saved builds are here: name, class, level, the Full DPS at the time of saving and the date.",
+          "otherwise": "It is empty here for now. Press \"Create an empty build\" or import a code from Path of Building — the build appears in the list.",
+          "when": "build.loaded"
+        },
+        {
+          "type": "Input",
+          "anchor": "Library.Search",
+          "title": "Find a build",
+          "text": "Start typing a name, a class or a skill — the list is filtered.",
+          "example": "Sorceress"
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Library.Open",
+          "title": "Open a build",
+          "text": "Select a row and press \"Open\". The build becomes the current one in all sections.",
+          "result": "PoB2 recalculates the stats and fresh numbers appear on the \"Overview\"."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Library.Duplicate",
+          "title": "Make a copy before an experiment",
+          "text": "\"Duplicate\" creates a separate copy of the selected build. In the copy you can change equipment and passives without touching the original.",
+          "example": "\"Monk — testing a new weapon\" as a copy of the main build."
+        },
+        {
+          "type": "Highlight",
+          "target": "build:overview",
+          "anchor": "Overview.Character",
+          "title": "Rename the build",
+          "text": "The name is changed on the \"Overview\" in the \"Character\" card: click the \"Name\" field and type the new name.",
+          "result": "The new name appears in the list of builds."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Build.Save",
+          "title": "Save",
+          "text": "Many changes are saved automatically. The \"Save\" button (or Ctrl+S) writes the current state at once — press it after important edits."
+        },
+        {
+          "type": "Highlight",
+          "target": "build:import",
+          "anchor": "Import.Export",
+          "title": "Export",
+          "text": "To move a build to Path of Building or to another computer, press \"Export XML\": the XML of the current build appears in the field. Then press \"Copy\" — the XML goes to the clipboard and can be pasted into Path of Building (Import/Export Build → Import from code).",
+          "result": "\"The XML is ready. You can copy it.\" appears under the buttons, and after copying — \"Copied to the clipboard.\""
+        },
+        {
+          "type": "Info",
+          "target": "build:optimizer",
+          "anchor": "Optimizer.Tool",
+          "title": "Compare two builds",
+          "text": "To compare the current build with another saved one, open \"Optimization → Passives & Attributes\", choose the \"Build variants\" tool, pick the second build and press \"Calculate\"."
+        },
+        {
+          "type": "Completion",
+          "target": "build:library",
+          "anchor": "Library.Delete",
+          "title": "Deleting",
+          "text": "\"Delete…\" deletes the selected build after a confirmation. A deleted build cannot be restored, so export it first if you are in doubt."
+        }
+      ]
+    },
+    {
+      "id": "import.welcome",
+      "kind": "Welcome",
+      "title": "Import and export",
+      "target": "build:import",
+      "group": "First steps",
+      "next": "onboarding.first-steps",
+      "steps": [
+        {
+          "title": "Moving a build from Path of Building",
+          "text": "Here you paste a code from Path of Building 2 and ExileDock loads the character: equipment, gems, passives and notes.",
+          "icon": "IconDownload"
+        },
+        {
+          "title": "What to prepare",
+          "text": "In Path of Building open Import/Export Build, press Generate and Copy. The code goes to the clipboard.",
+          "tip": "A code from Path of Building for Path of Exile 2 or a build XML file will do.",
+          "icon": "IconBuilds"
+        },
+        {
+          "title": "Important",
+          "text": "Import replaces the build that is open now. To keep it, press \"+ New\" at the top of the page first.",
+          "icon": "IconWarning"
+        }
+      ]
+    },
+    {
+      "id": "catalog.welcome",
+      "kind": "Welcome",
+      "title": "Build Catalog",
+      "target": "tool:catalog",
+      "group": "First steps",
+      "next": "catalog.tour",
+      "steps": [
+        {
+          "title": "Ready-made build ideas",
+          "text": "The catalog shows popular builds from a guide site. It is a good way to choose a class and see how others play.",
+          "icon": "IconBuilds"
+        },
+        {
+          "title": "How to use it",
+          "text": "Press \"Open ↗\" — the guide opens in the browser. If the guide has a Path of Building code, copy it and import it into \"My Builds → Import and export\".",
+          "tip": "The catalog itself loads nothing into your builds.",
+          "icon": "IconDownload"
+        }
+      ]
+    },
+    {
+      "id": "catalog.tour",
+      "kind": "Tour",
+      "title": "How to find a build in the catalog",
+      "target": "tool:catalog",
+      "group": "First steps",
+      "steps": [
+        {
+          "type": "Input",
+          "anchor": "Catalog.Search",
+          "title": "Search",
+          "text": "Enter a build name or an author's name.",
+          "example": "Lightning"
+        },
+        {
+          "type": "Select",
+          "anchor": "Catalog.Class",
+          "title": "Filter by class",
+          "text": "Choose a class to keep only its builds. There is a similar filter by ascendancy next to it."
+        },
+        {
+          "type": "Completion",
+          "anchor": "Catalog.List",
+          "title": "Open the guide",
+          "text": "Press \"Open ↗\" in the build row — the guide opens in the browser. To calculate the build in ExileDock, take the Path of Building code from the guide and import it."
+        }
+      ]
+    }
+  ]
+}

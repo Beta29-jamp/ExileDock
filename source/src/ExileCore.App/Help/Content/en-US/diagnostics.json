@@ -1,0 +1,106 @@
+{
+  "section": "page:diagnostics",
+  "version": 1,
+  "topics": [
+    {
+      "id": "Section.page:diagnostics",
+      "section": "page:diagnostics",
+      "title": "Diagnostics",
+      "what": "Diagnostics helps find problems with the calculation core, the game data and individual features of ExileDock. It shows the results of the application check and its current state.",
+      "do": "Press \"Open results…\" and choose the validation-run.json file from the folder of the check run.",
+      "warning": "The section does not run the check itself: it shows the results of a run that has already been done.",
+      "tutorial": "diagnostics.tour"
+    },
+    {
+      "id": "Diagnostics.Open",
+      "section": "page:diagnostics",
+      "title": "Validation results",
+      "what": "The validation-run.json file is created by the ExileDock validation suite (tools/validation/run-validation.ps1). It holds the outcome of each category of checks.",
+      "do": "Press \"Open results…\" and choose the file. ExileDock remembers the last opened file.",
+      "result": "The totals and the list of categories appear. \"Export HTML\" saves the report."
+    },
+    {
+      "id": "Diagnostics.Statuses",
+      "section": "page:diagnostics",
+      "title": "Check statuses",
+      "what": "PASS means that the specific check passed. It does not necessarily mean that the application has no possible errors at all. FAIL — the check found an error. BLOCKED means the check could not be run, for example because the necessary hardware or data is missing."
+    },
+    {
+      "id": "Diagnostics.Checks",
+      "section": "page:diagnostics",
+      "title": "Categories of checks",
+      "what": "Each row is a category of checks and its status.",
+      "do": "Select a row — the details appear on the right. \"Open category log\" shows the technical log of that check."
+    },
+    {
+      "id": "Diagnostics.State",
+      "section": "page:diagnostics",
+      "title": "Application state",
+      "what": "Current information: the ExileDock version, the active PoB2 bundle, the data folder and more. It is useful when you need to describe a problem."
+    }
+  ],
+  "tutorials": [
+    {
+      "id": "diagnostics.welcome",
+      "kind": "Welcome",
+      "title": "Diagnostics",
+      "target": "page:diagnostics",
+      "group": "System",
+      "next": "diagnostics.tour",
+      "steps": [
+        {
+          "title": "Why this section",
+          "text": "Diagnostics helps find problems with the calculation core, the game data and individual features of ExileDock.",
+          "icon": "IconInfo"
+        },
+        {
+          "title": "How to read the statuses",
+          "text": "PASS — the check passed. FAIL — an error was found. BLOCKED — the check could not be run, for example because hardware or data is missing.",
+          "tip": "PASS does not guarantee that the application has no other errors.",
+          "icon": "IconCheck"
+        }
+      ]
+    },
+    {
+      "id": "diagnostics.tour",
+      "kind": "Tour",
+      "title": "How to check that the application works",
+      "target": "page:diagnostics",
+      "group": "System",
+      "steps": [
+        {
+          "type": "Click",
+          "anchor": "Diagnostics.Open",
+          "title": "Open the results",
+          "text": "Press \"Open results…\" and choose validation-run.json. Opening the tutorial does not check or run anything by itself."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Diagnostics.Summary",
+          "title": "Totals",
+          "text": "How many checks there are in total, how many passed, how many errors and how many are blocked or skipped.",
+          "when": "diagnostics.loaded",
+          "otherwise": "The totals appear after the results file is opened."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Diagnostics.Checks",
+          "title": "Categories",
+          "text": "Select a category to see the details. \"Open category log\" shows the technical log."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Diagnostics.Export",
+          "title": "Export the report",
+          "text": "\"Export HTML\" saves the report to a file that is convenient to attach to a description of a problem."
+        },
+        {
+          "type": "Completion",
+          "anchor": "Diagnostics.State",
+          "title": "Application state",
+          "text": "The version, the PoB2 bundle and the data folder. The technical ExileDock log is opened with the \"Open the log\" button in the \"General\" tab."
+        }
+      ]
+    }
+  ]
+}

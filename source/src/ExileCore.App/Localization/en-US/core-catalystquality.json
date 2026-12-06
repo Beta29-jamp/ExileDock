@@ -1,0 +1,5 @@
+{
+ "Значение выше диапазона ролла — считается уже усиленным, повторно не увеличено.": "The value is above the roll range — it is treated as already enhanced and not increased again.",
+ "Качество применено по тегам модификатора: в заголовке нет пометки усиления.": "The quality was applied by the modifier's tags: the header has no mark of an enhancement.",
+ "Неясно, учтено ли уже качество: значение оставлено как в описании.": "It is unclear whether the quality is already counted: the value was left as in the description."
+}

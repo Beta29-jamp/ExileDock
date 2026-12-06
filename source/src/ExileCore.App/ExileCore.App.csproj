@@ -1,0 +1,67 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>ExileCore.App</RootNamespace>
+    <AssemblyName>ExileDock</AssemblyName>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>3.2.0</Version>
+    <Company>Beta 29</Company>
+    <Product>ExileDock</Product>
+    <AssemblyTitle>ExileDock</AssemblyTitle>
+    <Copyright>Copyright (c) 2026 Beta 29. Not affiliated with Grinding Gear Games.</Copyright>
+    <Description>ExileDock — All-in-One Companion for Path of Exile 2</Description>
+    <SatelliteResourceLanguages>en;ru</SatelliteResourceLanguages>
+    <!-- WFO0003: the application is a WPF one, per-monitor DPI awareness is declared in app.manifest and WinForms is used only for the tray icon. -->
+    <NoWarn>$(NoWarn);WFAC010;WFO0003</NoWarn>
+    <!-- Developer | InternalTest | PublicBeta | PublicStable (see ReleasePolicy). Set by build.ps1 -Profile. -->
+    <DistributionProfile Condition="'$(DistributionProfile)' == ''">Developer</DistributionProfile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ExileCore.Core\ExileCore.Core.csproj" />
+    <PackageReference Include="SkiaSharp" Version="4.158.0" />
+    <InternalsVisibleTo Include="ExileDock.Tests" />
+    <Using Remove="System.Windows.Forms" />
+    <AssemblyMetadata Include="GitCommit" Value="$(GitCommit)" Condition="'$(GitCommit)' != ''" />
+    <AssemblyMetadata Include="DistributionProfile" Value="$(DistributionProfile)" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\app.ico" />
+    <Resource Include="Assets\app.png" />
+    <Resource Include="Assets\item-icons.png" />
+    <Resource Include="Assets\item-icons.json" />
+    <EmbeddedResource Include="Assets\equipment-artwork-catalog.json" />
+    <EmbeddedResource Include="Assets\passive-attributes.json" />
+    <!-- WithCulture=false: the ".ru" in the file name would otherwise move them into the ru satellite assembly. -->
+    <EmbeddedResource Include="Assets\calcs-labels.ru.json" LogicalName="ExileCore.Localization.calcs-labels.ru.json" WithCulture="false" />
+    <EmbeddedResource Include="Assets\config-labels.ru.json" LogicalName="ExileCore.Localization.config-labels.ru.json" WithCulture="false" />
+    <EmbeddedResource Include="Localization\en-US\*.json" LogicalName="ExileCore.Localization.en-US.%(Filename).json" WithCulture="false" />
+    <EmbeddedResource Include="Help\Content\ru-RU\*.json" LogicalName="ExileCore.Help.ru-RU.%(Filename).json" />
+    <EmbeddedResource Include="Help\Content\en-US\*.json" LogicalName="ExileCore.Help.en-US.%(Filename).json" />
+    <EmbeddedResource Include="..\..\tests\Fixtures\Builds\B-spell.xml" LogicalName="ExileCore.UpdateSmokeBuild.xml" />
+    <!-- Public trade catalogues (stats and items, English and Russian): fallback when the live catalogue cannot be loaded. -->
+    <EmbeddedResource Include="..\..\tests\Fixtures\Trade\stats-en.json;..\..\tests\Fixtures\Trade\stats-ru.json;..\..\tests\Fixtures\Trade\items-en.json;..\..\tests\Fixtures\Trade\items-ru.json"
+                      LogicalName="ExileCore.Trade.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\docs\legal\non-nuget-components.json" LogicalName="ExileCore.Legal.components.json" />
+    <EmbeddedResource Include="$(UpdatePublisherKey)" LogicalName="ExileCore.UpdatePublisher.pem" Condition="'$(UpdatePublisherKey)' != ''" />
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Not read by any code (old data dumps, partly with Russian texts of unknown origin): kept in the repository only. -->
+    <Content Include="..\..\hub\**\*" Link="hub\%(RecursiveDir)%(Filename)%(Extension)"
+             Exclude="..\..\hub\site\translations-ru.json;..\..\hub\site\craft-core-effects.json;..\..\hub\site\craft-core-meta.json;..\..\hub\site\craft-essences.json;..\..\hub\site\craft-catalog.json;..\..\hub\site\craft-game-data.json"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!-- Developer tool: reads an installed game to build a language pack. It is never part of a package for users. -->
+    <Content Include="..\..\tools\localization\extract_game_files.py" Link="localization-tools\extract_game_files.py"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"
+             Condition="'$(DistributionProfile)' == 'Developer'" />
+  </ItemGroup>
+</Project>

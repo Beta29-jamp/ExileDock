@@ -1,0 +1,21 @@
+{
+ "PoB2 {0} активен": "PoB2 {0} is active",
+ "RAM {0} МБ · CPU {1}% · LuaJIT {2} · потоков {3}": "RAM {0} MB · CPU {1}% · LuaJIT {2} · threads {3}",
+ "Выйти из полноэкранного режима": "Exit full screen",
+ "Дерево на весь экран": "Tree full screen",
+ "Журнал ещё не создан.": "The log has not been created yet.",
+ "Каталог билдов": "Build Catalog",
+ "Настройки": "Settings",
+ "Обновления": "Updates",
+ "Обучение": "Learning",
+ "Общие": "General",
+ "Пассивки и атрибуты": "Passives & Attributes",
+ "Прайс-чек": "Price Check",
+ "Развернуть панель · Ctrl+B": "Expand the panel · Ctrl+B",
+ "Рынок и валюта": "Market & Currency",
+ "Свернуть панель · Ctrl+B": "Collapse the panel · Ctrl+B",
+ "Сообщения": "Messages",
+ "Сохранённые": "Saved",
+ "Фарм": "Farming",
+ "Экономика": "Economy"
+}

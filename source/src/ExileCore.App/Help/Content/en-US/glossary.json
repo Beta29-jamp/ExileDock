@@ -1,0 +1,465 @@
+{
+  "section": "page:glossary",
+  "version": 1,
+  "terms": [
+    {
+      "id": "build",
+      "ru": "Билд",
+      "en": "Build",
+      "text": "The character plan: class, ascendancy, level, items, skill gems, allocated passives and combat conditions. In ExileDock a build is a virtual character; changes in it do not affect your real character in the game."
+    },
+    {
+      "id": "dps",
+      "ru": "DPS",
+      "en": "Damage per second",
+      "aliases": [
+        "урон в секунду"
+      ],
+      "text": "How much damage the skill deals per second under the chosen conditions."
+    },
+    {
+      "id": "combined-dps",
+      "ru": "Combined DPS",
+      "en": "Combined DPS",
+      "aliases": [
+        "совокупный DPS"
+      ],
+      "text": "The damage per second of the main skill together with damage over time (ignite, poison and others), if there is any.",
+      "topic": "Overview.CombinedDPS"
+    },
+    {
+      "id": "full-dps",
+      "ru": "Full DPS",
+      "en": "Full DPS",
+      "text": "The total calculated damage per second from the skills included in the general calculation (\"Count in Full DPS\").",
+      "topic": "Overview.FullDPS"
+    },
+    {
+      "id": "average-hit",
+      "ru": "Средний удар",
+      "en": "Average Hit",
+      "text": "The average damage of one hit of the skill, taking critical hits into account."
+    },
+    {
+      "id": "crit-chance",
+      "ru": "Шанс критического удара",
+      "en": "Critical Hit Chance",
+      "aliases": [
+        "crit",
+        "крит"
+      ],
+      "text": "The probability that a hit is critical and deals increased damage."
+    },
+    {
+      "id": "crit-multi",
+      "ru": "Критический множитель",
+      "en": "Critical Damage Bonus",
+      "aliases": [
+        "Critical Multiplier",
+        "crit multi"
+      ],
+      "text": "How much more damage a critical hit deals than a regular one."
+    },
+    {
+      "id": "attack-rate",
+      "ru": "Скорость атаки",
+      "en": "Attack Rate",
+      "aliases": [
+        "Attack Speed"
+      ],
+      "text": "How many attacks the character makes per second."
+    },
+    {
+      "id": "cast-rate",
+      "ru": "Скорость сотворения чар",
+      "en": "Cast Rate",
+      "aliases": [
+        "Cast Speed"
+      ],
+      "text": "How many spells the character casts per second."
+    },
+    {
+      "id": "hit-chance",
+      "ru": "Шанс попадания",
+      "en": "Hit Chance",
+      "aliases": [
+        "Accuracy"
+      ],
+      "text": "The probability that an attack hits the enemy. It depends on the character's accuracy and the enemy's evasion."
+    },
+    {
+      "id": "ehp",
+      "ru": "EHP",
+      "en": "Effective Hit Pool",
+      "aliases": [
+        "эффективный запас здоровья",
+        "выживаемость"
+      ],
+      "text": "A calculated measure of the character's overall survivability, taking life, shield, armour, evasion, block and resistances into account. It is convenient for comparing versions of one build.",
+      "topic": "Overview.EHP"
+    },
+    {
+      "id": "max-hit",
+      "ru": "Максимальный удар",
+      "en": "Maximum Hit Taken",
+      "text": "The largest single hit of a given type the character survives according to the calculation under the given conditions.",
+      "topic": "Overview.MaxHit"
+    },
+    {
+      "id": "energy-shield",
+      "ru": "Энергетический щит",
+      "en": "Energy Shield",
+      "aliases": [
+        "ES"
+      ],
+      "text": "An extra buffer that takes damage before life and recovers if you take no damage for a while."
+    },
+    {
+      "id": "armour",
+      "ru": "Броня",
+      "en": "Armour",
+      "text": "Reduces physical damage from hits. It protects best against small hits."
+    },
+    {
+      "id": "evasion",
+      "ru": "Уклонение",
+      "en": "Evasion",
+      "text": "Gives a chance to avoid an attack hit completely."
+    },
+    {
+      "id": "block",
+      "ru": "Блок",
+      "en": "Block",
+      "text": "The chance to block a hit, usually with a shield, and take no damage from it."
+    },
+    {
+      "id": "life",
+      "ru": "Здоровье",
+      "en": "Life",
+      "text": "The character's main pool of health. When it runs out the character dies."
+    },
+    {
+      "id": "mana",
+      "ru": "Мана",
+      "en": "Mana",
+      "text": "The resource spent on using skills."
+    },
+    {
+      "id": "spirit",
+      "ru": "Дух",
+      "en": "Spirit",
+      "text": "The resource for permanent effects: auras, minions and other skills with a reservation."
+    },
+    {
+      "id": "resistance",
+      "ru": "Сопротивление",
+      "en": "Resistance",
+      "aliases": [
+        "резист"
+      ],
+      "text": "Reduces damage of a given element (fire, cold, lightning) or chaos. The usual cap for elements is 75%.",
+      "topic": "Overview.Resistances"
+    },
+    {
+      "id": "attribute",
+      "ru": "Атрибут",
+      "en": "Attribute",
+      "text": "Strength, dexterity or intelligence. They are needed to use items and gems and give small bonuses.",
+      "topic": "Overview.Attributes"
+    },
+    {
+      "id": "strength",
+      "ru": "Сила",
+      "en": "Strength",
+      "aliases": [
+        "Str"
+      ],
+      "text": "The attribute required by heavy armour, many kinds of weapons and strength gems."
+    },
+    {
+      "id": "dexterity",
+      "ru": "Ловкость",
+      "en": "Dexterity",
+      "aliases": [
+        "Dex"
+      ],
+      "text": "The attribute required by bows, light armour and dexterity gems."
+    },
+    {
+      "id": "intelligence",
+      "ru": "Интеллект",
+      "en": "Intelligence",
+      "aliases": [
+        "Int"
+      ],
+      "text": "The attribute required by staves, wands, energy shield armour and intelligence gems."
+    },
+    {
+      "id": "item-level",
+      "ru": "Уровень предмета",
+      "en": "Item Level",
+      "aliases": [
+        "ilvl"
+      ],
+      "text": "The level at which the item dropped in the game. It decides which properties can roll on it. It is not the character's level.",
+      "topic": "Craft.ItemLevel"
+    },
+    {
+      "id": "required-level",
+      "ru": "Требуемый уровень",
+      "en": "Required Level",
+      "text": "The minimum character level to wear the item or use the gem."
+    },
+    {
+      "id": "prefix",
+      "ru": "Префикс",
+      "en": "Prefix",
+      "text": "One of the two groups of extra properties of an item. A rare item can usually have up to three prefixes."
+    },
+    {
+      "id": "suffix",
+      "ru": "Суффикс",
+      "en": "Suffix",
+      "text": "The second group of extra properties of an item. A rare item can usually have up to three suffixes."
+    },
+    {
+      "id": "modifier",
+      "ru": "Модификатор",
+      "en": "Modifier",
+      "aliases": [
+        "мод",
+        "свойство"
+      ],
+      "text": "A property of an item, a passive or a skill, for example \"+50 to maximum Life\"."
+    },
+    {
+      "id": "tier",
+      "ru": "Тир",
+      "en": "Tier",
+      "text": "The level of a particular modifier. A high tier has stronger values and needs a higher item level."
+    },
+    {
+      "id": "implicit",
+      "ru": "Неявный модификатор",
+      "en": "Implicit Modifier",
+      "text": "A property given by the item's base itself. It is written separately above the other properties."
+    },
+    {
+      "id": "explicit",
+      "ru": "Явный модификатор",
+      "en": "Explicit Modifier",
+      "text": "A random property of an item — a prefix or a suffix."
+    },
+    {
+      "id": "local",
+      "ru": "Локальный модификатор",
+      "en": "Local Modifier",
+      "text": "A property that affects only the item itself, for example increased armour on this helmet."
+    },
+    {
+      "id": "global",
+      "ru": "Глобальный модификатор",
+      "en": "Global Modifier",
+      "text": "A property that affects the whole character, for example \"+20% to Fire Resistance\"."
+    },
+    {
+      "id": "support-gem",
+      "ru": "Камень поддержки",
+      "en": "Support Gem",
+      "text": "A gem that strengthens the active skill of its group: it adds damage, speed or a new effect.",
+      "topic": "Skills.SupportGem"
+    },
+    {
+      "id": "keystone",
+      "ru": "Ключевой пассив",
+      "en": "Keystone",
+      "text": "A big node of the tree that strongly changes the character's mechanics, often with a downside in exchange for an upside.",
+      "topic": "PassiveTree.Keystone"
+    },
+    {
+      "id": "ascendancy",
+      "ru": "Восхождение",
+      "en": "Ascendancy",
+      "text": "A specialisation of a class with its own special passives.",
+      "topic": "Overview.Class"
+    },
+    {
+      "id": "weapon-set",
+      "ru": "Комплект оружия",
+      "en": "Weapon Set",
+      "text": "One of the two weapon sets (I and II) that the character switches between in combat. Some passives can be tied to a set.",
+      "topic": "Equipment.WeaponSet"
+    },
+    {
+      "id": "item-set",
+      "ru": "Набор экипировки",
+      "en": "Item Set",
+      "text": "A separate set of all the items. It lets you keep and compare different versions of the equipment of one build.",
+      "topic": "Equipment.ItemSet"
+    },
+    {
+      "id": "skill-set",
+      "ru": "Набор умений",
+      "en": "Skill Set",
+      "text": "A separate set of skill groups in a build from Path of Building."
+    },
+    {
+      "id": "passive-spec",
+      "ru": "Вариант дерева",
+      "en": "Passive Spec",
+      "text": "A separate variant of the passive allocation, for example for different character levels.",
+      "topic": "PassiveTree.Spec"
+    },
+    {
+      "id": "configuration",
+      "ru": "Настройки боя",
+      "en": "Configuration",
+      "aliases": [
+        "условия боя"
+      ],
+      "text": "The settings of the conditions under which the character's stats are calculated: the enemy type, charges, buffs and effects on the enemy.",
+      "topic": "Section.build:configuration"
+    },
+    {
+      "id": "breakdown",
+      "ru": "Детализация расчёта",
+      "en": "Calculation Breakdown",
+      "aliases": [
+        "Calcs"
+      ],
+      "text": "The breakdown of a number: the base value, the additions, the increases, the multipliers and their sources.",
+      "topic": "Calcs.Breakdown"
+    },
+    {
+      "id": "divine",
+      "ru": "Божественная сфера",
+      "en": "Divine Orb",
+      "aliases": [
+        "div",
+        "divine"
+      ],
+      "text": "One of the kinds of game currency. In ExileDock budgets and prices are counted in divine orbs."
+    },
+    {
+      "id": "essence",
+      "ru": "Эссенция",
+      "en": "Essence",
+      "text": "A crafting currency that adds a certain guaranteed property to an item."
+    },
+    {
+      "id": "omen",
+      "ru": "Предзнаменование",
+      "en": "Omen",
+      "text": "An item that changes what the next orb used does, for example makes it affect only prefixes."
+    },
+    {
+      "id": "monte-carlo",
+      "ru": "Монте-Карло",
+      "en": "Monte Carlo",
+      "text": "A method of estimation: the program virtually repeats the same crafting strategy many times to estimate the possible results and expenses.",
+      "topic": "Craft.Trials"
+    },
+    {
+      "id": "mean-cost",
+      "ru": "Средняя стоимость",
+      "en": "Mean Cost",
+      "text": "The average of the expenses over all the virtual attempts. It does not guarantee the result will come out at this amount."
+    },
+    {
+      "id": "median-cost",
+      "ru": "Медианная стоимость",
+      "en": "Median Cost",
+      "aliases": [
+        "P50"
+      ],
+      "text": "The middle of the distribution of the expenses: about half of the results fit within this amount in the chosen model."
+    },
+    {
+      "id": "p90",
+      "ru": "P90",
+      "en": "90th percentile",
+      "text": "The budget within which about 90% of the results fit. It is a guideline, not a guarantee of success."
+    },
+    {
+      "id": "success-chance",
+      "ru": "Вероятность успеха",
+      "en": "Success Chance",
+      "text": "The share of virtual attempts in which the target was obtained. 80% means about 80 out of 100 similar attempts in the model."
+    },
+    {
+      "id": "budget-risk",
+      "ru": "Риск исчерпания бюджета",
+      "en": "Budget Risk",
+      "text": "The probability that the budget is not enough to reach the target. It equals 100% minus the probability of staying within the budget."
+    },
+    {
+      "id": "runtime",
+      "ru": "Расчётное ядро",
+      "en": "Runtime",
+      "aliases": [
+        "PoB2",
+        "Path of Building 2"
+      ],
+      "text": "The set with which ExileDock calculates the stats: Path of Building 2, LuaJIT and the game data.",
+      "topic": "Updates.Current"
+    },
+    {
+      "id": "luajit",
+      "ru": "LuaJIT",
+      "en": "LuaJIT",
+      "text": "A fast interpreter of the Lua language. Path of Building 2 is written in Lua, and ExileDock runs its calculations through LuaJIT."
+    },
+    {
+      "id": "direct3d",
+      "ru": "Direct3D 11",
+      "en": "Direct3D 11",
+      "aliases": [
+        "D3D11"
+      ],
+      "text": "A Windows graphics technology. ExileDock draws the passive tree on the graphics card with Direct3D 11 so that it moves smoothly."
+    },
+    {
+      "id": "stable-preview",
+      "ru": "Stable и Preview",
+      "en": "Update channels",
+      "aliases": [
+        "Stable",
+        "Preview",
+        "канал обновлений"
+      ],
+      "text": "Stable — verified versions of the calculation core, recommended for most people. Preview — experimental PoB2 releases.",
+      "topic": "Updates.Channel"
+    },
+    {
+      "id": "rollback",
+      "ru": "Откат",
+      "en": "Rollback",
+      "text": "A return to the previous bundle of the calculation core if problems appeared after an update.",
+      "topic": "Updates.Versions"
+    },
+    {
+      "id": "backup",
+      "ru": "Резервная копия",
+      "en": "Backup",
+      "text": "Saved builds and settings. ExileDock creates it before every switch of the bundle.",
+      "topic": "Updates.Backups"
+    },
+    {
+      "id": "rarity",
+      "ru": "Редкость",
+      "en": "Rarity",
+      "text": "A normal (white), magic (blue), rare (yellow) or unique (orange) item. The rarity decides how many properties an item can have.",
+      "topic": "Equipment.Rarity"
+    },
+    {
+      "id": "pp",
+      "ru": "Процентный пункт",
+      "en": "Percentage point",
+      "aliases": [
+        "п.п."
+      ],
+      "text": "The difference between two percentages. Resistance 75% → 68% is −7 pp, not −7%.",
+      "topic": "Comparison.Read"
+    }
+  ]
+}

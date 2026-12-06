@@ -1,0 +1,8 @@
+{
+ "Бюджет и резерв должны быть неотрицательными, резерв — не больше бюджета.": "The budget and the reserve must be non-negative, and the reserve not greater than the budget.",
+ "Камень": "Gem",
+ "Лимит слота не может быть отрицательным.": "The slot limit cannot be negative.",
+ "Несовместимая экипировка: {0}": "Incompatible equipment: {0}",
+ "Нет цены": "No price",
+ "Пустое описание изменения.": "The description of the change is empty."
+}

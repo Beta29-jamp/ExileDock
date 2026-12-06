@@ -1,0 +1,12 @@
+{
+ "Некорректный манифест резервной копии.": "Invalid backup manifest.",
+ "Ошибка проверки восстановленного файла.": "Error checking the restored file.",
+ "Профиль сохранён побайтно. JSON списка билдов требует ручной проверки.": "The profile was saved byte by byte. The JSON of the build list needs a manual check.",
+ "Профиль сохранён побайтно. Формат списка билдов требует ручной проверки.": "The profile was saved byte by byte. The format of the build list needs a manual check.",
+ "Размер манифеста копии превышен.": "The size of the copy manifest was exceeded.",
+ "Резервная копия повреждена.": "The backup is damaged.",
+ "Сохранено билдов: {0}, с PoB2 XML: {1}. Формат профиля не изменён.": "Builds saved: {0}, with PoB2 XML: {1}. The profile format was not changed.",
+ "Сохранённых билдов нет.": "There are no saved builds.",
+ "Файл копии превышает лимит.": "The copy file exceeds the limit.",
+ "Файл профиля слишком большой: {0}": "The profile file is too large: {0}"
+}

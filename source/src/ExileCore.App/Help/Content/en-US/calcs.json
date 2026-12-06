@@ -1,0 +1,116 @@
+{
+  "section": "build:calcs",
+  "version": 1,
+  "topics": [
+    {
+      "id": "Section.build:calcs",
+      "section": "build:calcs",
+      "title": "Calcs — the breakdown of the calculations",
+      "what": "\"Calcs\" is a detailed breakdown of the character's calculations. Here you can see which properties of items, passives and skills the final damage or defence comes from.",
+      "do": "Choose a category or find a metric with the search, click it in the list on the left — its breakdown with the sources appears on the right.",
+      "result": "The numbers and formulas come from the original Path of Building 2; ExileDock does not recalculate them in its own way.",
+      "tutorial": "calcs.tour"
+    },
+    {
+      "id": "Calcs.Toolbar",
+      "section": "build:calcs",
+      "title": "Calcs filters",
+      "what": "\"With breakdown\" keeps only the metrics that have a breakdown of sources. \"Original names\" shows the original names from Path of Building — handy if you compare with it. \"Copy\" and \"Export…\" save the current list.",
+      "do": "The search looks in the name, the internal key, the category and the source."
+    },
+    {
+      "id": "Calcs.Context",
+      "section": "build:calcs",
+      "title": "What is calculated",
+      "what": "The top row sets what the calculations are shown for: the mode (effective DPS, in combat, with buffs, without buffs), the object (the character or a minion) and the weapon set to view.",
+      "do": "\"As in the overview\" brings back the same conditions as on the \"Overview\" page.",
+      "result": "The choice here changes only the view of the calculations, not the build itself."
+    },
+    {
+      "id": "Calcs.Breakdown",
+      "section": "build:calcs",
+      "title": "Breakdown of a metric",
+      "what": "The breakdown of the selected number: the base value, the additions, the increases and the multipliers, and the sources — items, passives, gems and conditions.",
+      "do": "Read from top to bottom: that shows which sources give the most.",
+      "example": "\"Increased damage\" (increased) adds up with the others, and \"more damage\" (more) multiplies — so one \"more\" source is often stronger than several \"increased\"."
+    }
+  ],
+  "tutorials": [
+    {
+      "id": "calcs.welcome",
+      "kind": "Welcome",
+      "title": "Calcs",
+      "target": "build:calcs",
+      "group": "Character",
+      "next": "calcs.tour",
+      "steps": [
+        {
+          "title": "What is this section",
+          "text": "\"Calcs\" is a detailed breakdown of the calculations. If you want to understand where damage or defence comes from, the answer is here.",
+          "icon": "IconCalcs"
+        },
+        {
+          "title": "Basic concepts",
+          "text": "• Base damage — the damage of the weapon or the skill.\n• Added damage (adds) is added to the base.\n• Increased damage (increased) adds up into one common percentage.\n• Multipliers (more) multiply each other.\n• Resistance penetration lowers the enemy's resistance only for your hits.",
+          "icon": "IconCalcs"
+        },
+        {
+          "title": "How to start",
+          "text": "Choose the \"Offence\" or \"Defence\" category, then click a metric in the list on the left — its breakdown appears on the right.",
+          "tip": "After you change the build, open the metric again to see what changed.",
+          "icon": "IconCalcs"
+        }
+      ]
+    },
+    {
+      "id": "calcs.tour",
+      "kind": "Tour",
+      "title": "How to understand where the stats come from",
+      "target": "build:calcs",
+      "group": "Character",
+      "requires": "build.calculated",
+      "requiresText": "\"Calcs\" show the result of the PoB2 calculation. First open or import a build and wait for the recalculation.",
+      "steps": [
+        {
+          "type": "Highlight",
+          "anchor": "Calcs.Context",
+          "title": "Choose what to calculate",
+          "text": "The mode, the object (the character or a minion) and the weapon set to view. \"As in the overview\" brings back the conditions from the \"Overview\" page.",
+          "result": "These settings change only the view, the build stays as it is."
+        },
+        {
+          "type": "Select",
+          "anchor": "Calcs.Categories",
+          "title": "Choose a category",
+          "text": "For example, \"Offence\" for damage or \"Defence\" for armour, evasion and resistances."
+        },
+        {
+          "type": "Input",
+          "anchor": "Calcs.Search",
+          "title": "Find a metric",
+          "text": "Enter a part of the name or the key.",
+          "example": "crit — the chance and the multiplier of a critical hit"
+        },
+        {
+          "type": "Click",
+          "anchor": "Calcs.List",
+          "title": "Open the breakdown",
+          "text": "Click a metric in the list.",
+          "result": "The breakdown appears on the right."
+        },
+        {
+          "type": "Result",
+          "anchor": "Calcs.Breakdown",
+          "title": "Read the sources",
+          "text": "You can see the base value, the additions, the increases and the multipliers, and which items, passives and gems provide them. That makes it easy to see what to replace to raise the metric."
+        },
+        {
+          "type": "Completion",
+          "anchor": "Calcs.Detailed",
+          "title": "Compare after the changes",
+          "text": "To see the difference before and after replacing an item or a passive, use the \"Calculation difference\" button in Smart Trade, in the gear optimizer or in the passive optimizer — it shows how the calculation rows changed."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+ "{0}: переведено только {1}% — вероятно, формат данных изменился": "{0}: only {1}% translated — the data format has probably changed",
+ "{0}: переводов стало заметно меньше ({1} → {2})": "{0}: noticeably fewer translations ({1} → {2})",
+ "Извлечение завершилось с ошибкой ({0}): {1}": "The extraction ended with an error ({0}): {1}",
+ "Не удалось запустить {0}": "Could not start {0}",
+ "Новый пакет не установлен, прежний сохранён: {0}": "The new pack was not installed, the previous one is kept: {0}",
+ "Собираю и проверяю языковой пакет…": "Building and checking the language pack…",
+ "Читаю данные клиента игры…": "Reading the game client data…",
+ "Это не папка Path of Exile 2: нет Bundles2\\_.index.bin.": "This is not a Path of Exile 2 folder: there is no Bundles2\\_.index.bin.",
+ "модуль pyooz (папка pyooz)": "the pyooz module (the pyooz folder)",
+ "описание таблиц (dat-schema\\schema.min.json)": "the table description (dat-schema\\schema.min.json)",
+ "сценарий извлечения extract_game_files.py": "the extraction script extract_game_files.py"
+}

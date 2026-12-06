@@ -1,0 +1,5 @@
+{
+ "База предмета отсутствует в срезе данных.": "The item base is missing from the data snapshot.",
+ "Для этой базы или цели расчёт недоступен.": "The calculation is not available for this base or target.",
+ "Укажите цену базы и всех шагов маршрута.": "Enter the price of the base and of all the steps of the route."
+}

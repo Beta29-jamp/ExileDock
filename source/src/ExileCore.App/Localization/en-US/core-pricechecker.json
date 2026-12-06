@@ -1,0 +1,15 @@
+{
+ "poe.ninja (курс из кэша)": "poe.ninja (rate from the cache)",
+ "До {0} divine": "Up to {0} divine",
+ "Курс из резервного кэша — проверьте цену на trade.": "The rate is from the backup cache — check the price on the trade site.",
+ "Курс: 1 divine = {0} chaos": "Rate: 1 divine = {0} chaos",
+ "Нет предложений с ценой. Попробуйте более широкий поиск на trade.": "No offers with a price. Try a broader search on the trade site.",
+ "Объявления найдены, но цена не распознана. Откройте поиск на trade.": "Listings were found but the price was not recognised. Open the search on the trade site.",
+ "По 3 ключевым модам": "By 3 key modifiers",
+ "По {0} модам": "By {0} modifiers",
+ "По {0} модам с учётом значений": "By {0} modifiers with their values",
+ "Подходящих предложений не найдено. Попробуйте открыть поиск на trade.": "No suitable offers found. Try opening the search on the trade site.",
+ "Только по базовому типу": "By base type only",
+ "Уникальный предмет": "Unique item",
+ "официальный trade": "official trade"
+}

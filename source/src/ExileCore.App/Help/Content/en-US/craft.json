@@ -1,0 +1,359 @@
+{
+  "section": "tool:craft",
+  "version": 1,
+  "topics": [
+    {
+      "id": "Section.tool:craft",
+      "section": "tool:craft",
+      "title": "Item Workshop",
+      "what": "Here you can safely try different ways of crafting. You do not spend real game currency and you do not risk losing an item in the game.",
+      "do": "Choose the item class, the base and the level, press \"New Item\" and apply currency virtually. On the right you set targets and the program calculates the cost and the chance of reaching them.",
+      "warning": "The crafting data is an archive snapshot of the game files. If ExileDock says \"The crafting rules need checking\", the probabilities for this base are not confirmed.",
+      "tutorial": "craft.simulator"
+    },
+    {
+      "id": "Craft.Hint",
+      "section": "tool:craft",
+      "title": "Everything here is virtual",
+      "what": "The workshop changes nothing in the game or in your build.",
+      "do": "Start with the item class and the base, enter the item level and press \"New Item\"."
+    },
+    {
+      "id": "Craft.Class",
+      "section": "tool:craft",
+      "title": "Item Class",
+      "what": "The kind of item: ring, amulet, helmet, weapon and so on.",
+      "example": "Ring"
+    },
+    {
+      "id": "Craft.Base",
+      "section": "tool:craft",
+      "title": "Base Type",
+      "what": "The specific type of item within the class. The base determines the item's own properties (the implicit modifier) and the minimum level.",
+      "example": "Sapphire Ring — a ring base with cold resistance."
+    },
+    {
+      "id": "Craft.ItemLevel",
+      "section": "tool:craft",
+      "title": "Item Level",
+      "what": "The item level affects the availability of many properties. If a modifier needs a higher item level, it may be impossible to get it on the chosen base.",
+      "do": "Enter the item level, not the character level. A number from 1 to 100.",
+      "example": "82",
+      "mistakes": "A level below the minimum for the base — ExileDock reports an error."
+    },
+    {
+      "id": "Craft.Currency",
+      "section": "tool:craft",
+      "title": "Simulator: currency and omen",
+      "what": "Choose a currency (an orb, an essence) and, if needed, an omen (Omen) — a special item that changes what the next orb does. Under the choice it says what the currency does.",
+      "do": "Press \"Apply\" to use the currency virtually. \"Next Step Chance\" estimates the probability of getting all the targets with this action.",
+      "result": "The item on the left changes and a message about the result appears below. \"Undo\" and \"Repeat\" bring steps back.",
+      "warning": "If there is not enough game data for an operation, the program cannot calculate the probability reliably and says so."
+    },
+    {
+      "id": "Craft.Item",
+      "section": "tool:craft",
+      "title": "Current item",
+      "what": "The properties of the item: prefixes and suffixes. Prefix and suffix are two groups of extra properties of an item; a rare item can usually have up to three of each.",
+      "do": "Select a property and press \"Delete the selected modifier\" to remove it by hand."
+    },
+    {
+      "id": "Craft.Session",
+      "section": "tool:craft",
+      "title": "Session",
+      "what": "The history of your actions in the workshop. \"Save\" remembers the current item and targets, \"Restore\" brings back what was saved."
+    },
+    {
+      "id": "Craft.Pool",
+      "section": "tool:craft",
+      "title": "Modifiers & Targets",
+      "what": "The list of properties that can appear on the selected item. Tier is the level of a particular modifier: the higher the tier, the stronger the values and the higher the item level needed.",
+      "do": "Find a property with the search by name, tag or tier and press \"Add Target\" if you want to get it. \"Set Virtual Modifier\" adds the property to the item by hand so you can try it on.",
+      "example": "Search: \"Life\" — the life properties.",
+      "mistakes": "There can be at most one target per property group and at most three per side (prefixes or suffixes)."
+    },
+    {
+      "id": "Craft.Route",
+      "section": "tool:craft",
+      "title": "Crafting Route & Budget Risk",
+      "what": "The route is a sequence of crafting actions: \"Alchemy\", \"Nominal Chaos Orb\" or \"Step-by-step improvement\". Under the choice the order of the steps and the price keys are shown.",
+      "do": "Enter the prices of the actions in divine orbs in the format key=price separated by semicolons. The fields may be left empty — then the cost is not calculated, only the probability.",
+      "example": "Under the route it says \"Prices: base=; …\". Copy these keys and add the prices, for example base=1 — the base costs 1 divine orb."
+    },
+    {
+      "id": "Craft.Trials",
+      "section": "tool:craft",
+      "title": "Attempts",
+      "what": "How many times the program repeats the route virtually (the Monte Carlo method). More attempts mean a more exact estimate but a longer calculation.",
+      "example": "2000"
+    },
+    {
+      "id": "Craft.Seed",
+      "section": "tool:craft",
+      "title": "Seed",
+      "what": "The starting number of the random generator. With the same seed the calculation repeats with the same result — handy for comparing routes fairly."
+    },
+    {
+      "id": "Craft.Budget",
+      "section": "tool:craft",
+      "title": "Crafting budget",
+      "what": "How many divine orbs you are ready to spend. With a budget the calculation shows the probability of reaching the target without exceeding it.",
+      "example": "30"
+    },
+    {
+      "id": "Craft.Result",
+      "section": "tool:craft",
+      "title": "Calculation result",
+      "what": "The simulation summary: the share of successful attempts with a 95% confidence interval (CI is the range in which the true probability very likely lies), the average cost and the percentiles P50, P90 and P99.",
+      "do": "Compare not only the average cost but also P90 and the probability of staying within the budget.",
+      "example": "An average estimate of 20 divine orbs does not mean the item will surely cost 20 orbs: sometimes it takes less, sometimes more.",
+      "tutorial": "craft.cost"
+    },
+    {
+      "id": "Craft.ComparePob",
+      "section": "tool:craft",
+      "title": "Test on Current Build",
+      "what": "Calculates in PoB2 how a metric of the build changes if the created item is put into the selected slot. The build itself does not change.",
+      "do": "Choose a slot and a metric and press \"Compare\". \"Pick a base and a modifier\" suggests what is more worthwhile to craft for this slot.",
+      "result": "\"Copy for PoB2\" copies the item text, \"To the library\" saves it, \"To the optimizer\" passes it as a candidate with an unknown price."
+    },
+    {
+      "id": "Craft.CraftOrBuy",
+      "section": "tool:craft",
+      "title": "Craft vs Buy",
+      "what": "Compares the created item by the selected metric with the offers of the same base that are already in Smart Trade (with a price and a link).",
+      "do": "First find offers in Smart Trade and calculate the crafting route. Then press \"Craft vs Buy\".",
+      "warning": "Do not call crafting worthwhile only because its average cost is lower than the buying price: crafting can fail or need more currency."
+    }
+  ],
+  "tutorials": [
+    {
+      "id": "craft.welcome",
+      "kind": "Welcome",
+      "title": "Crafting",
+      "target": "tool:craft",
+      "group": "Crafting",
+      "next": "craft.simulator",
+      "steps": [
+        {
+          "title": "Welcome to the \"Crafting\" section",
+          "text": "Here you can create items, try different orbs and find out how much a new item would improve your character. Real game currency is not spent.",
+          "tip": "To begin, choose an item class and a base and press \"New Item\".",
+          "icon": "IconCraft"
+        },
+        {
+          "title": "Basic concepts",
+          "text": "• Prefix and suffix are two groups of extra item properties.\n• Tier is the level of a property: the higher, the stronger.\n• Item Level is the item's level; it decides which properties can appear.",
+          "icon": "IconCraft"
+        },
+        {
+          "title": "What else the workshop can do",
+          "text": "Set targets and calculate how much it costs on average to get them and how likely you are to stay within the budget. Try an item on a build through PoB2 and compare crafting with buying.",
+          "icon": "IconCalcs"
+        },
+        {
+          "title": "Important",
+          "text": "The probabilities are calculated by the static model of the archive snapshot of the game data. If the rules for a base are not enough, ExileDock says so — in that case the calculation cannot be trusted.",
+          "icon": "IconWarning"
+        }
+      ]
+    },
+    {
+      "id": "craft.simulator",
+      "kind": "Tour",
+      "title": "How to create items in the simulator",
+      "target": "tool:craft",
+      "group": "Crafting",
+      "requires": "craft.ready",
+      "requiresText": "The crafting data is still loading or unavailable. Wait a couple of seconds; if the section header says that the snapshot is missing or damaged, the simulator does not work.",
+      "steps": [
+        {
+          "type": "Select",
+          "anchor": "Craft.Class",
+          "title": "Choose the item class",
+          "text": "For example, \"Ring\"."
+        },
+        {
+          "type": "Select",
+          "anchor": "Craft.Base",
+          "title": "Choose the base",
+          "text": "The specific type of item. The item's own properties and the minimum level depend on it."
+        },
+        {
+          "type": "Input",
+          "anchor": "Craft.ItemLevel",
+          "title": "Enter the Item Level",
+          "text": "The item's level, not the character's.",
+          "example": "82"
+        },
+        {
+          "type": "Click",
+          "anchor": "Craft.New",
+          "title": "Create the item",
+          "text": "Press \"New Item\".",
+          "result": "A normal (white) item of the chosen base appears."
+        },
+        {
+          "type": "Select",
+          "anchor": "Craft.Currency",
+          "title": "Choose a currency",
+          "text": "Choose an orb. Under the list it says what it does.",
+          "example": "Orb of Transmutation turns a normal item into a magic one."
+        },
+        {
+          "type": "Click",
+          "anchor": "Craft.Apply",
+          "title": "Apply it virtually",
+          "text": "Press \"Apply\". Real currency is not spent.",
+          "result": "The item changes and a message about the result appears below."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Craft.Undo",
+          "title": "Undo if you do not like it",
+          "text": "\"Undo\" returns the item one step back, \"Repeat\" applies the undone action again. The history is visible in the \"Session\" block."
+        },
+        {
+          "type": "Completion",
+          "anchor": "Craft.ComparePob",
+          "title": "Compare with the equipment",
+          "text": "Choose a slot and a metric and press \"Compare\" — you will see how the item changes the character. Save a good result with the \"To the library\" button."
+        }
+      ]
+    },
+    {
+      "id": "craft.planner",
+      "kind": "Tour",
+      "title": "How to make a plan for creating the item you need",
+      "target": "tool:craft",
+      "group": "Crafting",
+      "requires": "craft.ready",
+      "requiresText": "First wait for the crafting data to load and create an item of the needed base with the \"New Item\" button.",
+      "steps": [
+        {
+          "type": "Input",
+          "anchor": "Craft.TargetSearch",
+          "title": "Find the properties you need",
+          "text": "Enter the name, the tag or the tier of a property.",
+          "example": "Life"
+        },
+        {
+          "type": "Click",
+          "anchor": "Craft.AddTarget",
+          "title": "Add a target",
+          "text": "Select a property in the list and press \"Add Target\". Add the properties the item is not good without.",
+          "result": "The target appears in the list below. At most one target per property group and three per side."
+        },
+        {
+          "type": "Select",
+          "anchor": "Craft.Route",
+          "title": "Choose a route",
+          "text": "\"Alchemy\", \"Nominal Chaos Orb\" or \"Step-by-step improvement\". Under the choice the steps of the route and the price keys are shown."
+        },
+        {
+          "type": "Input",
+          "anchor": "Craft.Budget",
+          "title": "Set a budget",
+          "text": "How many divine orbs you are ready to spend. It can be left empty.",
+          "example": "30"
+        },
+        {
+          "type": "Click",
+          "anchor": "Craft.CompareRoutes",
+          "title": "Compare routes",
+          "text": "\"Compare Routes\" calculates all the routes with the same settings.",
+          "result": "The probability and the cost for each route appear below."
+        },
+        {
+          "type": "Completion",
+          "anchor": "Craft.Suggest",
+          "title": "A hint about the base",
+          "text": "\"Pick a base and a modifier\" suggests what is more worthwhile to craft for the selected slot and metric. A suitable strategy may not exist for every combination of properties — the program does not promise one."
+        }
+      ]
+    },
+    {
+      "id": "craft.cost",
+      "kind": "Tour",
+      "title": "How to understand the cost and the probability of crafting",
+      "target": "tool:craft",
+      "group": "Crafting",
+      "steps": [
+        {
+          "type": "Info",
+          "title": "Monte Carlo",
+          "text": "The program virtually repeats the same crafting strategy many times to estimate the possible results and expenses. The number of repeats is set by the \"Attempts\" field.",
+          "example": "2000 attempts — 2000 virtual repeats of the route."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Craft.Costs",
+          "title": "Prices of the actions",
+          "text": "Enter the prices in divine orbs: key=price separated by semicolons. Without prices only the probability is calculated.",
+          "example": "Under the route it says \"Prices: base=; …\". Copy these keys and add the prices, for example base=1 — the base costs 1 divine orb."
+        },
+        {
+          "type": "Click",
+          "anchor": "Craft.Run",
+          "title": "Calculate",
+          "text": "Press \"Calculate\". \"Stop\" interrupts the calculation."
+        },
+        {
+          "type": "Result",
+          "anchor": "Craft.Result",
+          "title": "Average and median cost",
+          "text": "An average estimate of 20 divine orbs does not mean the item is guaranteed for 20 orbs. P50 is the median: about half of the results fit within this amount. P90 — about 90% of the results fit within this amount; it is not a guarantee of success."
+        },
+        {
+          "type": "Result",
+          "anchor": "Craft.Result",
+          "title": "Probability and margin of error",
+          "text": "\"Within the budget: 80%\" means that in the chosen model about 80 out of 100 similar crafting sessions fit this budget. \"95% CI\" is the range in which the true share of success very likely lies: the more attempts, the narrower it is.",
+          "example": "If it says \"at least\", some attempts did not reach success within 256 steps and an exact estimate cannot be given."
+        },
+        {
+          "type": "Completion",
+          "anchor": "Craft.Result",
+          "title": "Why reality may differ",
+          "text": "The model uses static weights from the archive snapshot of the game data, and the prices come from the numbers you entered. Real expenses may differ. Compare strategies with the same seed and number of attempts."
+        }
+      ]
+    },
+    {
+      "id": "craft.vs-buy",
+      "kind": "Tour",
+      "title": "What is better: buy an item or make it yourself",
+      "target": "tool:craft",
+      "group": "Crafting",
+      "steps": [
+        {
+          "type": "Info",
+          "target": "build:smart-trade",
+          "anchor": "Trade.Results",
+          "title": "Find offers",
+          "text": "First find and calculate offers of the same base with a price and a link to the listing in Smart Trade."
+        },
+        {
+          "type": "Highlight",
+          "target": "tool:craft",
+          "anchor": "Craft.Run",
+          "title": "Calculate the crafting",
+          "text": "In the workshop create an item of the same base, set the targets and the prices and press \"Calculate\"."
+        },
+        {
+          "type": "Click",
+          "anchor": "Craft.CraftOrBuy",
+          "title": "Compare",
+          "text": "Choose a slot and a metric and press \"Craft vs Buy\".",
+          "result": "A comparison of the ready-made offers with crafting by price and metric appears below."
+        },
+        {
+          "type": "Completion",
+          "anchor": "Craft.Comparison",
+          "title": "How to decide",
+          "text": "A ready-made item costs 30 divine orbs and the average cost of crafting is 20. But crafting can fail or need more currency. So compare not only the average cost but also the probability of staying within your budget."
+        }
+      ]
+    }
+  ]
+}

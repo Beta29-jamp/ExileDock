@@ -1,0 +1,625 @@
+{
+  "section": "page:price",
+  "version": 1,
+  "topics": [
+    {
+      "id": "Section.page:price",
+      "section": "page:price",
+      "title": "Price Check",
+      "what": "An estimate of an item's price from its modifiers. Each property of the item is matched with a filter of the official trade site, and similar items are searched for, not just the same base. For a currency the poe.ninja rate is shown.",
+      "do": "In the game hover over an item and press Ctrl+D — the properties open in a window over the game, and this page shows the same check. Without the game, copy an item (Ctrl+C; Ctrl+Alt+C — with tiers and ranges) and press \"From clipboard\". Both the Russian and the English client are supported.",
+      "result": "On the left are the item's properties and the search filters, on the right the estimate: quick sale, market price, patient sale, reliability and comparable listings.",
+      "warning": "The estimate is built from listed items, not from actual sales. ExileDock does not buy, does not message sellers and does not log in to an account."
+    },
+    {
+      "id": "Price.Estimate",
+      "section": "page:price",
+      "title": "Estimated Value",
+      "what": "Three guides from the listings found, in divine orbs (small amounts in exalted orbs). \"Quick Sale\" is the lower quartile: cheaper than three quarters of the similar offers. \"Market Price\" is the median, taking the similarity and the freshness of the listings into account. \"Patient Sale\" is the upper quartile.",
+      "do": "Choose a guide for your own price. Prices in different currencies are converted at the poe.ninja rate.",
+      "warning": "These are the prices of listed items, not of deals: the real selling price may be lower. The site limits the request rate — with frequent checks ExileDock waits."
+    },
+    {
+      "id": "Price.Listings",
+      "section": "page:price",
+      "title": "Comparable Listings",
+      "what": "The listings the estimate is built from: the price, the conversion to divine orbs, the similarity to your item (0–100%) and the age of the listing. Grey rows are not counted: a repeat of one seller, a price outlier or no currency rate.",
+      "do": "Clear the tick to exclude a listing from the estimate — the recalculation happens at once, without a new request. \"whisper\" copies the message to the seller — you send it yourself, in the game.",
+      "result": "Hover over a row to see the modifiers of the item that was found."
+    },
+    {
+      "id": "Section.page:market",
+      "section": "page:market",
+      "title": "Market & Currency",
+      "what": "A search for offers by an item's base type, and the currency rates.",
+      "do": "Choose a base type, a league and a maximum price and press \"Search\". On the right are the currency rates by category.",
+      "tutorial": "market.tour"
+    },
+    {
+      "id": "Market.Type",
+      "section": "page:market",
+      "title": "Base type",
+      "what": "The base of an item is its type without random properties, for example a particular kind of ring or helmet.",
+      "do": "Click the field and choose a type from the list."
+    },
+    {
+      "id": "Market.Max",
+      "section": "page:market",
+      "title": "Maximum price",
+      "what": "The upper limit of the price in divine orbs (Divine Orb). An empty field means no limit.",
+      "example": "5"
+    },
+    {
+      "id": "Market.Rates",
+      "section": "page:market",
+      "title": "Currency rates",
+      "what": "How much each currency costs relative to the others. The ↻ button refreshes the rates.",
+      "do": "Choose a category of currencies on the left, the rates appear on the right."
+    },
+    {
+      "id": "Section.page:whispers",
+      "section": "page:whispers",
+      "title": "Buyers' messages",
+      "what": "The incoming trade messages from the game. ExileDock reads only the message lines of the game log file Client.txt.",
+      "do": "Enter the path to Client.txt (usually …\\Path of Exile 2\\logs\\Client.txt) and turn on \"Listen to Client.txt\".",
+      "warning": "The application does not read the game's memory and does not control the character. The \"Invite\", \"Thanks\" and \"Open the trade\" buttons act only when you press them yourself: a public build copies the command for you to send.",
+      "tutorial": "whispers.tour"
+    },
+    {
+      "id": "Whispers.Inbox",
+      "section": "page:whispers",
+      "title": "Incoming",
+      "what": "Messages in which other players want to buy your items. They appear automatically while \"Listen to Client.txt\" is on.",
+      "do": "\"Invite\" prepares the party invitation command, \"Copy\" copies the message. A public build copies the command and you send it; an internal build types it into the game."
+    },
+    {
+      "id": "Whispers.LastBuyer",
+      "section": "page:whispers",
+      "title": "Last buyer",
+      "what": "Quick actions for the player who wrote last.",
+      "do": "\"Invite\" — /invite, \"Thanks\" — a short message, \"Open the trade\" — /tradewith. Each button acts only when you press it: a public build copies the command for you to send, an internal build types one command into the game chat.",
+      "warning": "If the game is not running, the command is not sent — ExileDock tells you so."
+    },
+    {
+      "id": "Whispers.LogFile",
+      "section": "page:whispers",
+      "title": "The Client.txt file",
+      "what": "The game log in which the game records chat messages.",
+      "do": "Press \"Choose a file\" and point to Client.txt. In \"Settings → General\" there is an \"Auto\" button that tries to find it by itself.",
+      "example": "C:\\Program Files (x86)\\Grinding Gear Games\\Path of Exile 2\\logs\\Client.txt"
+    },
+    {
+      "id": "Section.tool:economy",
+      "section": "tool:economy",
+      "title": "Economy",
+      "what": "The rates of the main currencies and an overview of the market by category for the selected league.",
+      "do": "Choose a league and press \"Refresh\".",
+      "tutorial": "economy.tour"
+    },
+    {
+      "id": "Economy.Rates",
+      "section": "tool:economy",
+      "title": "Rates",
+      "what": "The price of the divine orb (Divine Orb) and its ratio to chaos (Chaos) and exalted (Exalted) orbs by the latest data."
+    },
+    {
+      "id": "Economy.Top",
+      "section": "tool:economy",
+      "title": "Top currencies",
+      "what": "The most expensive currencies of the league by the latest data."
+    },
+    {
+      "id": "Economy.Categories",
+      "section": "tool:economy",
+      "title": "Market categories",
+      "what": "A summary by category: how many entries and which of them are the most valuable."
+    },
+    {
+      "id": "Section.tool:farm",
+      "section": "tool:farm",
+      "title": "Farming",
+      "what": "Helps you compare the game mechanics by the value of their rewards and estimate the income of different strategies.",
+      "do": "Choose a league and press \"Load Prices\". Then choose a mechanic to see its most expensive rewards.",
+      "tutorial": "farm.tour"
+    },
+    {
+      "id": "Farm.Mechanics",
+      "section": "tool:farm",
+      "title": "Mechanics ranking",
+      "what": "The mechanics sorted by the sum of the prices of the five most expensive rewards (\"sum of the top 5\").",
+      "warning": "This is not income per hour: the chance of getting an expensive reward and the time it takes are not counted here."
+    },
+    {
+      "id": "Farm.Rewards",
+      "section": "tool:farm",
+      "title": "Top rewards",
+      "what": "The most expensive rewards of the selected mechanic at current prices."
+    },
+    {
+      "id": "Farm.Strategies",
+      "section": "tool:farm",
+      "title": "Strategies",
+      "what": "Farming scenarios with time, expenses and loot in divine orbs.",
+      "do": "Change the minutes, expenses and loot to match your experience and press \"Recalculate\".",
+      "warning": "The result depends on the numbers you enter. It is an estimate, not a promise of income."
+    },
+    {
+      "id": "Price.Mods",
+      "section": "page:price",
+      "title": "Properties & Filters",
+      "what": "All the item's properties: modifiers, total (pseudo) values, weapon damage, defence, open slots for modifiers. The ones with a tick go into the search. The values are shown as the item gives them: with the catalyst quality counted.",
+      "do": "Set or clear a tick, change \"Min\" and \"Max\", choose a filter group. The search updates by itself a second after a change.",
+      "result": "\"Tier\" is the level of a modifier by the Smart Craft base (T1 is the best) or from the advanced description; \"Roll\" is how close the base value is to the maximum of its range; \"Weight\" is the importance of the modifier for this category of items.",
+      "warning": "A row with ⚠ is a property for which the site has no filter. A total marked \"information only\" does not take part in the search: the site has no such filter.",
+      "example": "30% fire damage with fire quality +20% → the item gives 36%, and the quick mode searches for \"fire damage no less than 36\"."
+    },
+    {
+      "id": "Price.Profiles",
+      "section": "page:price",
+      "title": "Evaluation modes",
+      "what": "Ready-made sets of filters. \"Quick Price\" — up to 4 of the most important properties with your item's values (the default). \"Broad −10%\" — the same properties with the bounds loosened by 10%. \"Exact Match\" — all the recognised properties, no worse than yours, with the item level. \"Crafting Base\" — type, item level, fractured modifiers and open slots: the price of a base for crafting. \"Custom\" — the filters you chose by hand.",
+      "do": "Switch the mode — the table and the search update. \"Quick Price\" and \"Broad\" keep your choice of properties.",
+      "result": "In the quick mode resistances are searched as a sum: a ring with 40% fire and 30% cold also finds rings with 35% fire and 35% lightning."
+    },
+    {
+      "id": "Price.Range",
+      "section": "page:price",
+      "title": "Tolerance and item level",
+      "what": "The tolerance sets how much lower the values of the items found may be than yours: \"Not below mine\" — no less than your value, 90% — no less than 90% of it. \"Min only\", \"Max only\", \"± around\" and \"Exactly\" change the bounds. The tolerance does not change the numbers you entered yourself.",
+      "do": "Choose a tolerance and an item level policy (ignore, not below, exact, ±2). \"Mods: N\" is how many properties the quick mode selects.",
+      "warning": "The stricter the filters, the fewer comparables and the lower the reliability of the estimate."
+    },
+    {
+      "id": "Price.Reliability",
+      "section": "page:price",
+      "title": "Reliability of the estimate",
+      "what": "How far the estimate can be trusted: high, medium or low. It takes into account the number of comparables, the spread of prices, the similarity of the items found to yours, the freshness of the listings, the outliers excluded and the currency rate.",
+      "result": "The reasons are listed under the estimate. Low reliability is a reason to open the search on the site with the TRADE button and look at the listings yourself."
+    },
+    {
+      "id": "Price.OpenTrade",
+      "section": "page:price",
+      "title": "Open on the site",
+      "what": "TRADE ↗ opens the official trade site in the browser with the same filters as in the table.",
+      "do": "\"Copy filters\" puts the list of filters and the body of the query on the clipboard — for a manual search."
+    },
+    {
+      "id": "Price.Suggestions",
+      "section": "page:price",
+      "title": "Refinement options",
+      "what": "If there are too few or too many comparables, ExileDock suggests changing the search: widening the tolerance, removing the least important filter, searching a part of the modifiers (the \"Score\" group) or adding the next modifier.",
+      "do": "Click an option — the search changes only after you click. ExileDock does not remove filters by itself."
+    },
+    {
+      "id": "Price.Manual",
+      "section": "page:price",
+      "title": "Manual price entry",
+      "what": "An estimate from the prices you found yourself — for example, when the API search is unavailable.",
+      "do": "Paste one price per line and press \"Evaluate\".",
+      "example": "5 divine, 350 exalted, 12 chaos — each price on a new line"
+    },
+    {
+      "id": "Price.Diagnostics",
+      "section": "page:price",
+      "title": "Diagnostics",
+      "what": "The technical details of the check: the parsed item, all the filters with the site's identifiers, the body of the query, the cache key, the price statistics and the log.",
+      "do": "\"Copy\" or \"Export…\" — to attach to a bug report. \"Impact analysis\" repeats the search without each filter in turn and shows how the price changes.",
+      "warning": "The impact analysis makes several requests to the site and takes time because of the request rate limit."
+    },
+    {
+      "id": "Price.Listing",
+      "section": "page:price",
+      "title": "Trade type, age and currency",
+      "what": "Which listings are searched. \"Instant Buyout\" — listings that can be bought at once from a trader; \"Instant Buyout and In Person\" — also in-person trade; \"In Person, seller online\" — only in-person trade. The currency limits the search to listings priced in it.",
+      "do": "Usually keep instant buyout and any time: most evaluation programs search that way too.",
+      "warning": "The \"In Person\" mode does not show instant buyout listings: it often finds \"nothing\"."
+    },
+    {
+      "id": "Overlay.Mods",
+      "section": "page:price",
+      "title": "Choice of properties",
+      "what": "Click a row to include this property when searching for similar items.",
+      "result": "The selected row is highlighted. Hover over it: it shows the tier, the range, the value with quality and the site's filter."
+    },
+    {
+      "id": "Overlay.Min",
+      "section": "page:price",
+      "title": "Min",
+      "what": "The minimum allowed value. Leave the field empty if you do not want to set a lower bound.",
+      "example": "Enter 36 to search for items with fire damage increased by at least 36%.",
+      "do": "Enter in the field starts the search at once."
+    },
+    {
+      "id": "Overlay.Max",
+      "section": "page:price",
+      "title": "Max",
+      "what": "The maximum allowed value. Leave the field empty if you do not want to set an upper bound."
+    },
+    {
+      "id": "Overlay.Profiles",
+      "section": "page:price",
+      "title": "Search mode",
+      "what": "\"Quick Price\" searches by the selected properties from the item's values. \"Broad\" loosens the numeric limits a little (by 10%) to find more similar items. \"Exact Match\" — all the properties, \"Crafting Base\" — the base for crafting, \"Custom\" — only your choice."
+    },
+    {
+      "id": "Overlay.Quality",
+      "section": "page:price",
+      "title": "Quality",
+      "what": "Enter the desired quality of the similar items. This changes the search conditions but does not change the quality of your item.",
+      "result": "Catalysts can strengthen certain properties: the final values (rounded down) are shown for your item.",
+      "warning": "The trade site does not filter the type of the catalyst quality — only the percentage."
+    },
+    {
+      "id": "Overlay.Listing",
+      "section": "page:price",
+      "title": "Trade filters",
+      "what": "Instant Buyout — a search for items available through the supported instant buyout mode. Next to it are the currency of the listing's price and the age of the listing.",
+      "do": "\"Additional conditions\": desecration, rarity, base type, item level, quality and price. \"Show in\" changes only the display, not the search."
+    },
+    {
+      "id": "Overlay.Search",
+      "section": "page:price",
+      "title": "Search for similar items",
+      "what": "Sends the selected properties to the official trade site and shows the listings right in this window. After changing the filters press the button again."
+    },
+    {
+      "id": "Overlay.Estimate",
+      "section": "page:price",
+      "title": "Estimated Value",
+      "what": "The approximate value of the item based on the similar listings found. It is not a guarantee of a sale at the stated price."
+    },
+    {
+      "id": "Overlay.Reliability",
+      "section": "page:price",
+      "title": "Reliability",
+      "what": "If few similar items are found or their properties differ a lot, the estimate of the value is less reliable."
+    },
+    {
+      "id": "Overlay.Listings",
+      "section": "page:price",
+      "title": "Listings",
+      "what": "The listings found: the price in the seller's currency, item level, quality, similarity and when it was listed. Hover over a row to see the item itself.",
+      "do": "A tick excludes a listing from the estimate, ✉ copies the message to the seller — you send it yourself. The headers sort the table."
+    },
+    {
+      "id": "Overlay.Trade",
+      "section": "page:price",
+      "title": "Open on the site",
+      "what": "Opens the official search with the same filters in the browser."
+    },
+    {
+      "id": "Overlay.ItemFilters",
+      "section": "page:price",
+      "title": "Conditions of the item",
+      "what": "The rarity, item level, required level and quality of the similar items. Next to the name is the value of your item, and the tick and the Min and Max fields are the search conditions.",
+      "do": "Turn on the condition you need with the tick or enter a number. The values of the item itself do not change."
+    },
+    {
+      "id": "Overlay.Rarity",
+      "section": "page:price",
+      "title": "Rarity",
+      "what": "Choose the rarity of the items you want to find. If you choose \"Any\", the program does not limit the search by rarity.",
+      "warning": "Unique items are searched by name. Normal and magic items have few properties: together with a few selected properties they may not be found."
+    },
+    {
+      "id": "Overlay.ItemLevel",
+      "section": "page:price",
+      "title": "Item level",
+      "what": "Enter the minimum or the maximum level of the item.",
+      "example": "Min 80 means a search for items of level 80 and higher. Min 80 and Max 80 — exactly 80."
+    },
+    {
+      "id": "Overlay.RequiredLevel",
+      "section": "page:price",
+      "title": "Required level",
+      "what": "This is the character level needed to use the item.",
+      "example": "Max 60 finds items that require a level no higher than 60.",
+      "warning": "Do not confuse it with the item level: they are different characteristics."
+    }
+  ],
+  "tutorials": [
+    {
+      "id": "price.welcome",
+      "kind": "Welcome",
+      "title": "Price Check",
+      "target": "page:price",
+      "group": "Trade",
+      "next": "price.tour",
+      "steps": [
+        {
+          "title": "How much an item costs",
+          "text": "Price Check searches the official trade site for items with similar modifiers and estimates the price from their listings. For a currency — the poe.ninja rate.",
+          "icon": "IconTrade"
+        },
+        {
+          "title": "How to check",
+          "text": "In the game hover over an item and press Ctrl+D — everything you need opens in a window over the game: the choice of properties, the bounds, the search and the listings.",
+          "tip": "Without the game: copy the item and press \"From clipboard\".",
+          "icon": "IconInfo"
+        },
+        {
+          "title": "How to read the result",
+          "text": "Quick sale, market price and patient sale are guides from the listings, not from deals. Next to them is the reliability of the estimate and its reasons.",
+          "icon": "IconCalcs"
+        }
+      ]
+    },
+    {
+      "id": "price.tour",
+      "kind": "Tour",
+      "title": "How to find out an item's price",
+      "target": "page:price",
+      "group": "Trade",
+      "steps": [
+        {
+          "type": "Info",
+          "title": "Copy the item",
+          "text": "In the game hover over an item and press Ctrl+C (Ctrl+Alt+C — with tiers and ranges). Or press Ctrl+D at once."
+        },
+        {
+          "type": "Click",
+          "anchor": "Price.FromClipboard",
+          "title": "Check from the clipboard",
+          "text": "Press \"From clipboard\" to check the copied item.",
+          "result": "The item's properties, the search filters and the estimate appear."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Price.Profiles",
+          "title": "Choose a mode",
+          "text": "\"Quick Price\" suits most items. \"Exact Match\" — all the properties, \"Crafting Base\" — the price of a base for crafting."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Price.Mods",
+          "title": "Check the filters",
+          "text": "The marked properties take part in the search. Clear the extra ones or adjust \"Min\" and \"Max\" — the search updates by itself."
+        },
+        {
+          "type": "Result",
+          "anchor": "Price.Estimate",
+          "title": "The price range",
+          "text": "Quick sale, market price and patient sale. These are the prices of listings, not of deals.",
+          "when": "price.hasItem",
+          "otherwise": "The estimate appears after the item is checked."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Price.Reliability",
+          "title": "Reliability",
+          "text": "How many comparables were found, how similar they are and how spread out the prices are. With low reliability look at the listings yourself."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Price.Listings",
+          "title": "Comparable Listings",
+          "text": "A tick excludes a listing from the estimate. \"whisper\" copies the message to the seller — you send it yourself."
+        },
+        {
+          "type": "Completion",
+          "anchor": "Price.OpenTrade",
+          "title": "Open on the site",
+          "text": "TRADE ↗ opens this search on the official site — with the same filters."
+        }
+      ]
+    },
+    {
+      "id": "market.welcome",
+      "kind": "Welcome",
+      "title": "Market & Currency",
+      "target": "page:market",
+      "group": "Trade",
+      "next": "market.tour",
+      "steps": [
+        {
+          "title": "What is this section",
+          "text": "Here you can look at the offers by an item's base type and at the currency rates of the selected league.",
+          "icon": "IconTrade"
+        },
+        {
+          "title": "How to start",
+          "text": "Choose a base type and a league, optionally enter a maximum price and press \"Search\".",
+          "icon": "IconInfo"
+        }
+      ]
+    },
+    {
+      "id": "market.tour",
+      "kind": "Tour",
+      "title": "How to find offers on the market",
+      "target": "page:market",
+      "group": "Trade",
+      "steps": [
+        {
+          "type": "Select",
+          "anchor": "Market.Type",
+          "title": "Base type",
+          "text": "Choose the type of item you are looking for."
+        },
+        {
+          "type": "Input",
+          "anchor": "Market.Max",
+          "title": "Maximum price",
+          "text": "Enter the price limit in divine orbs or leave the field empty.",
+          "example": "5"
+        },
+        {
+          "type": "Click",
+          "anchor": "Market.Find",
+          "title": "Search",
+          "text": "Press \"Search\".",
+          "result": "The offers with prices appear below."
+        },
+        {
+          "type": "Completion",
+          "anchor": "Market.Rates",
+          "title": "Currency rates",
+          "text": "On the right choose a category of currencies to see the rates. The ↻ button refreshes them."
+        }
+      ]
+    },
+    {
+      "id": "whispers.welcome",
+      "kind": "Welcome",
+      "title": "Messages",
+      "target": "page:whispers",
+      "group": "Trade",
+      "next": "whispers.tour",
+      "steps": [
+        {
+          "title": "Incoming purchases",
+          "text": "When someone wants to buy your item, the game sends a trade message. ExileDock shows such messages here.",
+          "icon": "IconTrade"
+        },
+        {
+          "title": "What to prepare",
+          "text": "The path to the game log file Client.txt is needed. It is usually in the game folder: …\\Path of Exile 2\\logs\\Client.txt.",
+          "tip": "ExileDock reads only the message lines and does not touch the game.",
+          "icon": "IconSettings"
+        },
+        {
+          "title": "Important",
+          "text": "The \"Invite\", \"Thanks\" and \"Open the trade\" buttons act only when you press them: a public build copies the command for you to send. Nothing happens automatically.",
+          "icon": "IconWarning"
+        }
+      ]
+    },
+    {
+      "id": "whispers.tour",
+      "kind": "Tour",
+      "title": "How to follow the buyers",
+      "target": "page:whispers",
+      "group": "Trade",
+      "steps": [
+        {
+          "type": "Highlight",
+          "anchor": "Whispers.LogFile",
+          "title": "Point to Client.txt",
+          "text": "Press \"Choose a file\" and find Client.txt in the game's logs folder.",
+          "when": "log.found",
+          "otherwise": "The file has not been found yet. Press \"Choose a file\" and point to Client.txt in the game's logs folder."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Whispers.Watch",
+          "title": "Turn on listening",
+          "text": "Turn on \"Listen to Client.txt\". New trade messages appear in the list by themselves."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Whispers.List",
+          "title": "Incoming",
+          "text": "Each row is a buyer's message. \"Invite\" prepares the invitation command, \"Copy\" copies the message."
+        },
+        {
+          "type": "Completion",
+          "anchor": "Whispers.LastBuyer",
+          "title": "Last buyer",
+          "text": "Quick buttons for the last message: invite, say thanks or open a trade. A public build copies the command and you send it."
+        }
+      ]
+    },
+    {
+      "id": "economy.welcome",
+      "kind": "Welcome",
+      "title": "Economy",
+      "target": "tool:economy",
+      "group": "Trade",
+      "next": "economy.tour",
+      "steps": [
+        {
+          "title": "Rates and market",
+          "text": "Here you can see how much the main currencies cost and which market categories are the most valuable in the selected league.",
+          "icon": "IconTrade"
+        },
+        {
+          "title": "How to start",
+          "text": "Choose a league and press \"Refresh\".",
+          "tip": "The divine orb (Divine Orb) is the main \"big\" currency; ExileDock counts budgets in it.",
+          "icon": "IconInfo"
+        }
+      ]
+    },
+    {
+      "id": "economy.tour",
+      "kind": "Tour",
+      "title": "How to look at the currency rates",
+      "target": "tool:economy",
+      "group": "Trade",
+      "steps": [
+        {
+          "type": "Select",
+          "anchor": "Economy.League",
+          "title": "League",
+          "text": "Choose the league whose rates you want to see."
+        },
+        {
+          "type": "Click",
+          "anchor": "Economy.Refresh",
+          "title": "Refresh",
+          "text": "Press \"Refresh\" to load fresh rates."
+        },
+        {
+          "type": "Result",
+          "anchor": "Economy.Rates",
+          "title": "Rates",
+          "text": "The cards show the price of the divine orb and its ratio to chaos and exalted orbs. Under each number is an explanation of the source."
+        },
+        {
+          "type": "Completion",
+          "anchor": "Economy.Top",
+          "title": "Top currencies",
+          "text": "Below are the most expensive currencies and the summary by market category."
+        }
+      ]
+    },
+    {
+      "id": "farm.welcome",
+      "kind": "Welcome",
+      "title": "Farming",
+      "target": "tool:farm",
+      "group": "Trade",
+      "next": "farm.tour",
+      "steps": [
+        {
+          "title": "What is worth farming",
+          "text": "The section compares the game mechanics by the value of their best rewards and helps estimate the income of different strategies.",
+          "icon": "IconTrade"
+        },
+        {
+          "title": "How to read it",
+          "text": "The ranking is the sum of the prices of the five most expensive rewards of a mechanic. It does not take into account how often these rewards drop, so it is a guide, not income per hour.",
+          "icon": "IconWarning"
+        }
+      ]
+    },
+    {
+      "id": "farm.tour",
+      "kind": "Tour",
+      "title": "How to compare farming strategies",
+      "target": "tool:farm",
+      "group": "Trade",
+      "steps": [
+        {
+          "type": "Click",
+          "anchor": "Farm.Load",
+          "title": "Load the prices",
+          "text": "Choose a league and press \"Load Prices\"."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Farm.Mechanics",
+          "title": "Mechanics ranking",
+          "text": "Click a mechanic to see its most expensive rewards on the right."
+        },
+        {
+          "type": "Completion",
+          "anchor": "Farm.Strategies",
+          "title": "Your own scenario",
+          "text": "Change the time, expenses and loot to match your experience and press \"Recalculate\". All the sums are in divine orbs.",
+          "example": "6 minutes, expenses 0.5, loot 1.2."
+        }
+      ]
+    }
+  ]
+}

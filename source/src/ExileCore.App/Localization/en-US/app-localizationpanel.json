@@ -1,0 +1,19 @@
+{
+ "В этой папке нет данных игры (Bundles2\\_.index.bin).": "This folder has no game data (Bundles2\\_.index.bin).",
+ "Вернуть предыдущий пакет": "Restore previous pack",
+ "Игра обновилась ({0}), пакет собран для другой версии ({1}) — обнови его.": "The game has been updated ({0}), but the pack was built for another version ({1}) — update it.",
+ "Игра: {0}\nИнструменты: {1}": "Game: {0}\nTools: {1}",
+ "Новый пакет установлен — перезапусти ExileDock, чтобы увидеть его.": "A new pack has been installed — restart ExileDock to see it.",
+ "Обновить из клиента игры": "Update from the game client",
+ "Пакет проверен для дерева {0}, а ExileDock использует {1}: несовпавшие узлы останутся на английском.": "The pack was checked for tree {0}, but ExileDock uses {1}: nodes that do not match stay in English.",
+ "Пакет собран: {0}, версия {1}. Перезапусти ExileDock, чтобы показать новые тексты.": "Pack built: {0}, version {1}. Restart ExileDock to show the new texts.",
+ "Пакет соответствует установленной версии игры.": "The pack matches the installed game version.",
+ "Папка Path of Exile 2 (в ней лежит Bundles2)": "Path of Exile 2 folder (the one that contains Bundles2)",
+ "Папка игры…": "Game folder…",
+ "Папка инструментов: внутри pyooz и dat-schema": "Tools folder: pyooz and dat-schema inside",
+ "Папка инструментов…": "Tools folder…",
+ "Предыдущего пакета нет или он повреждён.": "There is no previous pack, or it is damaged.",
+ "Предыдущий пакет возвращён. Перезапусти ExileDock.": "The previous pack has been restored. Restart ExileDock.",
+ "Русская локализация": "Russian localization",
+ "не найдены — {0}": "not found — {0}"
+}

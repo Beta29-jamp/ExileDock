@@ -1,0 +1,23 @@
+<UserControl x:Class="ExileCore.App.Controls.LocalizationPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:help="clr-namespace:ExileCore.App.Help">
+    <!-- Update centre: the Russian game language pack built from the installed client. -->
+    <Border Style="{StaticResource Section}">
+        <StackPanel>
+            <help:LabelWithHelp Text="Русская локализация" Topic="Updates.Localization" TextStyle="{StaticResource Heading}"/>
+            <TextBlock x:Name="PackText" AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap" FontSize="{StaticResource FontSecondary}"/>
+            <TextBlock x:Name="CompatibilityText" Style="{StaticResource Hint}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+            <WrapPanel Margin="0,8,0,0">
+                <Button x:Name="InstallButton" Content="Установить пакет из файла…" help:Help.Anchor="Updates.Localization" Style="{StaticResource PrimaryButton}" Margin="0,0,6,6" Click="Install_Click"/>
+                <Button x:Name="RollbackButton" Content="Вернуть предыдущий пакет" Margin="0,0,6,6" Click="Rollback_Click"/>
+                <!-- Developer build only (ReleasePolicy.LanguagePackBuilder): building a pack from an installed game. -->
+                <Button x:Name="UpdateButton" Content="Обновить из клиента игры" Margin="0,0,6,6" Click="Update_Click"/>
+                <Button x:Name="GameButton" Content="Папка игры…" Margin="0,0,6,6" Click="Game_Click"/>
+                <Button x:Name="ToolsButton" Content="Папка инструментов…" Margin="0,0,6,6" Click="Tools_Click"/>
+            </WrapPanel>
+            <TextBlock x:Name="SourcesText" Style="{StaticResource Hint}" TextWrapping="Wrap"/>
+            <TextBlock x:Name="ResultText" AutomationProperties.LiveSetting="Polite" Foreground="{StaticResource Success}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+        </StackPanel>
+    </Border>
+</UserControl>

@@ -1,0 +1,252 @@
+{
+  "section": "app",
+  "version": 1,
+  "topics": [
+    {
+      "id": "Learning.Mode",
+      "section": "page:learning",
+      "title": "Learning Mode",
+      "what": "Learning shows welcome slides the first time you open a section and step-by-step guides that highlight the buttons and fields you need.",
+      "do": "Turn on \"Turn on learning\" if you want hints in all sections. The two switches below let you keep only the slides or only the explanations inside the sections.",
+      "result": "The setting is saved at once and works in the whole application. The \"?\" icons work even when learning is off."
+    },
+    {
+      "id": "Learning.Reset",
+      "section": "page:learning",
+      "title": "Reset learning progress",
+      "what": "The reset marks all the tutorials as \"Not started\". After that the welcome slides appear again the first time you open the sections.",
+      "warning": "Only learning is reset. Builds, calculation settings, history and game data are not changed.",
+      "result": "Before the reset the application asks for a confirmation."
+    },
+    {
+      "id": "Section.page:learning",
+      "section": "page:learning",
+      "title": "Settings → Learning",
+      "what": "The learning center: here you see which tutorials you have completed, and you can open any of them again from here.",
+      "do": "Press \"Start\", \"Continue\" or \"Replay\" next to a tutorial. The search box helps you find the topic you need.",
+      "tutorial": "learning.tour"
+    },
+    {
+      "id": "Section.page:glossary",
+      "section": "page:glossary",
+      "title": "Glossary",
+      "what": "Short explanations of the words you meet in ExileDock and Path of Building: DPS, EHP, prefix, tier, Item Level and others.",
+      "do": "Start typing a word in Russian or in English and choose a term in the list on the left.",
+      "example": "EHP, resistance, Divine Orb",
+      "tutorial": "glossary.tour"
+    },
+    {
+      "id": "Glossary.Search",
+      "section": "page:glossary",
+      "title": "Glossary search",
+      "what": "Searches by the Russian and English name of a term and by the text of the explanation.",
+      "do": "Enter a part of a word. Letter case does not matter.",
+      "example": "\"crit\" finds \"Critical Hit Chance\" and \"Critical Strike Multiplier\"."
+    }
+  ],
+  "tutorials": [
+    {
+      "id": "onboarding.welcome",
+      "kind": "Welcome",
+      "title": "Getting to know ExileDock",
+      "target": "app",
+      "group": "First steps",
+      "next": "onboarding.first-steps",
+      "steps": [
+        {
+          "title": "Welcome to ExileDock!",
+          "text": "This application helps you plan a character in Path of Exile 2, compare items, improve passive skills, find equipment and make crafting plans.\n\nAll the changes to the character happen inside the planner. ExileDock does not change your real character in the game.",
+          "tip": "You can turn learning off at any moment with the \"Learning\" switch at the top right."
+        },
+        {
+          "title": "How the application is organised",
+          "text": "On the left is a menu of three groups.\n• CHARACTER — the build itself: overview, equipment, skills, passives, combat conditions and calcs.\n• IMPROVEMENTS — trade, optimization, crafting and the advisor.\n• SYSTEM — saved builds, settings and updates.",
+          "tip": "Ctrl+B collapses the menu if you need more room.",
+          "icon": "IconOverview"
+        },
+        {
+          "title": "What a build is",
+          "text": "A build is a plan of a character: class, level, items, skill gems and allocated passives. ExileDock calculates the stats of a build with the calculation core of Path of Building 2 (PoB2) — the same program that players use.",
+          "tip": "It is easiest to start by importing your build from Path of Building.",
+          "icon": "IconBuilds"
+        },
+        {
+          "title": "The \"?\" icons next to the fields",
+          "text": "If you do not understand what a field or a button does, hover over the small \"?\" icon next to it. After half a second an explanation with an example appears.\n\nThe \"?\" icons always work, even when learning is off.",
+          "tip": "Without a mouse: go to the \"?\" with the Tab key and press Enter.",
+          "icon": "IconInfo"
+        },
+        {
+          "title": "Learning in every section",
+          "text": "While learning is on, short slides appear the first time you open a section. The \"Section Tutorial\" button at the top of the page (or the F1 key) shows a step-by-step guide right on the working screen: the button you need is outlined with a golden frame.\n\nLearning only shows and explains — it changes nothing in your build by itself.",
+          "tip": "Completed tutorials can be replayed or reset in \"Settings → Learning\".",
+          "icon": "IconLearn"
+        }
+      ]
+    },
+    {
+      "id": "onboarding.first-steps",
+      "kind": "Tour",
+      "title": "How to start using ExileDock",
+      "target": "build:import",
+      "group": "First steps",
+      "steps": [
+        {
+          "type": "Info",
+          "title": "Where to get a build code",
+          "text": "Open Path of Building for Path of Exile 2 and load your character or a saved build there. Go to the Import/Export Build section, press Generate in the export block, and then Copy. The build code goes to the clipboard.",
+          "example": "The code looks like one long string of Latin letters and digits, for example eNrtXW1z2zYS…",
+          "result": "Now the code can be pasted into ExileDock. You do not need to change anything in it by hand."
+        },
+        {
+          "type": "Click",
+          "target": "build:library",
+          "anchor": "Library.New",
+          "title": "Create a new build",
+          "text": "Import replaces the build that is currently open. To lose nothing, first create a new empty build: press \"New build\".",
+          "result": "An empty build \"New build\" appears. The code will be loaded into it."
+        },
+        {
+          "type": "Input",
+          "target": "build:import",
+          "anchor": "Import.Box",
+          "title": "Paste the code",
+          "text": "Click the big field and paste the copied code: Ctrl+V. You can also paste the whole build XML file.",
+          "example": "Ctrl+V — paste from the clipboard.",
+          "result": "The field fills with the text of the code."
+        },
+        {
+          "type": "Click",
+          "anchor": "Import.Import",
+          "title": "Press \"Import\"",
+          "text": "The button loads the character, equipment, skills, passive tree and notes from the code.",
+          "result": "In a couple of seconds PoB2 recalculates the stats, and a message about the result appears under the buttons."
+        },
+        {
+          "type": "Result",
+          "anchor": "Import.Status",
+          "title": "Check the message",
+          "text": "It says whether the import succeeded. If the code did not fit, it says exactly what is wrong.",
+          "result": "If an error appeared, copy the code in Path of Building again and make sure you pasted it whole."
+        },
+        {
+          "type": "Highlight",
+          "target": "build:overview",
+          "anchor": "Build.Picker",
+          "title": "The build in the list",
+          "text": "The imported build has appeared in this list. From here you can switch between the saved builds at any time. To be sure the changes are saved, press \"Save\" on the right or Ctrl+S."
+        },
+        {
+          "type": "Completion",
+          "anchor": "Overview.Metrics",
+          "title": "Check the character",
+          "text": "The \"Overview\" shows damage, defence and resistances. Next look at the \"Equipment\", \"Skills\" and \"Passives\" sections in the menu on the left — each has its own tutorial."
+        }
+      ]
+    },
+    {
+      "id": "learning.tour",
+      "kind": "Tour",
+      "title": "How to manage learning",
+      "target": "page:learning",
+      "group": "System",
+      "steps": [
+        {
+          "type": "Highlight",
+          "anchor": "Learning.Enabled",
+          "title": "The main switch",
+          "text": "This is the same switch as \"Learning\" at the top right. When it is off, all the learning panels and highlights disappear at once."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Learning.Welcome",
+          "title": "Welcome slides",
+          "text": "If the slides on the first opening of sections get in the way, turn this switch off. The step-by-step guides behind the \"Section Tutorial\" button stay."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Learning.Hints",
+          "title": "Explanations inside sections",
+          "text": "Turns on small golden hint cards right in the sections, for example above the Smart Trade filters. They are visible only in learning mode."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Learning.List",
+          "title": "The list of tutorials",
+          "text": "All the tutorials by group are here. On the right you see the state: \"Not started\", \"Step 2 of 5\", \"Completed\" or \"Skipped\". The button in the row starts the tutorial.",
+          "result": "A completed tutorial no longer opens by itself, but you can always replay it from here."
+        },
+        {
+          "type": "Completion",
+          "anchor": "Learning.Reset",
+          "title": "Start over",
+          "text": "Resetting the progress puts all the tutorials back to \"Not started\". Builds and settings do not change."
+        }
+      ]
+    },
+    {
+      "id": "learning.welcome",
+      "kind": "Welcome",
+      "title": "Learning Center",
+      "target": "page:learning",
+      "group": "System",
+      "next": "learning.tour",
+      "steps": [
+        {
+          "title": "Learning Center",
+          "text": "All the ExileDock tutorials are collected here, and you can see which of them you have completed.",
+          "tip": "Any tutorial can be replayed without resetting the others."
+        },
+        {
+          "title": "If the hints get in the way",
+          "text": "Turn off \"Turn on learning\" — the slides and highlights disappear, and the \"?\" icons stay. You can turn learning on again here or with the switch at the top right.",
+          "icon": "IconSettings"
+        }
+      ]
+    },
+    {
+      "id": "glossary.welcome",
+      "kind": "Welcome",
+      "title": "Glossary",
+      "target": "page:glossary",
+      "group": "System",
+      "next": "glossary.tour",
+      "steps": [
+        {
+          "title": "Glossary",
+          "text": "Here the terms of Path of Exile 2 and ExileDock are explained in plain words: DPS, EHP, prefixes, tiers, Item Level, the calculation core and others.",
+          "tip": "Search in Russian or in English.",
+          "icon": "IconGlossary"
+        },
+        {
+          "title": "When to look in here",
+          "text": "If you meet an unfamiliar word in a hint or in the results, open the glossary and enter that word in the search.",
+          "icon": "IconGlossary"
+        }
+      ]
+    },
+    {
+      "id": "glossary.tour",
+      "kind": "Tour",
+      "title": "How to find a term",
+      "target": "page:glossary",
+      "group": "System",
+      "steps": [
+        {
+          "type": "Input",
+          "anchor": "Glossary.Search",
+          "title": "Enter a word",
+          "text": "Start typing a term in the search box.",
+          "example": "EHP",
+          "result": "The list on the left shrinks to the matching terms."
+        },
+        {
+          "type": "Completion",
+          "anchor": "Glossary.List",
+          "title": "Choose a term",
+          "text": "Click a term in the list — the explanation appears on the right. The English name and other spellings are shown under the heading."
+        }
+      ]
+    }
+  ]
+}

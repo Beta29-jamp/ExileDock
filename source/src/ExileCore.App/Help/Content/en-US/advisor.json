@@ -1,0 +1,308 @@
+{
+  "section": "build:advisor",
+  "version": 1,
+  "topics": [
+    {
+      "id": "Section.build:advisor",
+      "section": "build:advisor",
+      "title": "Advisor",
+      "what": "The Advisor analyzes your character and helps you decide what to improve first: equipment, passives, skills, defence or resources.",
+      "do": "Set your goals and constraints on the left and press \"Analyze\". Then open the issues and recommendations it found.",
+      "warning": "The Advisor never changes anything by itself. Every change is applied only after a preview and your confirmation.",
+      "tutorial": "advisor.tour"
+    },
+    {
+      "id": "Advisor.Hint",
+      "section": "build:advisor",
+      "title": "Where to start",
+      "what": "An empty goal field means \"no goal\" — it is not evaluated.",
+      "do": "If you die often, set goals for EHP and resistances. If you lack damage, set a damage goal. You can set both."
+    },
+    {
+      "id": "Advisor.Mode",
+      "section": "build:advisor",
+      "title": "Analysis mode",
+      "what": "\"Quick\" runs up to 340 PoB2 calculations, \"Balanced\" up to 900, \"Deep\" up to 2400. The modes differ in how much they search, not in how accurate the calculation is.",
+      "do": "Start with \"Quick\". Deep mode finds more options but takes longer."
+    },
+    {
+      "id": "Advisor.DpsMetric",
+      "section": "build:advisor",
+      "title": "Damage metric",
+      "what": "Which damage figure to compare with the goal: CombinedDPS (main skill), FullDPS (all enabled skills), TotalDPS (hit damage), TotalDotDPS (damage over time) or AverageHit."
+    },
+    {
+      "id": "Advisor.GoalEhp",
+      "section": "build:advisor",
+      "title": "Goals",
+      "what": "The minimum values your character should reach: damage, EHP, life, shield, elemental and chaos resistances, any hit, hit chance.",
+      "do": "Enter only what matters to you. An empty field means no goal.",
+      "example": "EHP ≥ 30000, elemental resistances 75."
+    },
+    {
+      "id": "Advisor.GoalMaxHit",
+      "section": "build:advisor",
+      "title": "Any hit",
+      "what": "The smallest hit of any type (physical, fire, cold, lightning, chaos) the character must survive. The weakest of the types is used.",
+      "example": "6000"
+    },
+    {
+      "id": "Advisor.GoalHit",
+      "section": "build:advisor",
+      "title": "Hit chance",
+      "what": "The chance that an attack hits the enemy, in percent. It usually does not matter for spells.",
+      "example": "95"
+    },
+    {
+      "id": "Advisor.Weights",
+      "section": "build:advisor",
+      "title": "Weights",
+      "what": "Four numbers: how important damage, defence, resources and requirements are when recommendations are chosen.",
+      "example": "1 1 0.5 1 is the default."
+    },
+    {
+      "id": "Advisor.FreePoints",
+      "section": "build:advisor",
+      "title": "Free points",
+      "what": "How many passive points (and ascendancy points) your character has not allocated yet. The Advisor can suggest where to spend them.",
+      "example": "3"
+    },
+    {
+      "id": "Advisor.MaxRespec",
+      "section": "build:advisor",
+      "title": "Respec ≤",
+      "what": "How many already allocated nodes the Advisor may suggest moving. 0 means do not touch the existing tree.",
+      "example": "4"
+    },
+    {
+      "id": "Advisor.Sockets",
+      "section": "build:advisor",
+      "title": "Support sockets",
+      "what": "How many support gems the main skill can have. Empty or 0 means as many as are used now.",
+      "do": "\"Rare Lineage gems\" and \"All gem ranks\" widen the search for support gems.",
+      "warning": "The biggest damage gain is not always the best: check the mana cost and the attribute requirements in the details of the recommendation."
+    },
+    {
+      "id": "Advisor.Locks",
+      "section": "build:advisor",
+      "title": "What not to touch",
+      "what": "Gems (by name), tree nodes (by number) and equipment slots (Helmet, Belt…) that the Advisor must not change.",
+      "example": "Gems: Spark. Slots: Amulet, Weapon 1."
+    },
+    {
+      "id": "Advisor.Budget",
+      "section": "build:advisor",
+      "title": "Equipment budget",
+      "what": "How many divine orbs can be spent on the items the Advisor suggests. The reserve is the part of the budget that must not be spent.",
+      "do": "Choose where to take items from: \"My items from other sets\" (you own them) and \"Smart Trade queue and library\" (only offers priced within the budget take part).",
+      "example": "Budget 20, reserve 5."
+    },
+    {
+      "id": "Advisor.Boss",
+      "section": "build:advisor",
+      "title": "Custom combat scenario: enemy",
+      "what": "The enemy type for a separate scenario: \"As in the build\", regular (None), boss (Boss) or pinnacle boss (Pinnacle).",
+      "do": "The scenario is calculated on a separate snapshot of the combat settings — the build itself does not change."
+    },
+    {
+      "id": "Advisor.ScenarioOff",
+      "section": "build:advisor",
+      "title": "Turn off options",
+      "what": "The names of combat options, separated by commas, that the scenario treats as turned off — for example, temporary buffs.",
+      "example": "buffOnslaught, usePowerCharges",
+      "result": "This shows the damage without temporary buffs. If the build's combat settings have no such option, the Advisor tells you."
+    },
+    {
+      "id": "Advisor.Rows",
+      "section": "build:advisor",
+      "title": "Results",
+      "what": "The issues and recommendations that were found. Each recommendation has an expected change of the metrics.",
+      "do": "Click a row — the explanation, the change of metrics, the risks and the buttons \"Preview\", \"Show the path\", \"Save a copy\" and \"Apply…\" appear on the right. \"Add to plan\" puts the recommendation into the progression plan, \"Reject\" hides it.",
+      "warning": "The score at the top of the results is the share of goals that are met. It is not an official stat of the game and not the strength of the build. It depends on the method of the analysis."
+    },
+    {
+      "id": "Advisor.Stale",
+      "section": "build:advisor",
+      "title": "The analysis is out of date",
+      "what": "After the character changes, the earlier analysis may no longer be current.",
+      "do": "Press \"Analyze\" again."
+    },
+    {
+      "id": "Advisor.KeepCopy",
+      "section": "build:advisor",
+      "title": "Save a copy before applying",
+      "what": "Before applying a recommendation the Advisor saves a copy of the build so you can go back."
+    }
+  ],
+  "tutorials": [
+    {
+      "id": "advisor.welcome",
+      "kind": "Welcome",
+      "title": "Advisor",
+      "target": "build:advisor",
+      "group": "Advisor",
+      "next": "advisor.tour",
+      "steps": [
+        {
+          "title": "What is this section",
+          "text": "The Advisor analyzes your character and helps you decide what to improve first. It can find problems with equipment, passives, skills, defence and resources.",
+          "icon": "IconAdvisor"
+        },
+        {
+          "title": "What to prepare",
+          "text": "Open your build and wait for the PoB2 calculation. If you want the Advisor to suggest items, add the offers you found in Smart Trade.",
+          "icon": "IconBuilds"
+        },
+        {
+          "title": "How to start",
+          "text": "Set the goals (damage, EHP, resistances), what may be changed (free points, budget) and press \"Analyze\".",
+          "tip": "If you die often, start with defence goals.",
+          "icon": "IconAdvisor"
+        },
+        {
+          "title": "How to read the result",
+          "text": "The results are split into groups: \"Overview and Issues\", \"Recommendations and Analysis\", \"Progression Plan\" and \"History\". Click a recommendation to see the explanation and the expected changes.",
+          "icon": "IconCalcs"
+        },
+        {
+          "title": "Important",
+          "text": "The Advisor never changes anything by itself. A change is applied only after \"Preview\" and your confirmation in \"Apply…\".",
+          "icon": "IconWarning"
+        }
+      ]
+    },
+    {
+      "id": "advisor.tour",
+      "kind": "Tour",
+      "title": "How to find the weak spots of your character",
+      "target": "build:advisor",
+      "group": "Advisor",
+      "requires": "build.calculated",
+      "requiresText": "First load your character and wait for the PoB2 calculation. The Advisor analyzes the current build.",
+      "steps": [
+        {
+          "type": "Highlight",
+          "anchor": "Advisor.Goals",
+          "title": "Goals",
+          "text": "If you die often, set goals for EHP and resistances. If you lack damage, set a damage goal. An empty field means no goal.",
+          "example": "EHP ≥ 30000, elemental resistances 75."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Advisor.Changes",
+          "title": "What may be changed",
+          "text": "Enter the free passive points and how many nodes may be moved. Here you also list the gems, nodes and slots that must not be touched.",
+          "example": "Free points 3, respec ≤ 2."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Advisor.Gear",
+          "title": "Budget",
+          "text": "If the Advisor should suggest items, tick the sources and enter a budget in divine orbs."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Advisor.Constraints",
+          "title": "Constraints",
+          "text": "\"Do not change the main skill\" and \"Do not break the requirements\" are on by default. Extra rules are written one per line.",
+          "example": "TotalEHP -5%"
+        },
+        {
+          "type": "Select",
+          "anchor": "Advisor.Mode",
+          "title": "Mode",
+          "text": "\"Quick\" for the first analysis, \"Deep\" when you need more options."
+        },
+        {
+          "type": "Click",
+          "anchor": "Advisor.Run",
+          "title": "Run the analysis",
+          "text": "Press \"Analyze\". You can stop the analysis with the \"Cancel\" button.",
+          "result": "The issues and recommendations that were found will appear."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Advisor.Rows",
+          "title": "Look at the issues",
+          "text": "Open a recommendation: on the right you will see the explanation, the expected change of damage and defence, the risks and how to check it.",
+          "when": "advisor.hasRecord",
+          "otherwise": "The results appear after \"Analyze\"."
+        },
+        {
+          "type": "Completion",
+          "anchor": "Advisor.Detail",
+          "title": "Check and save",
+          "text": "Press \"Preview\" — PoB2 recalculates the whole change as a whole. If it suits you, use \"Add to plan\" to keep it in the progression plan, or \"Apply…\" with a confirmation. Tick \"Save a copy of the build before applying\" so you can go back."
+        }
+      ]
+    },
+    {
+      "id": "advisor.scenario",
+      "kind": "Tour",
+      "title": "Why your character's damage changes in different situations",
+      "target": "build:advisor",
+      "group": "Advisor",
+      "steps": [
+        {
+          "type": "Info",
+          "title": "Different conditions — different damage",
+          "text": "A character can deal more damage while a temporary buff is active. When it ends the damage may drop. So it is useful to compare the regular and the maximum damage separately.",
+          "example": "With Onslaught attacks are faster, without it they are slower."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Advisor.Scenario",
+          "title": "Custom combat scenario",
+          "text": "This creates a separate snapshot of the combat settings: the build itself does not change. You can turn buffs off and choose the enemy."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Advisor.Boss",
+          "title": "Enemy",
+          "text": "\"As in the build\", a regular enemy, a boss or a pinnacle boss. Against bosses damage and defence are usually lower."
+        },
+        {
+          "type": "Completion",
+          "anchor": "Advisor.Run",
+          "title": "Compare",
+          "text": "Run the analysis — a scenario row with damage and EHP appears in the \"Damage\" section. Scenarios are calculation models, not a guaranteed measurement of a real fight."
+        }
+      ]
+    },
+    {
+      "id": "advisor.plan",
+      "kind": "Tour",
+      "title": "How to improve your character step by step",
+      "target": "build:advisor",
+      "group": "Advisor",
+      "requires": "advisor.hasRecord",
+      "requiresText": "The progression plan is built from recommendations. First run the analysis with the \"Analyze\" button.",
+      "steps": [
+        {
+          "type": "Info",
+          "title": "What the progression plan is",
+          "text": "The progression plan shows the order of improvements. Instead of changing all the equipment at once, you can do the actions one at a time and watch the result."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Advisor.Rows",
+          "title": "Add steps",
+          "text": "Click \"Add to plan\" on a recommendation. Unwanted ones can be rejected with \"Reject\"."
+        },
+        {
+          "type": "Highlight",
+          "anchor": "Advisor.Sections",
+          "title": "Open the plan",
+          "text": "Click \"Progression Plan\". It shows the recommendations you added and the route — the order in which they are best done. ExileDock marks whether each intermediate step passes your constraints.",
+          "example": "Sometimes you first need extra attributes or resistances and only then change the weapon."
+        },
+        {
+          "type": "Completion",
+          "anchor": "Advisor.Detail",
+          "title": "Do them one at a time",
+          "text": "Do the step yourself: buy the item in the game or allocate the node, and in ExileDock apply the change with \"Preview\" and \"Apply…\". After the build changes, the analysis is out of date — press \"Analyze\" again to get a current plan. The Advisor does not calculate a step-by-step plan by character level."
+        }
+      ]
+    }
+  ]
+}

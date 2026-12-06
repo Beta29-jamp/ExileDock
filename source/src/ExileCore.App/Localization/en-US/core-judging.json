@@ -1,0 +1,8 @@
+{
+ "Не хватает очков восхождения: нужно {0}, свободно {1}.": "Not enough ascendancy points: {0} needed, {1} free.",
+ "Не хватает очков пассивов: нужно {0}, свободно {1}.": "Not enough passive points: {0} needed, {1} free.",
+ "Перераспределение {0} узлов выше вашего лимита {1}.": "A respec of {0} nodes is above your limit of {1}.",
+ "Требуются вторичные очки восхождения.": "Secondary ascendancy points are required.",
+ "Требуются очки набора оружия.": "Weapon set points are required.",
+ "изменения противоречат друг другу": "the changes contradict each other"
+}
