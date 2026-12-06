@@ -16,6 +16,24 @@ ExileDock — помощник для Path of Exile 2 под Windows.
 
 **Это бета.** Возможны ошибки. Перед первым запуском сохраните копию своих билдов.
 
+### Как это выглядит
+
+**Обзор билда**
+
+![Обзор билда](screenshots/ru-1-overview.png)
+
+**Дерево пассивных умений**
+
+![Дерево пассивных умений](screenshots/ru-3-passives.png)
+
+**Экипировка**
+
+![Экипировка](screenshots/ru-2-equipment.png)
+
+**Оценка предмета** (пример предмета)
+
+<img src="screenshots/ru-4-price-check.png" width="360" alt="Окно оценки предмета">
+
 ### Что важно знать до установки
 
 * **Названия предметов, свойства, умения и пассивы — на английском.** Русского языкового пакета в сборке нет.
@@ -63,6 +81,24 @@ ExileDock is a Windows companion for Path of Exile 2.
 * interface, help and learning mode in Russian and English.
 
 **This is a beta.** Expect bugs. Keep a copy of your builds before the first start.
+
+### Screenshots
+
+**Build overview**
+
+![Build overview](screenshots/en-1-overview.png)
+
+**Passive skill tree**
+
+![Passive skill tree](screenshots/en-3-passives.png)
+
+**Equipment**
+
+![Equipment](screenshots/en-2-equipment.png)
+
+**Item price check** (sample item)
+
+<img src="screenshots/en-4-price-check.png" width="360" alt="Item price check window">
 
 ### Before you install
 
