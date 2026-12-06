@@ -20,7 +20,7 @@ ExileDock — помощник для Path of Exile 2 под Windows.
 
 **Обзор билда**
 
-![Обзор билда](screenshots/ru-1-overview.png)
+![Обзор билда]([screenshots/ru-1-overview.png](https://github.com/Beta29-jamp/ExileDock/blob/129d105d8f1c5fd04afba6753c8f359c6318105d/en-1-overview.png))
 
 **Дерево пассивных умений**
 
