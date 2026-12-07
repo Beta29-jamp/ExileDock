@@ -35,8 +35,7 @@ ExileDock — помощник для Path of Exile 2 под Windows.
 
 ### Что важно знать до установки
 
-* **Названия предметов, свойства, умения и пассивы — на английском.** Русского языкового пакета в сборке нет.
-* Предметы лучше копировать из английского клиента игры: из русского они распознаются частично.
+
 * Программа не подписана сертификатом Windows, поэтому SmartScreen может показать предупреждение.
 * Нужна 64-разрядная Windows 10 (сборка 17763 и новее) или Windows 11; проверялась только на Windows 11. .NET и Python не нужны.
 * Оценка предмета поверх игры пока проверена недостаточно — особенно ждём отзывы о ней.
@@ -103,8 +102,7 @@ ExileDock is a Windows companion for Path of Exile 2.
 
 ### Before you install
 
-* **Names of items, their properties, skills and passives are in English** in both interface languages.
-* Copy items from the English game client: items from the Russian client are recognised only in part.
+
 * The program is not signed with a Windows certificate, so SmartScreen may show a warning.
 * You need 64-bit Windows 10 (build 17763 or newer) or Windows 11; tested only on Windows 11. No .NET or Python needed.
 * The price check over the running game has not been tested enough yet — feedback on it is especially welcome.
