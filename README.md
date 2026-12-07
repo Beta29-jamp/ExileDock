@@ -1,3 +1,70 @@
+## English
+
+ExileDock is a Windows companion for Path of Exile 2.
+
+* build analysis on the bundled Path of Building 2 engine (version 0.23.1, no separate PoB 2 installation needed);
+* passive skill tree;
+* item price check on a hotkey with search filters (the search itself opens on the official trade site);
+* crafting, upgrade search and a build advisor;
+* interface, help and learning mode in Russian and English.
+
+**This is a beta.** Expect bugs. Keep a copy of your builds before the first start.
+
+### Screenshots
+
+**Build overview**
+
+![Build overview](en-1-overview.png)
+
+**Passive skill tree**
+
+![Passive skill tree](en-3-passives.png)
+
+**Equipment**
+
+![Equipment](en-2-equipment.png)
+
+**Item price check** (sample item)
+
+<img src="en-4-price-check.png" width="360" alt="Item price check window">
+
+### Before you install
+
+
+* The program is not signed with a Windows certificate, so SmartScreen may show a warning.
+* You need 64-bit Windows 10 (build 17763 or newer) or Windows 11; tested only on Windows 11. No .NET or Python needed.
+* The price check over the running game has not been tested enough yet — feedback on it is especially welcome.
+
+### Download
+
+Open [Releases](../../releases), take the installer `ExileDock-Setup-x64.exe` or the archive without installation
+`ExileDock-win-x64-portable.zip`, and check the checksum against `SHA256SUMS.txt`. Updates are installed by hand from the same page.
+
+### What the program does with your data
+
+* No telemetry, no accounts, no server of ours.
+* On a hotkey it sends the game one Ctrl+C and reads the clipboard.
+* While log following is on, it reads `Client.txt` to show whispers. You can switch this off.
+* It does not read game memory, change game files or inject code. Trade chat commands are only copied.
+* It connects to poe.ninja (currency rates) and art.pobredux.com (item pictures), and on your request to GitHub (passive tree and
+  Path of Building updates).
+
+Details are in the privacy policy and terms of use inside the program folder.
+
+### Bugs and questions
+
+Open an [Issue](../../issues). **Issues are public:** do not attach passwords, tokens, account names, clipboard contents, or a log
+you have not checked. Do not report vulnerabilities publicly — the address for them is in `SECURITY.md` inside the program folder.
+
+### Source code and rights
+
+The source code is in the [source](source/) folder under the GNU GPL version 3 (`LICENSE`). The repository is meant for reading
+and checking the code: **the program cannot be built from it out of the box**, because it does not contain the game's data and
+images or the Path of Building 2 calculation engine (see "Сборка из исходников" in [source/README.md](source/README.md)).
+The licence does not cover game names, data and images, which belong to Grinding Gear Games, and does not replace the licences of
+third-party components (`THIRD-PARTY-NOTICES.md` inside the program).
+
+
 # ExileDock (beta)
 
 [Русский](#русский) · [English](#english) · [Download / Скачать](../../releases) · [Bugs / Ошибки](../../issues)
@@ -69,69 +136,3 @@ ExileDock — помощник для Path of Exile 2 под Windows.
 Лицензия не распространяется на названия, данные и изображения игры, принадлежащие Grinding Gear Games, и не заменяет
 лицензии сторонних компонентов (`THIRD-PARTY-NOTICES.md` внутри программы).
 
-
-## English
-
-ExileDock is a Windows companion for Path of Exile 2.
-
-* build analysis on the bundled Path of Building 2 engine (version 0.23.1, no separate PoB 2 installation needed);
-* passive skill tree;
-* item price check on a hotkey with search filters (the search itself opens on the official trade site);
-* crafting, upgrade search and a build advisor;
-* interface, help and learning mode in Russian and English.
-
-**This is a beta.** Expect bugs. Keep a copy of your builds before the first start.
-
-### Screenshots
-
-**Build overview**
-
-![Build overview](en-1-overview.png)
-
-**Passive skill tree**
-
-![Passive skill tree](en-3-passives.png)
-
-**Equipment**
-
-![Equipment](en-2-equipment.png)
-
-**Item price check** (sample item)
-
-<img src="en-4-price-check.png" width="360" alt="Item price check window">
-
-### Before you install
-
-
-* The program is not signed with a Windows certificate, so SmartScreen may show a warning.
-* You need 64-bit Windows 10 (build 17763 or newer) or Windows 11; tested only on Windows 11. No .NET or Python needed.
-* The price check over the running game has not been tested enough yet — feedback on it is especially welcome.
-
-### Download
-
-Open [Releases](../../releases), take the installer `ExileDock-Setup-x64.exe` or the archive without installation
-`ExileDock-win-x64-portable.zip`, and check the checksum against `SHA256SUMS.txt`. Updates are installed by hand from the same page.
-
-### What the program does with your data
-
-* No telemetry, no accounts, no server of ours.
-* On a hotkey it sends the game one Ctrl+C and reads the clipboard.
-* While log following is on, it reads `Client.txt` to show whispers. You can switch this off.
-* It does not read game memory, change game files or inject code. Trade chat commands are only copied.
-* It connects to poe.ninja (currency rates) and art.pobredux.com (item pictures), and on your request to GitHub (passive tree and
-  Path of Building updates).
-
-Details are in the privacy policy and terms of use inside the program folder.
-
-### Bugs and questions
-
-Open an [Issue](../../issues). **Issues are public:** do not attach passwords, tokens, account names, clipboard contents, or a log
-you have not checked. Do not report vulnerabilities publicly — the address for them is in `SECURITY.md` inside the program folder.
-
-### Source code and rights
-
-The source code is in the [source](source/) folder under the GNU GPL version 3 (`LICENSE`). The repository is meant for reading
-and checking the code: **the program cannot be built from it out of the box**, because it does not contain the game's data and
-images or the Path of Building 2 calculation engine (see "Сборка из исходников" in [source/README.md](source/README.md)).
-The licence does not cover game names, data and images, which belong to Grinding Gear Games, and does not replace the licences of
-third-party components (`THIRD-PARTY-NOTICES.md` inside the program).
