@@ -1,3 +1,9 @@
+# ExileDock 3.4.3 (beta)
+
+[English](#english) · [Русский](#русский) · [Download / Скачать](../../releases) · [Bugs / Ошибки](../../issues)
+
+> This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
+
 ## English
 
 ExileDock is a Windows companion for Path of Exile 2.
@@ -10,19 +16,59 @@ ExileDock is a Windows companion for Path of Exile 2.
 
 **This is a beta.** Expect bugs. Keep a copy of your builds before the first start.
 
+### What's new since 3.2.0
+
+**New interface**
+
+* A new look and a rearranged layout in most sections: key figures on the overview, resistance rings, a side panel for the
+  selected item, cards instead of long tables where that is easier to read.
+* The window stays usable at small sizes (down to 1000×660).
+
+**Sections**
+
+* **Skills:** every gem shows its level and quality; support gems and disabled gems look different.
+* **Calcs:** a new "Charts" view: average hit by damage type, what skills add to Full DPS, the largest survivable hit and
+  reserved pools. All numbers come from the same PoB2 calculation.
+* **Equipment:** a "Price check" button for the selected item.
+* **Price check:** rarely used conditions fold away, with a summary of what is set.
+* **Gear optimizer:** one "Add candidates" button and counters by item type.
+* **Passive tree:** zoom controls sit above the node counters.
+* **Import and export:** two separate cards; importing creates a new build.
+
+**Crafting**
+
+* 28 item classes instead of 8, grouped and searchable.
+* Jewels, flasks, charms, relics, tablets and waystones have their own modifier limits.
+* Wands, staves, foci and jewels can be crafted with random orbs.
+* Probabilities are approximate: the game files hold no real modifier weights.
+
 ### Screenshots
+
+A sample build is shown.
 
 **Build overview**
 
-![Build overview](en-1-overview.png)
-
-**Passive skill tree**
-
-![Passive skill tree](en-3-passives.png)
+![Build overview](en-11-overview.png)
 
 **Equipment**
 
-![Equipment](en-2-equipment.png)
+![Equipment](en-22-equipment.png)
+
+**Passive skill tree**
+
+![Passive skill tree](en-33-passives.png)
+
+**Skills**
+
+![Skills](en-55-skills.png)
+
+**Calcs: charts**
+
+![Calcs charts](en-66-calcs.png)
+
+**Crafting**
+
+![Crafting](en-77-craft.png)
 
 **Item price check** (sample item)
 
@@ -30,7 +76,7 @@ ExileDock is a Windows companion for Path of Exile 2.
 
 ### Before you install
 
-
+* The league list comes from poe.ninja. After a new league starts, restart the program and choose it in Settings.
 * The program is not signed with a Windows certificate, so SmartScreen may show a warning.
 * You need 64-bit Windows 10 (build 17763 or newer) or Windows 11; tested only on Windows 11. No .NET or Python needed.
 * The price check over the running game has not been tested enough yet — feedback on it is especially welcome.
@@ -39,6 +85,7 @@ ExileDock is a Windows companion for Path of Exile 2.
 
 Open [Releases](../../releases), take the installer `ExileDock-Setup-x64.exe` or the archive without installation
 `ExileDock-win-x64-portable.zip`, and check the checksum against `SHA256SUMS.txt`. Updates are installed by hand from the same page.
+The installer updates an earlier version in place; your builds and settings are kept.
 
 ### What the program does with your data
 
@@ -46,8 +93,8 @@ Open [Releases](../../releases), take the installer `ExileDock-Setup-x64.exe` or
 * On a hotkey it sends the game one Ctrl+C and reads the clipboard.
 * While log following is on, it reads `Client.txt` to show whispers. You can switch this off.
 * It does not read game memory, change game files or inject code. Trade chat commands are only copied.
-* It connects to poe.ninja (currency rates) and art.pobredux.com (item pictures), and on your request to GitHub (passive tree and
-  Path of Building updates).
+* It connects to poe.ninja (currency rates and league list) and art.pobredux.com (item pictures), and on your request to GitHub
+  (passive tree and Path of Building updates).
 
 Details are in the privacy policy and terms of use inside the program folder.
 
@@ -64,12 +111,7 @@ images or the Path of Building 2 calculation engine (see "Сборка из ис
 The licence does not cover game names, data and images, which belong to Grinding Gear Games, and does not replace the licences of
 third-party components (`THIRD-PARTY-NOTICES.md` inside the program).
 
-
-# ExileDock (beta)
-
-[Русский](#русский) · [English](#english) · [Download / Скачать](../../releases) · [Bugs / Ошибки](../../issues)
-
-> This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
+---
 
 ## Русский
 
@@ -83,18 +125,59 @@ ExileDock — помощник для Path of Exile 2 под Windows.
 
 **Это бета.** Возможны ошибки. Перед первым запуском сохраните копию своих билдов.
 
+### Что нового после 3.2.0
+
+**Новый интерфейс**
+
+* Новый вид и другая компоновка в большинстве разделов: ключевые показатели на обзоре, кольца сопротивлений, боковая панель
+  выбранного предмета, карточки вместо длинных таблиц там, где так читать проще.
+* Окном можно пользоваться и в небольшом размере (до 1000×660).
+
+**Разделы**
+
+* **Умения:** у каждого камня видны уровень и качество; камни поддержки и отключённые камни выглядят иначе.
+* **Расчёты:** новый вид «Диаграммы»: средний удар по типам урона, вклад умений в Full DPS, наибольший выдерживаемый удар
+  и занятые запасы. Все числа — из того же расчёта PoB2.
+* **Экипировка:** кнопка «Оценить цену» для выбранного предмета.
+* **Прайс-чек:** редко нужные условия сворачиваются, а заданное видно в краткой сводке.
+* **Оптимизация экипировки:** одна кнопка «Добавить кандидатов» и счётчики по типам предметов.
+* **Дерево пассивов:** кнопки масштаба стоят над счётчиками узлов.
+* **Импорт и экспорт:** две отдельные карточки; импорт создаёт новый билд.
+
+**Крафт**
+
+* 28 классов предметов вместо 8, по группам и с поиском.
+* У самоцветов, флаконов, оберегов, реликвий, плиток и путевых камней свои лимиты свойств.
+* Жезлы, посохи, фокусы и самоцветы можно крафтить случайными сферами.
+* Вероятности приблизительные: настоящих весов модификаторов в файлах игры нет.
+
 ### Как это выглядит
+
+Показан пример билда.
 
 **Обзор билда**
 
-![Обзор билда](ru-1-overview.png)
-**Дерево пассивных умений**
-
-![Дерево пассивных умений](ru-3-passives.png)
+![Обзор билда](ru-11-overview.png)
 
 **Экипировка**
 
-![Экипировка](ru-2-equipment.png)
+![Экипировка](ru-22-equipment.png)
+
+**Дерево пассивных умений**
+
+![Дерево пассивных умений](ru-33-passives.png)
+
+**Умения**
+
+![Умения](ru-55-skills.png)
+
+**Расчёты: диаграммы**
+
+![Диаграммы расчётов](ru-66-calcs.png)
+
+**Крафт**
+
+![Крафт](ru-77-craft.png)
 
 **Оценка предмета** (пример предмета)
 
@@ -102,7 +185,7 @@ ExileDock — помощник для Path of Exile 2 под Windows.
 
 ### Что важно знать до установки
 
-
+* Список лиг берётся с poe.ninja. После начала новой лиги перезапустите программу и выберите её в настройках.
 * Программа не подписана сертификатом Windows, поэтому SmartScreen может показать предупреждение.
 * Нужна 64-разрядная Windows 10 (сборка 17763 и новее) или Windows 11; проверялась только на Windows 11. .NET и Python не нужны.
 * Оценка предмета поверх игры пока проверена недостаточно — особенно ждём отзывы о ней.
@@ -111,6 +194,7 @@ ExileDock — помощник для Path of Exile 2 под Windows.
 
 Откройте [релизы](../../releases), возьмите установщик `ExileDock-Setup-x64.exe` или архив без установки
 `ExileDock-win-x64-portable.zip` и сверьте контрольную сумму с `SHA256SUMS.txt`. Обновления ставятся вручную из того же раздела.
+Установщик обновляет прежнюю версию на месте; билды и настройки сохраняются.
 
 ### Что программа делает с вашими данными
 
@@ -118,8 +202,8 @@ ExileDock — помощник для Path of Exile 2 под Windows.
 * По горячей клавише посылает игре одно Ctrl+C и читает буфер обмена.
 * Пока включено слежение, читает `Client.txt`, чтобы показывать личные сообщения. Это можно выключить.
 * Память игры не читает, файлы игры не меняет, код не внедряет. Команды торгового чата только копирует.
-* Обращается к poe.ninja (курсы валют) и art.pobredux.com (картинки предметов), а по вашей просьбе — к GitHub (обновления дерева
-  и Path of Building).
+* Обращается к poe.ninja (курсы валют и список лиг) и art.pobredux.com (картинки предметов), а по вашей просьбе — к GitHub
+  (обновления дерева и Path of Building).
 
 Подробности — в политике конфиденциальности и условиях использования внутри папки программы.
 
@@ -135,4 +219,3 @@ ExileDock — помощник для Path of Exile 2 под Windows.
 игры и расчётный движок Path of Building 2 (подробности в [source/README.md](source/README.md), раздел «Сборка из исходников»).
 Лицензия не распространяется на названия, данные и изображения игры, принадлежащие Grinding Gear Games, и не заменяет
 лицензии сторонних компонентов (`THIRD-PARTY-NOTICES.md` внутри программы).
-
