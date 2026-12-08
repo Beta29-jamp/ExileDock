@@ -72,7 +72,7 @@ A sample build is shown.
 
 **Item price check** (sample item)
 
-<img src="en-4-price-check.png" width="360" alt="Item price check window">
+<img src="en-44-price-check.png" width="360" alt="Item price check window">
 
 ### Before you install
 
@@ -181,7 +181,7 @@ ExileDock — помощник для Path of Exile 2 под Windows.
 
 **Оценка предмета** (пример предмета)
 
-<img src="ru-4-price-check.png" width="360" alt="Окно оценки предмета">
+<img src="ru-44-price-check.png" width="360" alt="Окно оценки предмета">
 
 ### Что важно знать до установки
 
