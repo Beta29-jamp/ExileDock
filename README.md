@@ -1,4 +1,4 @@
-# ExileDock 3.4.3 (beta)
+# ExileDock 3.5.0 (beta)
 
 [English](#english) · [Русский](#русский) · [Download / Скачать](../../releases) · [Bugs / Ошибки](../../issues)
 
@@ -8,7 +8,7 @@
 
 ExileDock is a Windows companion for Path of Exile 2.
 
-* build analysis on the bundled Path of Building 2 engine (version 0.23.1, no separate PoB 2 installation needed);
+* build analysis on the bundled Path of Building 2 engine (version 0.24.0, no separate PoB 2 installation needed);
 * passive skill tree;
 * item price check on a hotkey with search filters (the search itself opens on the official trade site);
 * crafting, upgrade search and a build advisor;
@@ -17,6 +17,16 @@ ExileDock is a Windows companion for Path of Exile 2.
 **This is a beta.** Expect bugs. Keep a copy of your builds before the first start.
 
 ### What's new since 3.2.0
+
+**Path of Building 2 engine 0.24.0**
+
+* The calculation engine is updated from 0.23.1 to 0.24.0. Numbers for the same build may differ from earlier versions.
+* Skills tied to one weapon set are marked "Weapon set 1 only" or "Weapon set 2 only" and calculated with that set. The set
+  comes from the build; ExileDock cannot change it yet.
+* New combat settings, including minion rage and Runic Ward conditions.
+* A BuildPlanner file (`.build`) for the planner built into the game can be exported from "My Builds": one loadout, the one
+  open now. Loading such a file in the game has not been tested yet.
+* The previous engine, 0.23.1, comes with the program and can be restored in "Updates".
 
 **New interface**
 
@@ -44,38 +54,35 @@ ExileDock is a Windows companion for Path of Exile 2.
 
 ### Screenshots
 
-A sample build is shown.
+Sample builds are shown.
 
 **Build overview**
 
-![Build overview](en-11-overview.png)
+![Build overview](en-1-overview.png)
 
-**Equipment**
+**Skills with their own weapon sets**
 
-![Equipment](en-22-equipment.png)
+![Skills with weapon sets](en-2-skills.png)
 
 **Passive skill tree**
 
-![Passive skill tree](en-33-passives.png)
-
-**Skills**
-
-![Skills](en-55-skills.png)
+![Passive skill tree](en-3-passives.png)
 
 **Calcs: charts**
 
-![Calcs charts](en-66-calcs.png)
+![Calcs charts](en-6-calcs.png)
 
 **Crafting**
 
-![Crafting](en-77-craft.png)
+![Crafting](en-4-craft.png)
 
 **Item price check** (sample item)
 
-<img src="en-44-price-check.png" width="360" alt="Item price check window">
+<img src="en-5-price-check.png" width="360" alt="Item price check window">
 
 ### Before you install
 
+* The engine contains the data of game version 0.5.x. Compatibility with Path of Exile 2 1.0 is not claimed.
 * The league list comes from poe.ninja. After a new league starts, restart the program and choose it in Settings.
 * The program is not signed with a Windows certificate, so SmartScreen may show a warning.
 * You need 64-bit Windows 10 (build 17763 or newer) or Windows 11; tested only on Windows 11. No .NET or Python needed.
@@ -117,7 +124,7 @@ third-party components (`THIRD-PARTY-NOTICES.md` inside the program).
 
 ExileDock — помощник для Path of Exile 2 под Windows.
 
-* разбор билда на встроенном движке Path of Building 2 (версия 0.23.1, ставить PoB 2 отдельно не нужно);
+* разбор билда на встроенном движке Path of Building 2 (версия 0.24.0, ставить PoB 2 отдельно не нужно);
 * дерево пассивных умений;
 * оценка предмета по горячей клавише и подбор фильтров поиска (сам поиск открывается на официальном сайте торговли);
 * крафт, подбор улучшений, советник;
@@ -126,6 +133,16 @@ ExileDock — помощник для Path of Exile 2 под Windows.
 **Это бета.** Возможны ошибки. Перед первым запуском сохраните копию своих билдов.
 
 ### Что нового после 3.2.0
+
+**Движок Path of Building 2 0.24.0**
+
+* Расчётный движок обновлён с 0.23.1 до 0.24.0. Числа для того же билда могут отличаться от прежних версий.
+* Умения, привязанные к одному набору оружия, помечены «Только набор оружия 1» или «Только набор оружия 2» и считаются
+  с этим набором. Набор берётся из билда; менять его в ExileDock пока нельзя.
+* Новые настройки боя, в том числе свирепость приспешника и условия Runic Ward (подписи Runic Ward — на английском).
+* Из раздела «Мои билды» можно выгрузить файл BuildPlanner (`.build`) для встроенного в игру планировщика: один набор,
+  открытый сейчас. Загрузка такого файла в игре ещё не проверялась.
+* Прежний движок 0.23.1 поставляется вместе с программой, вернуть его можно в разделе «Обновления».
 
 **Новый интерфейс**
 
@@ -153,38 +170,35 @@ ExileDock — помощник для Path of Exile 2 под Windows.
 
 ### Как это выглядит
 
-Показан пример билда.
+Показаны примеры билдов.
 
 **Обзор билда**
 
-![Обзор билда](ru-11-overview.png)
+![Обзор билда](ru-1-overview.png)
 
-**Экипировка**
+**Умения со своими наборами оружия**
 
-![Экипировка](ru-22-equipment.png)
+![Умения с наборами оружия](ru-2-skills.png)
 
 **Дерево пассивных умений**
 
-![Дерево пассивных умений](ru-33-passives.png)
-
-**Умения**
-
-![Умения](ru-55-skills.png)
+![Дерево пассивных умений](ru-3-passives.png)
 
 **Расчёты: диаграммы**
 
-![Диаграммы расчётов](ru-66-calcs.png)
+![Диаграммы расчётов](ru-6-calcs.png)
 
 **Крафт**
 
-![Крафт](ru-77-craft.png)
+![Крафт](ru-4-craft.png)
 
 **Оценка предмета** (пример предмета)
 
-<img src="ru-44-price-check.png" width="360" alt="Окно оценки предмета">
+<img src="ru-5-price-check.png" width="360" alt="Окно оценки предмета">
 
 ### Что важно знать до установки
 
+* В движке — данные игры версии 0.5.x. Совместимость с Path of Exile 2 1.0 не заявляется.
 * Список лиг берётся с poe.ninja. После начала новой лиги перезапустите программу и выберите её в настройках.
 * Программа не подписана сертификатом Windows, поэтому SmartScreen может показать предупреждение.
 * Нужна 64-разрядная Windows 10 (сборка 17763 и новее) или Windows 11; проверялась только на Windows 11. .NET и Python не нужны.
